@@ -12,8 +12,11 @@ export const ROOM_GROUND = 930;
 export const ROOM_K = 0.85;
 export const DOOR_H = 400;
 export const DOOR_W = 150;
+/** Family house: height of the door sill and of the veranda standing line above the yard. */
+export const THRESHOLD_H = 48;
+export const VERANDA_STAND_H = 24;
 
-function bricks(x: number, y: number, w: number, h: number, seed: number) {
+export function bricks(x: number, y: number, w: number, h: number, seed: number) {
   const rows = Math.max(3, Math.round(h / 16));
   const cols = Math.max(4, Math.round(w / 28));
   return Array.from({ length: rows }, (_, r) =>
@@ -38,7 +41,7 @@ function bricks(x: number, y: number, w: number, h: number, seed: number) {
 }
 
 /** Round bamboo culm: nodes, grain, hollow top, jute at the eave — never a square steel/lime column. */
-function BambooPost({
+export function BambooPost({
   x, top, bot, lean = 0, seed = 1, thin = false,
 }: { x: number; top: number; bot: number; lean?: number; seed?: number; thin?: boolean }) {
   const h = bot - top;
@@ -100,7 +103,7 @@ function BambooPost({
   );
 }
 
-function BambooBar({ x, y, h, seed = 1 }: { x: number; y: number; h: number; seed?: number }) {
+export function BambooBar({ x, y, h, seed = 1 }: { x: number; y: number; h: number; seed?: number }) {
   return (
     <g>
       <rect x={x} y={y} width={6} height={h} rx={2.6} fill="#c6a056" />
@@ -110,7 +113,7 @@ function BambooBar({ x, y, h, seed = 1 }: { x: number; y: number; h: number; see
   );
 }
 
-function MudMottle({ x, y, w, h, seed }: { x: number; y: number; w: number; h: number; seed: number }) {
+export function MudMottle({ x, y, w, h, seed }: { x: number; y: number; w: number; h: number; seed: number }) {
   return (
     <g>
       {Array.from({ length: 24 }, (_, i) => {
@@ -164,6 +167,21 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
           <stop offset="55%" stopColor="#b8875a" />
           <stop offset="100%" stopColor="#9e6e44" />
         </linearGradient>
+        <linearGradient id={`${uid}-sunwall`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#3a1e08" stopOpacity={0.2} />
+          <stop offset="55%" stopColor="#ffd890" stopOpacity={0} />
+          <stop offset="100%" stopColor="#ffd890" stopOpacity={0.24} />
+        </linearGradient>
+        <linearGradient id={`${uid}-eaveshade`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1e0e02" stopOpacity={0.58} />
+          <stop offset="55%" stopColor="#1e0e02" stopOpacity={0.24} />
+          <stop offset="100%" stopColor="#1e0e02" stopOpacity={0} />
+        </linearGradient>
+        <linearGradient id={`${uid}-roofsun`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#3a2204" stopOpacity={0.34} />
+          <stop offset="52%" stopColor="#3a2204" stopOpacity={0} />
+          <stop offset="100%" stopColor="#fff0b4" stopOpacity={0.3} />
+        </linearGradient>
         <linearGradient id={`${uid}-room`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#8a6240" />
           <stop offset="100%" stopColor="#6a4a28" />
@@ -194,6 +212,10 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
       </defs>
       <ContactShadow x={820} y={10} rx={720} ry={24} opacity={0.38} />
 
+      {/* solid mud core behind the join of the two halves, so the sky never shows through the house */}
+      <path d="M 760 -442 L 996 -428 L 996 -48 L 760 -48 Z" fill="#8f6842" />
+      <MudMottle x={760} y={-430} w={236} h={378} seed={47} />
+
       {/* packed-earth interior floor */}
       <path d="M 48 -132 L 776 -132 L 838 -52 L 10 -52 Z" fill="#b88a58" />
       <path d="M 48 -132 L 776 -132 L 768 -122 L 56 -122 Z" fill="#6a4428" opacity={0.28} />
@@ -216,10 +238,11 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
       {/* soot under the thatch */}
       <path d="M 48 -438 L 776 -442 L 776 -400 L 48 -396 Z" fill="#2a1608" opacity={0.22} />
       {/* interior bamboo rafters */}
-      {Array.from({ length: 8 }, (_, i) => {
+      <line x1={52} y1={-280} x2={772} y2={-284} stroke="#9c7c42" strokeWidth={6} opacity={0.55} />
+      {[0, 2, 5, 7].map((i) => {
         const xx = 90 + i * 92;
         return (
-          <g key={i} opacity={0.62}>
+          <g key={i} opacity={0.5}>
             <line
               x1={xx}
               y1={-430}
@@ -258,6 +281,20 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
       {/* hanging gamcha */}
       <line x1={640} y1={-400} x2={720} y2={-398} stroke="#7a5a32" strokeWidth={3} />
       <path d="M 652 -398 Q 660 -340 648 -292 Q 680 -330 710 -296 Q 700 -350 708 -398 Z" fill="#a8342a" opacity={0.85} />
+
+      <path d="M 48 -438 L 170 -438 L 150 -132 L 48 -132 Z" fill="#1c0e04" opacity={0.2} />
+      <path d="M 700 -440 L 776 -442 L 776 -132 L 720 -132 Z" fill="#1c0e04" opacity={0.2} />
+      {/* low wooden chowki with a rolled mat and folded kantha */}
+      <ellipse cx={262} cy={-78} rx={150} ry={9} fill="#2a1608" opacity={0.3} />
+      {[142, 168, 358, 384].map((lx, i) => (
+        <rect key={lx} x={lx} y={i === 1 || i === 2 ? -128 : -118} width={11} height={i === 1 || i === 2 ? 42 : 44} fill="#4e3018" />
+      ))}
+      <path d="M 148 -138 L 378 -138 L 398 -118 L 132 -118 Z" fill="#9a6c40" />
+      <rect x={132} y={-118} width={266} height={11} fill="#6e4624" />
+      <rect x={150} y={-160} width={82} height={24} rx={12} fill="#c9a85e" />
+      <ellipse cx={156} cy={-148} rx={7} ry={11} fill="#8e7038" />
+      <path d="M 282 -140 L 366 -140 L 372 -126 L 276 -126 Z" fill="#d8c8a4" />
+      <path d="M 284 -136 L 364 -136 M 280 -131 L 368 -131" stroke="#a8503a" strokeWidth={1.4} opacity={0.7} />
 
       {/* cutaway side walls (mud, not a clean section) */}
       <path d="M 48 -438 L 8 -52 L 48 -132 Z" fill="#8a6240" />
@@ -302,6 +339,11 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
       <path d="M 968 -48 L 972 -408 Q 990 -422 1012 -414 L 1548 -406 Q 1570 -396 1568 -48 Z" fill={`url(#${uid}-mud)`} />
       <MudMottle x={972} y={-414} w={596} h={366} seed={31} />
       <rect x={972} y={-414} width={596} height={22} fill="#2a1608" opacity={0.28} />
+      <rect x={972} y={-408} width={596} height={360} fill={`url(#${uid}-sunwall)`} />
+      {/* soft shadows the posts throw onto the wall, sun from the right */}
+      {posts.map((p) => (
+        <path key={`ps${p.x}`} d={`M ${p.x - 12} -396 L ${p.x + 4} -396 L ${p.x - 34} -48 L ${p.x - 52} -48 Z`} fill="#4a2a10" opacity={0.16} />
+      ))}
       {/* two small barred windows, bamboo, no glass sash */}
       {[1056, 1328].map((wx) => (
         <g key={wx}>
@@ -315,16 +357,21 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
       ))}
 
       {/* doorway: dark room, one plank leaf open inward, timber frame */}
-      <rect x={820} y={-DOOR_H} width={DOOR_W} height={DOOR_H} fill="#120c08" />
+      <rect x={820} y={-DOOR_H} width={DOOR_W} height={DOOR_H - THRESHOLD_H} fill="#120c08" />
       <path d="M 826 -388 L 804 -372 L 792 -70 L 826 -52 Z" fill="#7a5232" />
       <path d="M 804 -372 L 798 -368 L 788 -72 L 792 -70 Z" fill="#5a3820" />
       {[0, 1, 2].map((i) => (
         <line key={i} x1={798} y1={-350 + i * 90} x2={812} y2={-358 + i * 90} stroke="#5a3820" strokeWidth={2} opacity={0.5} />
       ))}
       <rect x={812} y={-DOOR_H - 12} width={166} height={14} fill="#6b4528" />
-      <rect x={812} y={-DOOR_H} width={10} height={DOOR_H} fill="#6b4528" />
-      <rect x={958} y={-DOOR_H} width={10} height={DOOR_H} fill="#6b4528" />
-      <rect x={820} y={-DOOR_H} width={8} height={DOOR_H} fill="#0a0604" opacity={0.5} />
+      <rect x={812} y={-DOOR_H} width={10} height={DOOR_H - THRESHOLD_H} fill="#6b4528" />
+      <rect x={958} y={-DOOR_H} width={10} height={DOOR_H - THRESHOLD_H} fill="#6b4528" />
+      <rect x={820} y={-DOOR_H} width={8} height={DOOR_H - THRESHOLD_H} fill="#0a0604" opacity={0.5} />
+      {/* wooden sill and a worn mud step down to the yard */}
+      <rect x={808} y={-THRESHOLD_H - 4} width={164} height={11} rx={3} fill="#7a5230" />
+      <rect x={808} y={-THRESHOLD_H - 4} width={164} height={3} fill="#c09060" opacity={0.7} />
+      <path d="M 812 -24 L 968 -24 L 980 -14 L 800 -14 Z" fill="#c9a06c" />
+      <path d="M 800 -14 L 980 -14 L 984 6 L 796 6 Z" fill="#97693f" />
 
       {/* wall-plate and eave beam — round bamboo, not a steel lintel */}
       <path d="M 956 -416 Q 1320 -428 1696 -404" stroke="#c6a056" strokeWidth={12} fill="none" strokeLinecap="round" />
@@ -347,6 +394,9 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
           </g>
         );
       })}
+
+      {/* the deep shade the thatch throws on the walls */}
+      <path d="M 40 -400 Q 860 -446 1600 -386 L 1596 -306 Q 860 -362 34 -318 Z" fill={`url(#${uid}-eaveshade)`} />
 
       {/* do-chala খড়ের ছাদ: two slopes, layered straw courses, not a smooth slab. */}
       <path d="M 36 -538 Q 860 -618 1576 -528 L 1558 -558 Q 860 -648 54 -566 Z" fill={`url(#${uid}-khor-far)`} />
@@ -409,7 +459,18 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
             opacity={0.08}
           />
         ))}
+        <rect x={-60} y={-660} width={1800} height={300} fill={`url(#${uid}-roofsun)`} />
       </g>
+      {/* thick cut edge of the straw at the eave: a dark underside with a sunlit lip */}
+      <path d="M -40 -398 Q 860 -440 1708 -382 L 1710 -362 Q 860 -418 -40 -376 Z" fill="#8a662c" />
+      <path d="M -40 -383 Q 860 -425 1709 -368 L 1710 -362 Q 860 -418 -40 -376 Z" fill="#4e3414" />
+      <path d="M -40 -398 Q 860 -440 1708 -382" fill="none" stroke="#f2d890" strokeWidth={3} opacity={0.75} />
+      {Array.from({ length: 150 }, (_, i) => {
+        const t = (i + hash(i * 3) * 0.6) / 150;
+        const px = lerp(-38, 1704, t);
+        const py = lerp(-397, -381, t) - Math.sin(t * Math.PI) * 22;
+        return <line key={`e${i}`} x1={px} y1={py} x2={px + (hash(i) - 0.5) * 5} y2={py + 11 + hash(i + 5) * 9} stroke={i % 3 ? "#5a3c16" : "#d9b86c"} strokeWidth={1.3} opacity={0.7} />;
+      })}
       {Array.from({ length: 86 }, (_, i) => {
         const t = i / 85;
         const clump = hash(i * 2) > 0.78;
@@ -473,6 +534,7 @@ export const FamilyHouseRoom: React.FC<{ x?: number; y?: number; f?: number }> =
       <ellipse cx={40} cy={-542} rx={5} ry={3.6} fill="#c6a056" />
 
       {/* bamboo posts hold the eave */}
+      <BambooPost x={30} top={-392} bot={-4} lean={-0.5} seed={13} />
       {posts.map((p) => (
         <BambooPost key={p.x} x={p.x} top={-398} bot={-4} lean={p.lean} seed={p.seed} />
       ))}

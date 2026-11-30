@@ -7,7 +7,8 @@ import React from "react";
 import { EASE, hash, lerp, noise1 } from "../cinematic/core/anim";
 import { Sparrow } from "../cinematic/life/VillageLife";
 import { GhibliBirdFlock } from "../ghibli_pipeline/core/GhibliLifeKit";
-import { GhibliJabaBlossom } from "../ghibli_pipeline/GhibliStage";
+import { GhibliInkBloom, GhibliJabaBlossom } from "../ghibli_pipeline/GhibliStage";
+import { FlowerPatch } from "./batch2/FieldLife";
 import { BananaSucker, GrassTuft } from "./SampleNature";
 
 const BF = [
@@ -72,7 +73,7 @@ const DriftButterfly: React.FC<{
   );
 };
 
-/** Modest jaba (hibiscus) shrub. Gentle sway only. */
+/** Modest joba (hibiscus) shrub. Gentle sway only. */
 const JabaPlant: React.FC<{ x: number; y: number; s?: number; f: number; seed?: number }> = ({
   x, y, s = 0.72, f, seed = 1,
 }) => {
@@ -157,29 +158,152 @@ const MarigoldClump: React.FC<{ x: number; y: number; s?: number; f: number; see
   );
 };
 
+const breath = (f: number, seed: number) =>
+  1.3 * Math.sin(f * 0.03 + seed) + 0.4 * noise1(f * 0.018, seed + 3);
+
+/** Jui: small white stars on a low bush. */
+export const JuiShrub: React.FC<{ x: number; y: number; s?: number; f: number; seed?: number }> = ({
+  x, y, s = 1, f, seed = 1,
+}) => (
+  <g transform={`translate(${x}, ${y}) scale(${s})`} pointerEvents="none">
+    <ellipse cx={0} cy={3} rx={34} ry={7} fill="#1e2a12" opacity={0.2} />
+    <g transform={`rotate(${breath(f, seed).toFixed(2)} 0 0)`}>
+      {[-22, -6, 10, 24].map((a, i) => (
+        <path key={i} d={`M 0 0 Q ${a * 0.4} -40 ${a} ${-78 - hash(seed + i) * 16}`} stroke="#3d6a32" strokeWidth={2.4} fill="none" strokeLinecap="round" />
+      ))}
+      <ellipse cx={0} cy={-70} rx={36} ry={28} fill="#2f6a34" />
+      <ellipse cx={-18} cy={-52} rx={18} ry={14} fill="#3e7a3c" />
+      <ellipse cx={20} cy={-50} rx={16} ry={12} fill="#2a5c30" />
+      {Array.from({ length: 9 }, (_, i) => {
+        const th = i * 0.7 + seed;
+        const fx = Math.cos(th) * (10 + hash(seed + i) * 22);
+        const fy = -72 + Math.sin(th) * 16;
+        return (
+          <g key={i} transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`}>
+            {Array.from({ length: 5 }, (_, k) => (
+              <ellipse key={k} cx={0} cy={-4.2} rx={1.6} ry={4.2} fill="#f7f4ee" transform={`rotate(${k * 72})`} />
+            ))}
+            <circle r={1.6} fill="#e2b43a" />
+          </g>
+        );
+      })}
+    </g>
+  </g>
+);
+
+/** Shiuli: white petals, orange tube, a few fallen at the foot. */
+export const ShiuliShrub: React.FC<{ x: number; y: number; s?: number; f: number; seed?: number }> = ({
+  x, y, s = 1, f, seed = 2,
+}) => (
+  <g transform={`translate(${x}, ${y}) scale(${s})`} pointerEvents="none">
+    <ellipse cx={0} cy={4} rx={30} ry={6} fill="#1e2a12" opacity={0.2} />
+    {[-8, 6].map((dx, i) => (
+      <GhibliInkBloom key={`fall${i}`} x={dx * 2} y={2} r={3.2} kind="shiuli" rot={i * 40} />
+    ))}
+    <g transform={`rotate(${breath(f, seed + 1).toFixed(2)} 0 0)`}>
+      <path d="M -8 0 Q -16 -40 -6 -88" stroke="#5a4030" strokeWidth={3.2} fill="none" />
+      <path d="M 4 0 Q 14 -36 10 -96" stroke="#6a4a34" strokeWidth={2.6} fill="none" />
+      <ellipse cx={0} cy={-78} rx={28} ry={22} fill="#2a6230" />
+      <ellipse cx={-16} cy={-58} rx={14} ry={10} fill="#3a7438" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <GhibliInkBloom
+          key={i}
+          x={Math.cos(i + seed) * 16}
+          y={-70 + Math.sin(i * 1.3) * 14}
+          r={5 + (i % 2)}
+          kind="shiuli"
+          rot={i * 30}
+        />
+      ))}
+    </g>
+  </g>
+);
+
+/** Aparajita: blue pea flowers on a short stake. */
+export const AparajitaVine: React.FC<{ x: number; y: number; s?: number; f: number; seed?: number }> = ({
+  x, y, s = 1, f, seed = 3,
+}) => (
+  <g transform={`translate(${x}, ${y}) scale(${s})`} pointerEvents="none">
+    <rect x={-2} y={-92} width={4} height={92} rx={1.5} fill="#8a6a40" />
+    <g transform={`rotate(${breath(f, seed + 2).toFixed(2)} 0 -20)`}>
+      <path d="M 0 -10 Q -18 -40 -8 -78 Q 6 -96 4 -70" stroke="#2f6a32" strokeWidth={2} fill="none" />
+      <path d="M 0 -24 Q 16 -48 8 -86" stroke="#3a7a38" strokeWidth={1.6} fill="none" />
+      {[-70, -46, -28].map((fy, i) => (
+        <g key={i} transform={`translate(${i === 1 ? 10 : -8} ${fy}) rotate(${i * 18 - 10})`}>
+          <ellipse cx={0} cy={-7} rx={5} ry={8} fill={i % 2 ? "#3a4ec8" : "#5a6ae0"} />
+          <ellipse cx={0} cy={-2} rx={3.2} ry={5} fill="#f4f0ff" />
+          <path d="M -6 2 Q 0 8 6 2" stroke="#2a6a30" strokeWidth={1.4} fill="none" />
+        </g>
+      ))}
+    </g>
+  </g>
+);
+
+/** Tagar: white pinwheels with a yellow eye. */
+export const TagarBush: React.FC<{ x: number; y: number; s?: number; f: number; seed?: number }> = ({
+  x, y, s = 1, f, seed = 4,
+}) => (
+  <g transform={`translate(${x}, ${y}) scale(${s})`} pointerEvents="none">
+    <ellipse cx={0} cy={3} rx={26} ry={6} fill="#1e2a12" opacity={0.18} />
+    <g transform={`rotate(${breath(f, seed + 4).toFixed(2)} 0 0)`}>
+      <ellipse cx={0} cy={-48} rx={30} ry={24} fill="#246038" />
+      <ellipse cx={-14} cy={-32} rx={14} ry={16} fill="#1c7840" transform="rotate(-20)" />
+      <ellipse cx={16} cy={-30} rx={12} ry={15} fill="#2e8a48" transform="rotate(24)" />
+      {[0, 1, 2, 3, 4].map((i) => {
+        const fx = Math.cos(i * 1.25 + seed) * 14;
+        const fy = -46 + Math.sin(i * 1.1) * 12;
+        return (
+          <g key={i} transform={`translate(${fx.toFixed(1)} ${fy.toFixed(1)})`}>
+            {Array.from({ length: 5 }, (_, k) => (
+              <ellipse key={k} cx={0} cy={-6} rx={2.4} ry={6} fill="#fbf8f2" transform={`rotate(${k * 72})`} />
+            ))}
+            <circle r={2.2} fill="#e6b434" />
+          </g>
+        );
+      })}
+    </g>
+  </g>
+);
+
 export const VillageYardLife: React.FC<{
   y: number;
   f: number;
   seed?: number;
   /** Skip a band so plants do not sit on a figure. */
   keepClear?: [number, number];
-}> = ({ y, f, seed = 1, keepClear }) => {
+  /** stagger the plants in depth and add flower clusters in the two near corners */
+  depthMix?: boolean;
+}> = ({ y, f, seed = 1, keepClear, depthMix = false }) => {
   const ok = (x: number) => !keepClear || x < keepClear[0] - 40 || x > keepClear[1] + 40;
   const plants: Array<{ x: number; node: React.ReactNode }> = [
-    { x: 260, node: <JabaPlant x={260} y={y} s={0.62} f={f} seed={seed} /> },
-    { x: 420, node: <MarigoldClump x={420} y={y} s={1.05} f={f} seed={seed + 2} /> },
+    { x: 120, node: <JuiShrub x={120} y={y} s={0.92} f={f} seed={seed} /> },
+    { x: 260, node: <JabaPlant x={260} y={y} s={0.62} f={f} seed={seed + 1} /> },
+    { x: 420, node: <ShiuliShrub x={420} y={y} s={0.95} f={f} seed={seed + 2} /> },
     { x: 520, node: <GrassTuft x={520} y={y + 4} s={1.15} f={f} seed={seed + 3} /> },
-    { x: 1580, node: <JabaPlant x={1580} y={y} s={0.78} f={f} seed={seed + 5} /> },
-    { x: 1480, node: <MarigoldClump x={1480} y={y} s={0.92} f={f} seed={seed + 6} /> },
+    { x: 640, node: <TagarBush x={640} y={y} s={0.9} f={f} seed={seed + 4} /> },
+    { x: 1480, node: <AparajitaVine x={1480} y={y} s={1} f={f} seed={seed + 5} /> },
+    { x: 1580, node: <MarigoldClump x={1580} y={y} s={0.92} f={f} seed={seed + 6} /> },
     { x: 1720, node: <BananaSucker x={1720} y={y} s={0.85} f={f} /> },
     { x: 180, node: <GrassTuft x={180} y={y + 6} s={1.3} f={f} seed={seed + 8} /> },
     { x: 1680, node: <GrassTuft x={1680} y={y + 4} s={1.2} f={f} seed={seed + 9} /> },
   ];
   return (
     <g pointerEvents="none">
-      {plants.filter((p) => ok(p.x)).map((p, i) => (
-        <g key={i}>{p.node}</g>
-      ))}
+      {plants.filter((p) => ok(p.x)).map((p, i) => {
+        if (!depthMix) return <g key={i}>{p.node}</g>;
+        // nearer plants sit lower and a little larger
+        const k = hash(seed * 3 + i * 7);
+        const sc = 0.84 + k * 0.34;
+        return <g key={i} transform={`translate(${p.x}, ${y + k * 34 - 10}) scale(${sc.toFixed(2)}) translate(${-p.x}, ${-y})`}>{p.node}</g>;
+      })}
+      {depthMix && (
+        <g>
+          <FlowerPatch x={80} y={y + 134} s={1.5} f={f} seed={seed + 311} />
+          <FlowerPatch x={340} y={y + 164} s={1.15} f={f} seed={seed + 323} n={10} />
+          <FlowerPatch x={1600} y={y + 160} s={1.2} f={f} seed={seed + 327} n={10} />
+          <FlowerPatch x={1856} y={y + 130} s={1.55} f={f} seed={seed + 329} />
+        </g>
+      )}
       {ok(340) && <Sparrow x={340} y={y} s={1.05} lifeF={f} seed={seed + 4} auto />}
       {ok(1520) && <Sparrow x={1520} y={y} s={1.0} lifeF={f} seed={seed + 9} flip auto />}
       <GhibliBirdFlock

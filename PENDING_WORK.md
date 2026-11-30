@@ -1,8 +1,23 @@
 # Pending work — live handoff (read this first when resuming)
 
 Any agent (Claude, Cursor, another machine) picking this project up: start here. Keep this file current.
-Last updated: **2026-11-26 09:35** (Claude Code session on the director's laptop). Everything below "Older notes" is
-the 2026-11-24 handoff from the other machine and is kept for history only.
+Last updated: **2026-11-30 17:50** (stopped so the director can resume from another machine).
+
+## Resume here (2026-11-30 evening)
+
+Code is on branch `feat/ep01-polish-and-rules`. This laptop's checkout is `E:\Codes\Balak_Thakur_Production`. Pull that branch. Do not use `feat/cinematic-animation` for this library work. Bundles (`bundle_*`) and review stills (`check_lib/`) were not pushed; they are local only. Render stills with `bash lib_one.sh <NN> <tag> <frames...>` from the production root. Studio for the library is `npx remotion studio src/library_samples/entry.tsx --port 3100` from `remotion_studio`. The list uses scene names (`Ujanchar-house`, `Krishnanagar-kachari`, `Lababus-pathshala`, `Binoys-house`, `Friends-house`, `Birth-room`, and the rest). The picture title is the Bengali scene name. Do not start a second studio. Do not commit unless the director asks.
+
+Frame 48 has been looked at. None of these is approved. Frames 0 and 95 are not rendered.
+
+- Kachari (`s02_clerk_f48.png`): side wall and separated figures are in. The clerk is still in the air above the chair. `CHAIR_SEAT_Y` is still `VERANDA_Y - 92`. Lower him onto the seat board, then look again.
+- Birth room (`s15_w20_f48.png`): bed has legs and a lamp. A grass strip is still along the bottom, and the water pot does not read.
+- Pathshala (`s03_w20_f48.png`): tin roof, three tiers, side end, path, school things. Still mostly a front. Corner trees sit behind the roof.
+- Binoy (`s10_w20_f48.png`): thatch courses, short path, the two boys are apart. The side is only a short return.
+- Friend's house (`s14_w20_f48.png`): narrower than Binoy, steep roof, boy clear of the post. Waiting for a look, not a redraw.
+- Titash (`s05_prem4_f0/f48/f95.png`): waiting for review. The boat is on the grass, the water is calmer than the pond, and the steps are a small stair.
+- Do not redraw Claude's places unless the director says so: 04 pond, 06 Vedic house, 07 shrine, 08 lemon court, 09 kitchen, 11 banana grove, 13 dheki shed, 16 Medini lane, 17 Ujanchar lane, 18 Gayali haat. The dheki fault is Charu's foot not reading on the beam.
+
+Everything below "Older notes" is the 2026-11-24 handoff and is kept for history only.
 
 ## Where things are (this laptop)
 
@@ -36,8 +51,16 @@ Rules that changed this week (details in the decision files):
 ## Next work, in order
 
 ### 0. Library Sample 1 — standard locked (2026-11-30)
+
+- 2026-11-30 Place 05 raised toward the Claude places, uncommitted, waiting for review. Stills: `check_lib/redo/s05_prem4_f0.png`, `s05_prem4_f48.png`, `s05_prem4_f95.png`. Lane hut, hen, goat, pots, far bamboo and bananas, connected earth steps. Water is still calmer than the Vedic pond. Next open place is 07, not started.
+- 2026-11-30 16:30 Claude now holds 06, 07, 09, 13, 18 (wave 2, in progress). Cursor: rework 05 (see CURSOR_REVIEW_05.md), then 15, 02, 03, 10, 14.
+- 2026-11-30 Cursor handoff: follow AGENT_LIBRARY_ASSET_STANDARD.md sections 13 and 14. Claude agents hold places 04, 08, 11, 16, 17 until noted here as finished or released. Open: 07, 13, 18, 06, 09, 15, 02, 03, 10, 14. All work uncommitted.
+- 2026-11-30 Places 04, 08, 11, 16, 17: Claude agents finished; stills checked, clips not rendered; awaiting director review. Still not for Cursor to edit (review changes may follow). Open questions: banana-grove cow (new design vs Episode 5 GentleCow); lane dogs both reuse Bagha. Stills: check_lib/redo/s??_final*_f48.png (04 uses final2).
+- 2026-11-30 Sky fix (Claude, shared SvgNature SvgFarCanopy/FarRidge): lighter ridge wash and treeline 82 px lower, so clear blue sky and clouds show. Affects every place using SvgFarCanopy, including Samples 1 and 12 (awaiting director review). Backup: _backups_before_skyfix/. Compare: check_lib/sky_compare.png.
+- 2026-11-30 Sample 12 (Ujanchar playing field, on-screen 7 of 18) rebuilt, uncommitted, awaiting director review: `batch2/Field{Arch,Life,WorldMid,Tree,LeafMass,Banana}.tsx` + `Sample12_PlayingField.tsx` + its note in `DepthKit.tsx`. Deep ground-locked field, big mango, village edge, no bank/slab. `FieldMangoTree`, `FieldLeafMass`, `FieldBanana` are reusable for the other places. All 18 stills: `check_lib/all/sheet_A.png`, `sheet_B.png`; other samples not changed.
+- 2026-11-30 Sample 1 improvement pass (uncommitted, awaiting director review): middle distance (`SvgMidGround.tsx`), house locked to the floor, join crack closed, buried far-jungle trunks, eave shade/thickness and sunlight, door sill, Balak on the sill and Charu on the veranda, grass base (`YardEdge.tsx`). Preview without the full Root: `npx remotion studio src/library_samples/entry.tsx`. Full Root does not bundle: `episode06_rewrite/`, `episode07_rewrite/`, `rig_lab/` are imported but were never pushed.
 - Gold picture: `LibrarySample01` / `Sample01_UjancharHouse.tsx`. Agent guide: main repo `docs/LIBRARY_ASSET_STANDARD.md` and worktree `AGENT_LIBRARY_ASSET_STANDARD.md` (LIB-ASSET-01). **Do not generate Samples 2–5 until the director names the next place.**
-- Studio: play **LibrarySample01** at http://localhost:3100 (LAN http://192.168.1.8:3100).
+- Studio: play **Ujanchar-house** (was LibrarySample01) at http://localhost:3100 (LAN http://192.168.1.8:3100). The library list uses the scene names. The picture itself is titled in Bengali.
 
 ### 1. Ghibli Episode 5 rewrite: GPU PUBLISH CUT DELIVERED (2026-11-29)
 - RENDER 2026-11-29 morning: `Episode05GhibliRewrite` joined and copied to `03_Episodes/Episode_05_Tortoise_and_Gentle_Cow/04_Video_Assembly/Ghibli_Test_Render/Episode05GhibliRewrite_2026-11-29.mp4` + `_bn.srt` (9,891 frames, 6:52.7, -16.8 LUFS / -3.2 dBTP, 104 captions). GPU `--gl=angle`. Scene 04 needed 80-frame pieces after Chrome crashes. Next: director watch; no extra GPU agents unless a recut is asked.

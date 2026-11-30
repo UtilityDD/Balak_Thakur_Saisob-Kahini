@@ -8,6 +8,7 @@ export {
   LibrarySample03,
   LibrarySample04,
   LibrarySample05,
+  LibrarySample06,
 } from "./LibrarySamples";
 
 export { LibrarySampleSheet } from "./SampleSheet";

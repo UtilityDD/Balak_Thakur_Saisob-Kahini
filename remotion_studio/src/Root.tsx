@@ -64,18 +64,19 @@ import { S2_EP01_TOTAL_FRAMES } from "./param_bismoy_ep01/timing";
 import { ParamBismoyPaintedDemo, PAINTED_DEMO_FRAMES } from "./param_bismoy_ep01/ParamBismoyPaintedDemo";
 import { RefTracedQA } from "./cinematic/thakur/qa/RefTracedQA";
 import { GhibliAnimeTest } from "./ghibli_demo/GhibliAnimeTest";
-import { LibrarySample01, LibrarySample02, LibrarySample03, LibrarySample04, LibrarySample05, LibrarySamples, SAMPLE_LEN, SAMPLE_TOTAL } from "./library_samples/LibrarySamples";
+import { LibrarySample01, LibrarySample02, LibrarySample03, LibrarySample04, LibrarySample05, LibrarySample06, LibrarySamples, SAMPLE_LEN, SAMPLE_TOTAL } from "./library_samples/LibrarySamples";
 import { LibrarySampleSheet } from "./library_samples/SampleSheet";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition id="LibrarySamples" component={LibrarySamples} durationInFrames={SAMPLE_TOTAL} fps={24} width={1920} height={1080} />
-      <Composition id="LibrarySample01" component={LibrarySample01} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
-      <Composition id="LibrarySample02" component={LibrarySample02} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
-      <Composition id="LibrarySample03" component={LibrarySample03} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
-      <Composition id="LibrarySample04" component={LibrarySample04} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
-      <Composition id="LibrarySample05" component={LibrarySample05} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="Ujanchar-house" component={LibrarySample01} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="Krishnanagar-kachari" component={LibrarySample02} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="Lababus-pathshala" component={LibrarySample03} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="Vedic-pond" component={LibrarySample04} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="Titash-bank" component={LibrarySample05} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="Vedic-house" component={LibrarySample06} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
       <Composition id="LibrarySampleSheet" component={LibrarySampleSheet} durationInFrames={1} fps={24} width={1920} height={1080} />
       <Composition id="GhibliAnimeTest" component={GhibliAnimeTest} durationInFrames={96} fps={24} width={1920} height={1080} />
       <Composition id="ThakurRefTracedQA" component={RefTracedQA} durationInFrames={96} fps={24} width={1920} height={1080} />

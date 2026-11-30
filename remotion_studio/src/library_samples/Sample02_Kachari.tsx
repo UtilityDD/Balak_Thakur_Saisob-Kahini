@@ -1,15 +1,17 @@
 /**
- * Sample 2: Krishnanagar kachari — SVG veranda and office at character scale.
+ * Sample 2: Krishnanagar kachari — kept lime-washed estate office at character scale.
+ * Deep veranda, plastered columns, desk visible through the door. Not the family mud hut.
+ *
+ * KachariArch origin is the ground. The doorway is local x 760–910, 400 px tall.
+ * The chair, the seated clerk, Balak and Surendra are placed by KachariLife,
+ * spaced along the veranda. This file does not draw them again.
  */
+import { VillageDistance } from "./VillageDistance";
 import React from "react";
 import { GhibliCharFilterDefs } from "../ghibli_pipeline/GhibliStage";
-import {
-  EP05R_CAST,
-  EP05R_LIGHT,
-  EP05R_SCALE,
-  Ep05Person,
-  Ep05StandingBalak,
-} from "../ghibli_pipeline/episode05_rewrite/Ep05RewriteCast";
+import { KachariArch } from "./batch1/KachariArch";
+import { KachariLife } from "./batch1/KachariLife";
+import { KachariDense, KachariMid, KachariPale, KachariRidge } from "./batch1/KachariWorld";
 import {
   GhibliAtmosphericHaze,
   GhibliBirdFlock,
@@ -19,49 +21,68 @@ import {
   sampleCam,
   SampleShell,
 } from "./DepthKit";
-import { SvgBanana, SvgCanopyTree, SvgFarCanopy } from "./SvgNature";
-import { KachariOffice, ROOM_GROUND, ROOM_K } from "./SvgRooms";
+import { GrassTuft } from "./SampleNature";
+import { ROOM_GROUND } from "./SvgRooms";
 import { VillageYardLife } from "./VillageYardLife";
 
-const SAMPLE02_HOME = { x: 20, y: 22, zoom: 1.06 };
+/**
+ * Open with a slight look down onto the veranda floor (home.y − lookUp stays positive),
+ * then truck toward the door and push — far jungle lags, the office holds.
+ */
+const SAMPLE02_HOME = { x: -24, y: 22, zoom: 0.95 };
+
+/** Arch ground origin. */
+const ARCH_X = 80;
 
 export const Sample02_Kachari: React.FC<{ localF: number }> = ({ localF }) => {
-  const cam = sampleCam(localF, SAMPLE02_HOME);
-  const K = ROOM_K;
+  const cam = sampleCam(localF, SAMPLE02_HOME, {
+    truck: 96,
+    lift: 8,
+    push: 1.22,
+    lookUp: 4,
+  });
   return (
-    <SampleShell index={1} cam={cam} lifeF={localF} skyKind="afternoon" bg="#d5e8c4" bloomAt={[82, 16]}>
-      <GhibliLayer depth={0.22} extraBlur={1.6}>
-        <SvgFarCanopy y={330} />
+    <SampleShell index={1} cam={cam} lifeF={localF} skyKind="afternoon" bg="#d6e4b6" bloomAt={[80, 18]}>
+      <GhibliLayer depth={0.11} extraBlur={2.8} parallaxDrift={0.06}>
+        <KachariRidge f={localF} />
       </GhibliLayer>
-      <GhibliLayer depth={0.28} parallaxDrift={0.01}>
-        <GhibliBirdFlock f={localF} lifeF={localF} start={0} dur={96} from={{ x: -80, y: 210 }} to={{ x: 2180, y: 170 }} count={6} formation="loose" loop s={0.8} />
+      <GhibliLayer depth={0.18} extraBlur={2.0} parallaxDrift={0.045}>
+        <KachariPale f={localF} />
       </GhibliLayer>
-      <GhibliLayer depth={0.55}>
-        <KachariOffice x={20} y={ROOM_GROUND} />
+      <GhibliLayer depth={0.28} extraBlur={1.15} parallaxDrift={0.03}>
+        <KachariDense f={localF} />
+      </GhibliLayer>
+      <GhibliLayer depth={0.32} parallaxDrift={0.04}>
+        <GhibliBirdFlock f={localF} lifeF={localF} start={0} dur={96} from={{ x: -120, y: 168 }} to={{ x: 2200, y: 124 }} count={7} formation="loose" loop s={0.85} />
+      </GhibliLayer>
+      <GhibliLayer depth={0.4} extraBlur={0.7} parallaxDrift={0.02}>
+        <VillageDistance f={localF} seed={418} />
+        <KachariMid y={ROOM_GROUND} f={localF} />
       </GhibliLayer>
       <GhibliLayer depth={0.68}>
-        <GhibliAtmosphericHaze f={localF} intensity={1.08} seed={22} />
-      </GhibliLayer>
-      <GhibliLayer depth={0.82} groundLocked>
-        <SvgCanopyTree x={1680} y={ROOM_GROUND} h={520} fruit="mango" />
-        <SvgBanana x={1860} y={ROOM_GROUND} h={260} f={localF} />
+        <GhibliAtmosphericHaze f={localF} intensity={1.05} seed={41} />
       </GhibliLayer>
       <GhibliLayer depth={1} groundLocked>
         <GhibliCharFilterDefs f={localF} rimDir={1} />
-        <GrassField y={ROOM_GROUND + 2} h={200} f={localF} seed={21} />
-        <Ep05Person
-          cast={EP05R_CAST.surendra}
-          x={1120}
-          y={ROOM_GROUND}
-          scale={K}
-          f={localF}
-          lifeF={localF}
-          light={EP05R_LIGHT.lateMorning}
-          acting={() => ({ bodyTurn: -0.1, smile: 0.2 })}
-        />
-        <Ep05StandingBalak x={980} y={ROOM_GROUND} s={EP05R_SCALE.standingBalak.s * K} f={localF} lifeF={localF} zoom={cam.zoom} />
-        <GhibliGroundCover x={0} y={ROOM_GROUND + 8} w={1920} lifeF={localF} s={1.05} preset="courtyard" part="front" litter={false} />
-        <VillageYardLife y={ROOM_GROUND} f={localF} seed={21} keepClear={[920, 1180]} />
+        {/* Green yard only — no earth path. The lip crosses the plinth so the floor is not a stage. */}
+        <GrassField y={ROOM_GROUND - 28} h={236} f={localF} seed={41} path={false} />
+        <KachariArch x={ARCH_X} y={ROOM_GROUND} f={localF} />
+        <KachariLife y={ROOM_GROUND} f={localF} seed={41} />
+        <VillageYardLife depthMix y={ROOM_GROUND} f={localF} seed={41} keepClear={[640, 1600]} />
+        {/* Blades overlap the step and the brick skirt, in the gaps between the three bodies. */}
+        <GrassTuft x={120} y={ROOM_GROUND - 16} s={1.45} f={localF} seed={21} />
+        <GrassTuft x={300} y={ROOM_GROUND + 6} s={1.15} f={localF} seed={24} />
+        <GrassTuft x={500} y={ROOM_GROUND - 8} s={1.28} f={localF} seed={27} />
+        <GrassTuft x={1388} y={ROOM_GROUND - 4} s={1.22} f={localF} seed={33} />
+        <GrassTuft x={1688} y={ROOM_GROUND + 8} s={1.36} f={localF} seed={36} />
+        <GrassTuft x={1760} y={ROOM_GROUND - 12} s={1.18} f={localF} seed={39} />
+        <GhibliGroundCover x={960} y={ROOM_GROUND - 10} w={1500} lifeF={localF} s={1.08} preset="garden" part="front" litter={false} />
+      </GhibliLayer>
+      <GhibliLayer depth={1.32} extraBlur={2.4} parallaxDrift={0.06}>
+        <GrassTuft x={70} y={1048} s={1.85} f={localF} seed={2} />
+        <GrassTuft x={220} y={1060} s={1.4} f={localF} seed={4} />
+        <GrassTuft x={1760} y={1052} s={1.55} f={localF} seed={6} />
+        <GrassTuft x={1900} y={1044} s={1.9} f={localF} seed={8} />
       </GhibliLayer>
     </SampleShell>
   );

@@ -1,6 +1,9 @@
 /**
  * SVG-only sky, water, trees for library samples (STO-25). No photo plates.
  */
+import { FieldBanana } from "./batch2/FieldBanana";
+import { FieldMangoTree } from "./batch2/FieldTree";
+import { CoconutPalm } from "./Sample01Dressing";
 import React, { useId } from "react";
 import { noise2D } from "@remotion/noise";
 import { hash } from "../cinematic/core/anim";
@@ -162,52 +165,72 @@ function scatterFar(n: number, seed: number, x0: number, x1: number) {
   return pts;
 }
 
+/**
+ * A few cartoon cumulus clouds, as in the village plates: white lobes on top,
+ * a soft blue-grey belly. They sit in the blue, not down on the land.
+ */
+const Cumulus: React.FC<{ x: number; y: number; s: number; f: number; seed: number }> = ({ x, y, s, f, seed }) => {
+  const drift = Math.sin(f * 0.012 + seed) * 10;
+  const lobes = [
+    { cx: -70, cy: 8, rx: 58, ry: 36 },
+    { cx: -24, cy: -18, rx: 72, ry: 48 },
+    { cx: 36, cy: -8, rx: 64, ry: 42 },
+    { cx: 78, cy: 10, rx: 46, ry: 30 },
+    { cx: 8, cy: 16, rx: 90, ry: 28 },
+  ];
+  return (
+    <g transform={`translate(${(x + drift).toFixed(1)} ${y}) scale(${s})`}>
+      <ellipse cx={6} cy={22} rx={108} ry={22} fill="#c5d7ea" opacity={0.55} />
+      {lobes.map((l, i) => (
+        <ellipse key={i} cx={l.cx} cy={l.cy} rx={l.rx} ry={l.ry} fill={i % 2 ? "#ffffff" : "#f7fbff"} />
+      ))}
+      <ellipse cx={-16} cy={-28} rx={36} ry={18} fill="#ffffff" opacity={0.9} />
+    </g>
+  );
+};
+
 export const SvgSky: React.FC<{ kind?: "morning" | "pond" | "afternoon"; f?: number }> = ({ kind = "morning", f = 0 }) => {
   const uid = `sky${useId().replace(/:/g, "")}`;
-  const top = kind === "afternoon" ? "#8eb4d0" : kind === "pond" ? "#8ec4c8" : "#7fb6d8";
-  const mid = kind === "afternoon" ? "#f3d4a4" : kind === "pond" ? "#d7ebe8" : "#cfe0d8";
-  const bot = kind === "afternoon" ? "#ffe2a8" : kind === "pond" ? "#c8e0d4" : "#e8f0dc";
-  const sunX = kind === "afternoon" ? 1560 : 1480;
-  const sunY = kind === "afternoon" ? 210 : 200;
+  /* Clear blue down to a pale horizon. Not a gold or green wash — that was reading as land. */
+  const top = kind === "pond" ? "#4f9ec4" : kind === "afternoon" ? "#4e96d6" : "#3d8ed4";
+  const mid = kind === "pond" ? "#7ec4dc" : kind === "afternoon" ? "#7eb6ea" : "#6aade6";
+  const bot = kind === "pond" ? "#d7f0f6" : "#e7f5ff";
+  const sunX = kind === "afternoon" ? 1620 : 320;
+  const sunY = kind === "afternoon" ? 70 : 90;
+  const clouds =
+    kind === "afternoon"
+      ? [
+          { x: 180, y: -20, s: 1.15, seed: 1 },
+          { x: 980, y: 30, s: 0.72, seed: 2 },
+          { x: 1680, y: -10, s: 0.95, seed: 3 },
+          { x: 2280, y: 60, s: 0.42, seed: 4 },
+        ]
+      : [
+          { x: 260, y: -30, s: 1.05, seed: 1 },
+          { x: 1100, y: 16, s: 0.62, seed: 2 },
+          { x: 1760, y: -16, s: 0.88, seed: 3 },
+          { x: 520, y: 70, s: 0.38, seed: 5 },
+        ];
   return (
     <g>
       <defs>
-        <linearGradient id={uid} gradientUnits="userSpaceOnUse" x1={0} y1={-280} x2={0} y2={720}>
+        <linearGradient id={uid} gradientUnits="userSpaceOnUse" x1={0} y1={-360} x2={0} y2={520}>
           <stop offset="0%" stopColor={top} />
-          <stop offset="48%" stopColor={mid} />
+          <stop offset="58%" stopColor={mid} />
           <stop offset="100%" stopColor={bot} />
         </linearGradient>
         <radialGradient id={`${uid}-sun`}>
-          <stop offset="0%" stopColor="#fffbe8" />
-          <stop offset="18%" stopColor="#fff0b8" stopOpacity={0.9} />
-          <stop offset="52%" stopColor="#ffd98a" stopOpacity={0.28} />
-          <stop offset="100%" stopColor="#ffd98a" stopOpacity={0} />
+          <stop offset="0%" stopColor="#fffef8" />
+          <stop offset="22%" stopColor="#fff4c8" stopOpacity={0.85} />
+          <stop offset="100%" stopColor="#fff4c8" stopOpacity={0} />
         </radialGradient>
       </defs>
-      <rect x={-800} y={-360} width={3600} height={1200} fill={`url(#${uid})`} />
-      <circle cx={sunX} cy={sunY} r={340} fill={`url(#${uid}-sun)`} />
-      <circle cx={sunX} cy={sunY} r={48} fill="#fffaf0" opacity={0.85} />
-      {Array.from({ length: 9 }, (_, i) => {
-        const span = 3400;
-        const drift = f * (0.22 + hash(i) * 0.28);
-        const cx = (((-500 + i * 390 + drift) % span) + span) % span - 500;
-        const cy = 40 + hash(i * 3) * 210;
-        const s = 0.72 + hash(i * 5) * 0.85;
-        const warm = kind === "afternoon";
-        const puff = warm ? "#fff6e8" : "#fffaf0";
-        const hi = warm ? "#ffffff" : "#ffffff";
-        const shade = warm ? "#e9dccb" : "#d4e0ea";
-        return (
-          <g key={i} transform={`translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) scale(${s.toFixed(3)})`} opacity={0.88}>
-            <ellipse cx={0} cy={6} rx={132} ry={28} fill={puff} />
-            <ellipse cx={-58} cy={-14} rx={64} ry={30} fill={puff} />
-            <ellipse cx={46} cy={-22} rx={78} ry={38} fill={hi} />
-            <ellipse cx={-18} cy={-28} rx={50} ry={22} fill={hi} opacity={0.85} />
-            <ellipse cx={90} cy={2} rx={54} ry={22} fill={puff} />
-            <ellipse cx={0} cy={16} rx={140} ry={14} fill={shade} opacity={0.55} />
-          </g>
-        );
-      })}
+      <rect x={-800} y={-360} width={3600} height={1400} fill={`url(#${uid})`} />
+      <circle cx={sunX} cy={sunY} r={160} fill={`url(#${uid}-sun)`} />
+      <circle cx={sunX} cy={sunY} r={28} fill="#fffdf6" />
+      {clouds.map((c) => (
+        <Cumulus key={c.seed} x={c.x} y={c.y} s={c.s} f={f} seed={c.seed} />
+      ))}
     </g>
   );
 };
@@ -257,7 +280,7 @@ function FarRidge({ y, f, seed, pale }: { y: number; f: number; seed: number; pa
     <g>
       <defs>
         <linearGradient id={`${uid}-air`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#d8e8ee" stopOpacity={pale ? 0.55 : 0.28} />
+          <stop offset="0%" stopColor="#d8e8ee" stopOpacity={pale ? 0.14 : 0.07} />
           <stop offset="100%" stopColor="#d8e8ee" stopOpacity={0} />
         </linearGradient>
         <filter id={`${uid}-soft`} x="-8%" y="-30%" width="116%" height="170%">
@@ -268,21 +291,25 @@ function FarRidge({ y, f, seed, pale }: { y: number; f: number; seed: number; pa
         <path d={d} fill={fill} />
         {blobs}
       </g>
-      <rect x={-500} y={y - 130} width={3100} height={170} fill={`url(#${uid}-air)`} />
+      <rect x={-500} y={y - 56} width={3100} height={96} fill={`url(#${uid}-air)`} />
     </g>
   );
 }
 
 export const SvgFarCanopy: React.FC<{
   y?: number; dense?: boolean; f?: number; seed?: number; ridgeOnly?: boolean;
+  /** a second foliage mass in front of the plants, so only crowns poke out (no lone lollipop trees) */
+  buryTrunks?: boolean;
 }> = ({
-  y = 280, dense = false, f = 0, seed = 1, ridgeOnly = false,
+  y = 280, dense = false, f = 0, seed = 1, ridgeOnly = false, buryTrunks = false,
 }) => {
   const pale = !dense;
   const amp = pale ? 0.38 : 0.9;
+  /* the treeline sits low so the clear blue sky and its clouds stay open (director, 2026-11-30) */
+  const drop = 82;
   const xs = ridgeOnly ? [] : scatterFar(dense ? 11 : 7, seed * 17 + (dense ? 9 : 2), -180, 2140);
   return (
-    <g>
+    <g transform={`translate(0, ${drop})`}>
       <FarRidge y={y + 18} f={f} seed={seed} pale={pale} />
       {xs.map((px, i) => {
         const s = (dense ? 0.26 : 0.15) + hash(seed + i * 4) * (dense ? 0.2 : 0.14);
@@ -301,6 +328,7 @@ export const SvgFarCanopy: React.FC<{
           </g>
         );
       })}
+      {buryTrunks && !ridgeOnly && <FarRidge y={y + 2} f={f} seed={seed + 1000} pale={pale} />}
       {Array.from({ length: dense ? 8 : 5 }, (_, i) => {
         const drift = ((f * (0.35 + hash(seed + i) * 0.45) + i * 210) % 2500) - 200;
         const my = y - 70 + hash(seed + i * 5) * 110 + noise2D(`mote-${seed}`, f * 0.04, i) * 6;
@@ -347,87 +375,24 @@ export const SvgWater: React.FC<{ y: number; h: number; f?: number; pond?: boole
   );
 };
 
+/** Palm: the detailed coconut palm. `h` keeps its old meaning of overall height. */
 export const SvgPalm: React.FC<{ x: number; y: number; h?: number; f?: number; flip?: boolean }> = ({
   x, y, h = 520, f = 0, flip,
-}) => {
-  const s = h / 520;
-  const w = breeze(f, x * 0.01, x);
-  const n = 5 + Math.floor(hash(x * 0.07) * 4);
-  return (
-    <g transform={`translate(${x}, ${y}) scale(${flip ? -s : s}, ${s})`}>
-      <ellipse cx={0} cy={6} rx={28} ry={8} fill="#1e2a12" opacity={0.22} />
-      <path d="M -10 0 Q -6 -220 0 -360 Q 6 -220 10 0 Z" fill="#8a6238" />
-      <path d="M -4 0 Q -2 -220 1 -360" stroke="#d4a060" strokeWidth={3} fill="none" opacity={0.35} />
-      {Array.from({ length: n }, (_, i) => {
-        const rot = -95 + (i / Math.max(1, n - 1)) * 190 + (hash(x + i * 11) - 0.5) * 22;
-        const len = 95 + hash(x + i * 3) * 50;
-        const flap = w * (4.5 + i * 0.8) + noise2D(`palm-${x}-${i}`, f * 0.06, i) * 3.2;
-        return (
-          <g key={i} transform={`translate(0, ${-350 + w * 3}) rotate(${(rot + flap).toFixed(1)})`}>
-            <path d={`M 0 0 Q ${len * 0.38} -14 ${len} 10 Q ${len * 0.42} 8 0 0 Z`} fill={i % 2 ? "#4a7a32" : "#5a8a3c"} />
-            <path d={`M 0 0 Q ${len * 0.34} -4 ${len * 0.96} 8`} stroke="#2a4a18" strokeWidth={1} fill="none" opacity={0.35} />
-          </g>
-        );
-      })}
-      <ellipse cx={-8} cy={-300} rx={7} ry={9} fill="#3a7a28" />
-      <ellipse cx={10} cy={-292} rx={6} ry={8} fill="#6a9a3c" />
-    </g>
-  );
-};
+}) => (
+  <CoconutPalm x={x} y={y} h={h * 0.76} f={f} seed={Math.round(Math.abs(x)) % 97} lean={(flip ? -1 : 1) * h * (0.05 + hash(x * 0.07) * 0.06)} />
+);
 
-export const SvgBanana: React.FC<{ x: number; y: number; h?: number; f?: number }> = ({ x, y, h = 320, f = 0 }) => {
-  const s = h / 320;
-  const sway = Math.sin(f * 0.025) * 1.8;
-  return (
-    <g transform={`translate(${x}, ${y}) scale(${s})`}>
-      <ellipse cx={0} cy={4} rx={36} ry={8} fill="#1e2a12" opacity={0.2} />
-      <rect x={-8} y={-90} width={16} height={94} fill="#6a8448" rx={4} />
-      {[-48, -22, 18, 48, -8].map((rot, i) => (
-        <g key={i} transform={`translate(0, -88) rotate(${rot + sway * (i % 2 ? 1 : -1)})`}>
-          <path d="M 0 0 C -18 -10 -28 70 0 150 C 28 70 18 -10 0 0 Z" fill={["#5e8a3a", "#6c9744", "#7aa24e", "#4e7a32", "#6a9a40"][i]} />
-          <path d="M 0 0 Q 0 80 0 148" stroke="#3a5a22" strokeWidth={1.2} fill="none" opacity={0.4} />
-        </g>
-      ))}
-    </g>
-  );
-};
+/** Banana: thick stem and broad torn leaves. */
+export const SvgBanana: React.FC<{ x: number; y: number; h?: number; f?: number }> = ({ x, y, h = 320, f = 0 }) => (
+  <FieldBanana x={x} y={y} h={h * 0.9} f={f} seed={Math.round(Math.abs(x)) % 89} />
+);
 
+/** Shade tree: the leaf-by-leaf mango. `fruit` is kept for callers; fruit dots no longer float on the crown. */
 export const SvgCanopyTree: React.FC<{ x: number; y: number; h?: number; fruit?: "mango" | "jamun" | "none"; f?: number }> = ({
-  x, y, h = 480, fruit = "none", f = 0,
-}) => {
-  const s = h / 480;
-  const col = fruit === "jamun" ? "#4a6a38" : "#5a8a3c";
-  const w = breeze(f, x * 0.008);
-  return (
-    <g transform={`translate(${x}, ${y}) scale(${s})`}>
-      <ellipse cx={0} cy={6} rx={42} ry={10} fill="#1e2a12" opacity={0.22} />
-      <path d="M -18 0 L -8 -220 L 10 -220 L 16 0 Z" fill="#6a4a28" />
-      <path d="M -8 -80 L -70 -140 L -40 -90 Z" fill="#5a3a1c" />
-      <path d="M 6 -100 L 64 -150 L 28 -88 Z" fill="#5a3a1c" />
-      <g transform={`rotate(${(w * 1.1).toFixed(2)} 0 0)`}>
-      <ellipse cx={-10 + w * 2} cy={-280} rx={120} ry={90} fill={col} />
-      <ellipse cx={50 + w * 3} cy={-250} rx={90} ry={70} fill="#6a9a48" />
-      <ellipse cx={-70 + w * 1.6} cy={-240} rx={80} ry={64} fill="#4e7a32" />
-      <ellipse cx={20 + w * 2.4} cy={-310} rx={70} ry={50} fill="#7aaa52" opacity={0.85} />
-      {fruit !== "none" &&
-        Array.from({ length: 14 }, (_, i) => {
-          const hx = hash(i * 2.2);
-          const hy = hash(i * 4.1);
-          return (
-            <ellipse
-              key={i}
-              cx={-80 + hx * 160}
-              cy={-320 + hy * 90}
-              rx={fruit === "jamun" ? 5 : 7}
-              ry={fruit === "jamun" ? 7 : 9}
-              fill={fruit === "jamun" ? "#5a2870" : "#e0a030"}
-            />
-          );
-        })}
-      </g>
-    </g>
-  );
-};
+  x, y, h = 480, f = 0,
+}) => (
+  <FieldMangoTree x={x} y={y} s={h / 1040} f={f} seed={Math.round(Math.abs(x)) % 83} density={0.55} flip={x > 960} />
+);
 
 export const SvgTulsi: React.FC<{ x: number; y: number; h?: number; f?: number }> = ({ x, y, h = 220, f = 0 }) => {
   const s = h / 220;

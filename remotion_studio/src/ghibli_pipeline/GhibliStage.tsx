@@ -112,7 +112,7 @@ export const GhibliLayer: React.FC<{
 export const GhibliPreload: React.FC<{ files: readonly string[] }> = ({ files }) => (
   <div style={{ position: "absolute", left: -16, top: -16, width: 8, height: 8, overflow: "hidden", opacity: 0.01, pointerEvents: "none" }}>
     {files.map((file) => (
-      <Img key={file} src={staticFile(file)} style={{ width: 2, height: 2 }} hidden />
+      <Img key={file} src={staticFile(file)} style={{ width: 2, height: 2 }} />
     ))}
   </div>
 );

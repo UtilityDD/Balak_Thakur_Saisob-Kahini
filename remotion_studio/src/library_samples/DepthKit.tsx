@@ -58,7 +58,8 @@ export const A = {
   shiuli: { width: 868, height: 1200, anchorX: 0.5047, anchorY: 0.985 },
 };
 
-export const PRELOAD = Object.values(F);
+/** Image props under library_samples/ are not on this machine. Do not preload them. */
+export const PRELOAD = Object.values(F).filter((file) => !file.startsWith("images/library_samples/"));
 
 export const SAMPLES = [
   {
@@ -91,6 +92,84 @@ export const SAMPLES = [
     en: "Titash riverbank · Bengal depth",
     note: "SVG bank, palms, water. Room enough to stand a boy on the kūl.",
   },
+  {
+    id: "vedic_house",
+    bn: "মেদিনীমণ্ডলের বৈদিক বাড়ি",
+    en: "Vedic house · ancestral brick and arches",
+    note: "Terracotta walls, cream bands, round arches. Balak in the main arch, Surendra on the veranda.",
+  },
+  {
+    id: "playing_field",
+    bn: "উজানচরের মাঠ",
+    en: "Ujanchar playing field · open grass",
+    note: "Village-edge ground under the big mango: beaten earth, huts and fields behind. Balak stands on the earth.",
+  },
+  {
+    id: "binoy_house",
+    bn: "বিনয়ের ঘর",
+    en: "Binoy's house · smaller mud and thatch",
+    note: "Do-chala, bamboo posts, low mud plinth. Binoy in the door, Balak in the yard.",
+  },
+  {
+    id: "lemon_court",
+    bn: "লেবুতলা",
+    en: "Lemon courtyard · Medinimandal",
+    note: "Lemon trees in fruit, a low brick edge. Balak stands in the shade.",
+  },
+  {
+    id: "vedic_shrine",
+    bn: "ঠাকুরঘর",
+    en: "Inner shrine · Medinimandal verandah",
+    note: "Dark brick room off the verandah. Balak sits in the opening, Charu on the floor.",
+  },
+  {
+    id: "vedic_kitchen",
+    bn: "রান্নার ঘর",
+    en: "Vedic cook-room · mud, chulha, thatch",
+    note: "Soot-stained mud wing. Balak in the door, Charu by the clay stove.",
+  },
+  {
+    id: "banana_grove",
+    bn: "কলাবাগান",
+    en: "Banana grove · by the kachari",
+    note: "Trodden earth path, shade, no house. Balak stands on the path.",
+  },
+  {
+    id: "friend_house",
+    bn: "বন্ধুর বাড়ি",
+    en: "Friend's house · mud and thatch",
+    note: "Narrower than the family house. Charu in the door, Balak in the yard.",
+  },
+  {
+    id: "medini_lane",
+    bn: "মেদিনীমণ্ডলের গলি",
+    en: "Medinimandal lane · brick wall and gate",
+    note: "Earth lane, one brick-and-cream wall, one wooden gate. Balak in the gate.",
+  },
+  {
+    id: "dheki_shed",
+    bn: "ঢেঁকিঘর",
+    en: "Dheki shed · under a mango",
+    note: "Open pounding shed. Charu at the lever, Balak clear of the pestle.",
+  },
+  {
+    id: "gayali_haat",
+    bn: "গয়ালী হাট",
+    en: "Gayali haat · bamboo stalls",
+    note: "Riverbank market. One far canal. Balak on the market earth.",
+  },
+  {
+    id: "birth_room",
+    bn: "জন্মঘর",
+    en: "Birth room · quiet inner mud room",
+    note: "Charpai, clay lamp, kolshi. Balak in the door, Charu beside the bed.",
+  },
+  {
+    id: "ujanchar_lane",
+    bn: "উজানচরের গলি",
+    en: "Ujanchar lane · a gali going away",
+    note: "The road narrows into the distance. Khar, bamboo, some tin. Animals on the road.",
+  },
 ] as const;
 
 export function sampleCam(
@@ -101,23 +180,26 @@ export function sampleCam(
   const truck = move?.truck ?? 64;
   const lift = move?.lift ?? 10;
   const push = move?.push ?? 1.2;
-  const rotFrom = move?.rotFrom ?? -0.85;
-  const rotTo = move?.rotTo ?? 0.7;
+  const rotFrom = move?.rotFrom ?? 0;
+  const rotTo = move?.rotTo ?? 0;
   const lookUp = move?.lookUp ?? 18;
-  const ease = { easing: Easing.inOut(Easing.cubic), extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
-  const zoom = interpolate(localF, [0, 88], [home.zoom, home.zoom * push], ease);
+  // One progress value drives every axis: a single ease in and a single ease out over the whole shot.
+  // (Separate keys per axis made the lift and the roll stop and restart in the middle of the move.)
+  const t = interpolate(localF, [0, SAMPLE_LEN - 1], [0, 1], {
+    easing: Easing.inOut(Easing.sin),
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  // zoom by a constant ratio so the push feels even from start to end
+  const zoom = home.zoom * Math.pow(push, t);
   return {
-    x: interpolate(localF, [0, 88], [home.x, home.x + truck], ease),
-    y: interpolate(localF, [0, 32, 88], [home.y - lookUp, home.y - lookUp * 0.25, home.y + lift], {
-      easing: Easing.inOut(Easing.sin),
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    }),
+    x: home.x + truck * t,
+    y: home.y - lookUp + (lookUp + lift) * t,
     zoom,
-    rot: interpolate(localF, [0, 40, 88], [rotFrom, rotFrom * 0.15, rotTo], ease),
+    rot: rotFrom + (rotTo - rotFrom) * t,
     dof: zoomProportionalDof(zoom),
     focus: 1,
-    shake: 0.08,
+    shake: 0,
   };
 }
 
@@ -197,7 +279,9 @@ export const GrassField: React.FC<{
   f?: number;
   kind?: "yard" | "bank";
   seed?: number;
-}> = ({ y = 888, h = 240, f = 0, kind = "yard", seed = 1 }) => {
+  /** false drops the built-in diagonal earth strip, for a place that draws its own footpath */
+  path?: boolean;
+}> = ({ y = 888, h = 240, f = 0, kind = "yard", seed = 1, path = true }) => {
   const x0 = -1100;
   const w = 4200;
   const bot = y + h + 80;
@@ -245,7 +329,7 @@ export const GrassField: React.FC<{
             />
           );
         })}
-        {kind === "yard" && (
+        {kind === "yard" && path && (
           <path
             d={`M ${x0 + w * 0.22} ${y + 28} C ${x0 + w * 0.38} ${y + 52}, ${x0 + w * 0.48} ${y + 70}, ${x0 + w * 0.58} ${bot - 40} C ${x0 + w * 0.52} ${bot}, ${x0 + w * 0.44} ${bot}, ${x0 + w * 0.4} ${y + 44} Z`}
             fill={earth}
@@ -383,10 +467,7 @@ export const SampleLabel: React.FC<{ index: number }> = ({ index }) => {
         textShadow: "0 1px 0 rgba(255,250,240,0.7)",
       }}
     >
-      <div style={{ fontFamily: BN_FONT, fontSize: 13, letterSpacing: 1.4, color: "#6a4e32", fontWeight: 700 }}>
-        SAMPLE {index + 1} of 5 · SVG rooms · character scale
-      </div>
-      <div style={{ fontFamily: BN_FONT, fontSize: 28, fontWeight: 700, color: "#2a1f14", lineHeight: 1.15, marginTop: 2 }}>
+      <div style={{ fontFamily: BN_FONT, fontSize: 28, fontWeight: 700, color: "#2a1f14", lineHeight: 1.15 }}>
         {s.bn}
       </div>
       <div style={{ fontFamily: BN_FONT, fontSize: 16, color: "#4a3828" }}>{s.en}</div>
@@ -418,10 +499,13 @@ export const SampleShell: React.FC<{
   const frame = useCurrentFrame();
   const lf = lifeF ?? frame;
   return (
-    <GhibliStage cam={cam} background={bg}>
+    <GhibliStage cam={cam} background={bg} stable>
       <GhibliPreload files={PRELOAD} />
       <GhibliLayer depth={0.1} parallaxDrift={0.006} extraBlur={0.4}>
         <SvgSky kind={skyKind} f={lf} />
+      </GhibliLayer>
+      <GhibliLayer depth={0.105} extraBlur={1.1} parallaxDrift={0.012}>
+        <GrassField y={390} h={620} f={lf} seed={3} kind="yard" />
       </GhibliLayer>
       {children}
       <GhibliLayer depth={1.22} extraBlur={3.1}>
