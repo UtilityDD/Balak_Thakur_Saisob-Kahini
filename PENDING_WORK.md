@@ -35,7 +35,23 @@ Rules that changed this week (details in the decision files):
 
 ## Next work, in order
 
-### 1. Ghibli Episode 5 rewrite: BUILD IN PROGRESS (2026-11-28)
+### 0. Library Sample 1 — standard locked (2026-11-30)
+- Gold picture: `LibrarySample01` / `Sample01_UjancharHouse.tsx`. Agent guide: main repo `docs/LIBRARY_ASSET_STANDARD.md` and worktree `AGENT_LIBRARY_ASSET_STANDARD.md` (LIB-ASSET-01). **Do not generate Samples 2–5 until the director names the next place.**
+- Studio: play **LibrarySample01** at http://localhost:3100 (LAN http://192.168.1.8:3100).
+
+### 1. Ghibli Episode 5 rewrite: GPU PUBLISH CUT DELIVERED (2026-11-29)
+- RENDER 2026-11-29 morning: `Episode05GhibliRewrite` joined and copied to `03_Episodes/Episode_05_Tortoise_and_Gentle_Cow/04_Video_Assembly/Ghibli_Test_Render/Episode05GhibliRewrite_2026-11-29.mp4` + `_bn.srt` (9,891 frames, 6:52.7, -16.8 LUFS / -3.2 dBTP, 104 captions). GPU `--gl=angle`. Scene 04 needed 80-frame pieces after Chrome crashes. Next: director watch; no extra GPU agents unless a recut is asked.
+- AUDIO 2026-11-28 night: new Enzo `01a_Narrator_Kachari.wav` (11.57 s, 278 f, -16.0 LUFS / -1.5 dBTP, 48 kHz) is in. The director dropped it in `Voice_WAVs_Full_Rewrite/Normalized_48k` at 21:40; STT is the kachari/Surenbabu rewrite, not the old 02f tortoise-play take. Prepared into `public/audio/ep05_ghibli_rewrite/` and timing rebuilt. Wrong 10.67 s take kept at `Voice_WAVs_Full_Rewrite/_wrong_takes/01a_Narrator_Kachari_02f_text_10p67s.wav`. Refresh Studio and scrub 01a (starts 775) through 01b. Loudnorm used dynamic mode on this clip (peak ceiling); length unchanged.
+- CAMERA 2026-11-28 night: first Scene 01 talking shots (01a push, 01b Charu, 01c Surendra) sat too low after porch marks 786→898. `headY` had been dividing the sit→face offset by zoom, so CUs aimed at the chest. Restored a constant 146 px world offset (this afternoon's Shot 2: porch 786, cam y 640). Same in Scene 03 porch CUs and `bake_ep05r_cu_plates.py`.
+- AUDIO 2026-11-28 night: Scene 01 was playing two leftover beds on top of the rewrite voices. Removed the English family-meal walla (`adults_murmur_laugh`) under the slip, and cut the source-card bansuri so it ends at AG1 instead of running into 01a. Voices themselves are the rewrite takes (`ep05_ghibli_rewrite/01a`–`01g`), not the old tortoise episode.
+- FINE-TUNE 2026-11-28 evening: five agents on the brief's FINE-TUNE PASS section (Scene 01 Charu chore + nature; Scene 03 lane, banana grove, field, river; Scene 04 banana garden ground + framing; Scenes 02/05 nature; new Ep05RiverLife.tsx + outro). Picture only; review stills in ep5ft_*/; then sound pass, director approval, GPU render.
+- BUILD 2026-11-28 night: Scene 03 afternoon river and Scene 05 AG14 now use the same Ep05RiverLife as the outro (flow, geese, cormorant, butterflies). Place dissolves start 30 frames before their captions, so the jam tree is on screen when that line is spoken. Preview stills `check_ep05r/prev_*.png`.
+- BASE 2026-11-28 (director): the director's own commit `f703a19` ("veranda layout editor, porch marks, and CU detail
+  plates") is the latest work and the base for everything after it. Scene 01 and Scene 03 character, mat and thali
+  positions come from the JSON marks in `public/ep05r_layout/` (`s01_veranda.json`, `s03_yard.json`, read by
+  `episode05_rewrite/layoutMarks.ts`); the director sets and saves them in the Studio composition `Ep05RLayoutEditor`.
+  Never hard-code over them or revert them. Soft close-ups use the baked plates in `public/images/ghibli_ep05r/cu/`
+  (`scripts/bake_ep05r_cu_plates.py`). Build on this commit; do not overwrite it with older agent output.
 - UPDATE 2026-11-28 (review fixes): the compound tortoises sit on the grass; the flashback shows one Biru and the overturn lands on the line; talking shots in scenes 2 to 5 come in closer; the outro glimpse no longer keeps the riverbank child, and the series-name caption no longer doubles the lockup.
 - UPDATE 2026-11-28 (staging fix): scene 1 people, mat, leaf and the slip now sit on the new porch and he leaves along the planks. Talking lines cut closer in scenes 1 to 5. The field's end is a debdaru and the riverbank tree is a jamun. The lane walk is on the path. Stills `check_ep05r/fix_*.png`.
 - UPDATE 2026-11-28 (houses): the director said the houses still looked too poor. Rebuilt from the book: this chapter is the kachari, not the later poor tin hut. Family veranda, Binoy’s two houses and the village lane are now kept homes (smooth plaster, sound thatch, high brick plinth). Stills `check_ep05r/house_*.png`.

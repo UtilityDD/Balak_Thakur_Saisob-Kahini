@@ -19,6 +19,7 @@ import { VillageFieldQA } from "./episode06/qa/VillageFieldQA";
 import { StandingChild6QA } from "./episode06/qa/StandingChild6QA";
 import { SeatedChild6QA } from "./episode06/qa/SeatedChild6QA";
 import { Cast06QA } from "./episode06/qa/Cast06QA";
+import { Cast07QA } from "./ghibli_pipeline/episode07_rewrite/Cast07QA";
 import { Props06QA } from "./episode06/qa/Props06QA";
 import { VillageLifeQA } from "./episode06/qa/VillageLifeQA";
 import { SCENE02, Scene02Demo } from "./cinematic/Scene02Demo";
@@ -43,10 +44,16 @@ import { EP04G_TOTAL_FRAMES } from "./ghibli_pipeline/episode04/timing";
 import { Episode05 } from "./episode05/Episode05";
 import { Episode05Ghibli } from "./ghibli_pipeline/episode05/Episode05Ghibli";
 import { Episode05Rewrite } from "./ghibli_pipeline/episode05_rewrite/Episode05Rewrite";
+import { Episode06Rewrite } from "./ghibli_pipeline/episode06_rewrite/Episode06Rewrite";
+import { EP06R_TOTAL_FRAMES } from "./ghibli_pipeline/episode06_rewrite/timing";
+import { Episode07Rewrite } from "./ghibli_pipeline/episode07_rewrite/Episode07Rewrite";
+import { EP07R_TOTAL_FRAMES } from "./ghibli_pipeline/episode07_rewrite/timing";
 import { Ep05RLayoutEditor } from "./ghibli_pipeline/episode05_rewrite/Ep05RLayoutEditor";
 import { EP05R_TOTAL_FRAMES } from "./ghibli_pipeline/episode05_rewrite/timing";
 import { Ep05RewriteCastQA } from "./ghibli_pipeline/episode05_rewrite/Ep05RewriteCastQA";
 import { BalakRef2PoseQA } from "./ghibli_pipeline/core/BalakRef2PoseQA";
+import { RigLabPOC, RIG_LAB_POC_FRAMES } from "./rig_lab/RigLabPOC";
+import { RigPoseEditor, RIG_POSE_EDITOR_FRAMES } from "./rig_lab/RigPoseEditor";
 import { Episode06Ghibli } from "./ghibli_pipeline/episode06/Episode06Ghibli";
 import { EP05_TOTAL_FRAMES } from "./episode05/timing";
 import { Episode06 } from "./episode06/Episode06";
@@ -57,10 +64,19 @@ import { S2_EP01_TOTAL_FRAMES } from "./param_bismoy_ep01/timing";
 import { ParamBismoyPaintedDemo, PAINTED_DEMO_FRAMES } from "./param_bismoy_ep01/ParamBismoyPaintedDemo";
 import { RefTracedQA } from "./cinematic/thakur/qa/RefTracedQA";
 import { GhibliAnimeTest } from "./ghibli_demo/GhibliAnimeTest";
+import { LibrarySample01, LibrarySample02, LibrarySample03, LibrarySample04, LibrarySample05, LibrarySamples, SAMPLE_LEN, SAMPLE_TOTAL } from "./library_samples/LibrarySamples";
+import { LibrarySampleSheet } from "./library_samples/SampleSheet";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="LibrarySamples" component={LibrarySamples} durationInFrames={SAMPLE_TOTAL} fps={24} width={1920} height={1080} />
+      <Composition id="LibrarySample01" component={LibrarySample01} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="LibrarySample02" component={LibrarySample02} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="LibrarySample03" component={LibrarySample03} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="LibrarySample04" component={LibrarySample04} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="LibrarySample05" component={LibrarySample05} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+      <Composition id="LibrarySampleSheet" component={LibrarySampleSheet} durationInFrames={1} fps={24} width={1920} height={1080} />
       <Composition id="GhibliAnimeTest" component={GhibliAnimeTest} durationInFrames={96} fps={24} width={1920} height={1080} />
       <Composition id="ThakurRefTracedQA" component={RefTracedQA} durationInFrames={96} fps={24} width={1920} height={1080} />
       <Composition id="ThakurGestureSheet" component={ThakurGestureSheet} durationInFrames={144} fps={24} width={1920} height={1080} />
@@ -84,9 +100,13 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Episode05Ghibli" component={Episode05Ghibli} durationInFrames={EP05_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
       <Composition id="Episode05GhibliTest" component={Episode05Ghibli} durationInFrames={EP05_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
       <Composition id="Episode05GhibliRewrite" component={Episode05Rewrite} durationInFrames={EP05R_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
+      <Composition id="Episode06GhibliRewrite" component={Episode06Rewrite} durationInFrames={EP06R_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
+      <Composition id="Episode07GhibliRewrite" component={Episode07Rewrite} durationInFrames={EP07R_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
       <Composition id="Ep05RLayoutEditor" component={Ep05RLayoutEditor} durationInFrames={1} fps={24} width={1920} height={1080} />
       <Composition id="Ep05RewriteCastQA" component={Ep05RewriteCastQA} durationInFrames={240} fps={24} width={1920} height={1080} />
       <Composition id="BalakRef2PoseQA" component={BalakRef2PoseQA} durationInFrames={480} fps={24} width={1920} height={1080} />
+      <Composition id="RigLabPOC" component={RigLabPOC} durationInFrames={RIG_LAB_POC_FRAMES} fps={24} width={1920} height={1080} />
+      <Composition id="RigPoseEditor" component={RigPoseEditor} durationInFrames={RIG_POSE_EDITOR_FRAMES} fps={24} width={1920} height={1080} />
       <Composition id="Episode06" component={Episode06} durationInFrames={EP06_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
       <Composition id="Episode06GhibliTest" component={Episode06Ghibli} durationInFrames={EP06_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
       <Composition id="Episode03" component={Episode03} durationInFrames={EP03_TOTAL_FRAMES} fps={24} width={1920} height={1080} />
@@ -127,6 +147,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="StandingChild6QA" component={StandingChild6QA} durationInFrames={240} fps={24} width={1920} height={1080} />
       <Composition id="SeatedChild6QA" component={SeatedChild6QA} durationInFrames={240} fps={24} width={1920} height={1080} />
       <Composition id="Cast06QA" component={Cast06QA} durationInFrames={240} fps={24} width={1920} height={1080} />
+      <Composition id="Cast07QA" component={Cast07QA} durationInFrames={240} fps={24} width={1920} height={1080} />
       <Composition id="Props06QA" component={Props06QA} durationInFrames={240} fps={24} width={1920} height={1080} />
       <Composition id="VillageLifeQA" component={VillageLifeQA} durationInFrames={240} fps={24} width={1920} height={1080} />
       <Composition id="CastLineup" component={CastLineup} durationInFrames={240} fps={24} width={1920} height={1080} />
