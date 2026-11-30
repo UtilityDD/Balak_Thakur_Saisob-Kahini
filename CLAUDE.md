@@ -2,7 +2,7 @@
 
 Read this first. It says what this project is, where things live, how work is done and the rules the director has
 set. The director (the user) makes all creative decisions. Follow these rules; do not invent new ones.
-Last refreshed 2026-11-21.
+Last refreshed 2026-11-30.
 
 ## What this is
 "Stories of Balak Thakur" (ছোটদের বালক ঠাকুরের গল্প): a 19-episode Bengali children's animated series about the
@@ -96,6 +96,12 @@ pause; voices at -16 LUFS / -1.5 dBTP, SFX 0.15 to 0.45, loops 0.25 or below; pr
 - Inner courtyard: `CourtyardBack`, `CourtyardFloor` in `src/cinematic/sets/Interiors.tsx` (STO-03).
 - Ujanchar village house: `src/cinematic/sets/UjancharHouse.tsx` (STO-10, STO-17), the Episode 2 go-saap courtyard
   as one shared set with "morning" and "dawn" light; read its header for the API.
+- From 2026-11-30 (STO-25 / GHB-PLATE-02): new camera worlds are SVG architecture + image props/textures, not
+  complete painted backgrounds. Grass is a receding yard or bank (short blades), never a close-up leaf photograph
+  as a rectangular hedge. Village houses are mud, bamboo and do-chala thatch, never a steel frame or a modern wing
+  roof; the Ujanchar family house is humble (STO-10). Every village scene has flower plants, tiny grass flowers,
+  butterflies, birds and plants that animate naturally (plants breathe, they do not dance). Place canon (tin pathshala, kept kachari, family thatch vs later poor tin hut):
+ `02_Shared_Assets/SVG_ImageProp_Library_REVIEW.html` (the director's review desk: made-SVG links, image thumbnails, click-to-comment). Serve with `python C:\Dipankar\Balak_Thakur_Production\_asset_census\review_server.py` (http://127.0.0.1:3200). **How to generate other assets:** [docs/LIBRARY_ASSET_STANDARD.md](docs/LIBRARY_ASSET_STANDARD.md) (LIB-ASSET-01). Gold picture is Sample 1 (`LibrarySample01`). One place at a time; do not generate Samples 2–5 until the director asks.
 
 ## Pauses (the story clock)
 - Pauses live in the `PAUSES` table of the episode's generator (`scripts/build_ep02_timing.js`,
@@ -137,6 +143,10 @@ Remotion commands run from `remotion_studio` in the production worktree, `script
   Replace a placeholder by dropping a recording in under the same name (sfx-from-commons skill).
 
 ## Where decisions and knowledge live
+- [docs/LIBRARY_ASSET_STANDARD.md](docs/LIBRARY_ASSET_STANDARD.md): how to generate SVG camera-worlds (LIB-ASSET-01). Sample 1 is the gold reference.
+- [docs/AGENT_PLAYBOOK.md](docs/AGENT_PLAYBOOK.md): READ FIRST before any build or update. The detailed how-to for every kind of work
+  (new episode, scene, acting, backgrounds and grounding, props, nature, camera, pauses, sound, joins, updates, renders), the
+  technical-issue catalogue, the completion contract, the verification checklist and the report template.
 - [01_Series_Bible/DIRECTOR_DECISIONS.md](01_Series_Bible/DIRECTOR_DECISIONS.md): creative rules (BAL, CHR, MOT, CAM,
   STO, ANI, TTL, AUD).
 - [docs/PIPELINE_DECISIONS.md](docs/PIPELINE_DECISIONS.md): technical and process rules, timing generator, pauses,
