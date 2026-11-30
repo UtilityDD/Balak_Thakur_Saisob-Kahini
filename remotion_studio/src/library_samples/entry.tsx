@@ -23,9 +23,23 @@ import {
   LibrarySample18,
   SAMPLE_LEN,
 } from "./LibrarySamples";
+import {
+  NatureCreaturesComp,
+  NatureMissingQA,
+  NatureParticlesComp,
+  NaturePlantsComp,
+  NatureTreesComp,
+  NatureWaterComp,
+} from "./nature/NatureMissingQA";
 
 const Root: React.FC = () => (
   <>
+    <Composition id="Nature-trees" component={NatureTreesComp} durationInFrames={96} fps={24} width={1920} height={1080} />
+    <Composition id="Nature-plants" component={NaturePlantsComp} durationInFrames={96} fps={24} width={1920} height={1080} />
+    <Composition id="Nature-water" component={NatureWaterComp} durationInFrames={96} fps={24} width={1920} height={1080} />
+    <Composition id="Nature-creatures" component={NatureCreaturesComp} durationInFrames={96} fps={24} width={1920} height={1080} />
+    <Composition id="Nature-particles" component={NatureParticlesComp} durationInFrames={96} fps={24} width={1920} height={1080} />
+    <Composition id="Nature-missing-39" component={NatureMissingQA} durationInFrames={96} fps={24} width={1920} height={1080} />
     <Composition id="Ujanchar-house" component={LibrarySample01} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
     <Composition id="Krishnanagar-kachari" component={LibrarySample02} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
     <Composition id="Lababus-pathshala" component={LibrarySample03} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />

@@ -1,0 +1,285 @@
+id	component	file	export_name	bn_name	en_name	category	used_in_episodes	notes	reusable
+SET-UJ-HOUSE	UjancharHouse	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharHouse	উজানচর বাড়ি	Ujanchar village house compound	place_set	2,3,5,6	STO-10/STO-17 shared mud-thatch courtyard; morning|dawn	yes
+SET-UJ-BACK	UjancharBackdrop	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharBackdrop	উজানচর পটভূমি	Ujanchar backdrop layers	place_set	2,3,5,6	sky+jungle+trees+yard+cow layers	yes
+SET-UJ-FIELD	UjancharVillageField	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	UjancharVillageField	উজানচর খেলার মাঠ	Ujanchar playing field / lane / friend house	place_set	6	STO-21; views field|house|lane; times lateMorning|afternoon|sunset	yes
+SET-VILLAGE-BACK	VillageBackdrop	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	VillageBackdrop	গ্রাম পটভূমি	Village field backdrop	place_set	6	layer API for field set	yes
+SET-KACHARI	KrishnanagarKachari	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	KrishnanagarKachari	কৃষ্ণনগর কাছারি	Krishnanagar kachari compound	place_set	5	STO-20; views compound|corner|grove	yes
+SET-KACHARI-BACK	KachariBackdrop	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	KachariBackdrop	কাছারি পটভূমি	Kachari backdrop layers	place_set	5		yes
+SET-PATHSHALA	LababuPathshala	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	LababuPathshala	লববাবুর পাঠশালা	Lababu pathshala schoolhouse	place_set	6,7	book ch. তেরো; tin chouchala; glimpse Ep6 outro	yes
+SET-PATH-BACK	PathshalaBackdrop	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	PathshalaBackdrop	পাঠশালা পটভূমি	Pathshala backdrop	place_set	6,7		yes
+SET-VEDIC-COURT	VedicCourtyardDay	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	VedicCourtyardDay	বৈদিক উঠোন (দিন)	Vedic house courtyard by day	place_set	4	STO-02/03/19; morning|afternoon	yes
+SET-THAKURGHAR	ThakurGhar	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	ThakurGhar	ঠাকুরঘর	Family shrine room interior	place_set	4	rite props via show=	yes
+SET-VERANDA	VedicShrineVeranda	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	VedicShrineVeranda	ঠাকুরঘর বারান্দা	Shrine door from veranda	place_set	4		yes
+SET-POND	VedicPondDay	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	VedicPondDay	পুকুর (দিন)	Pond by Vedic house daylight	place_set	4	SVG mandar+ghat+water	yes
+SET-BAIDIK	BaidikBariDay	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	BaidikBariDay	বৈদিক বাড়ি (দিন)	Vedic house exterior day	place_set	1,2	STO-02 established exterior	yes
+SET-COURT-BACK	CourtyardBack	remotion_studio/src/cinematic/sets/Interiors.tsx	CourtyardBack	উঠোন পিছন	Inner courtyard back (night Ep1)	place_set	1,2,3	STO-03	yes
+SET-COURT-FLOOR	CourtyardFloor	remotion_studio/src/cinematic/sets/Interiors.tsx	CourtyardFloor	উঠোন মেঝে	Inner courtyard floor	place_set	1,2,3		yes
+SET-SUTIKA	SutikaRoom	remotion_studio/src/cinematic/sets/S05_Sets.tsx	SutikaRoom	সুতিকা ঘর	Lying-in room	place_set	1		yes
+SET-ROOM	RoomWall	remotion_studio/src/cinematic/sets/S06_Room.tsx	RoomWall	ঘরের দেয়াল	Thakurma room wall	place_set	1	with RoomFloor	yes
+SET-ROOM-FLOOR	RoomFloor	remotion_studio/src/cinematic/sets/S06_Room.tsx	RoomFloor	ঘরের মেঝে	Thakurma room floor	place_set	1		yes
+SET-BAITHAK	BaithakWall	remotion_studio/src/cinematic/sets/Interiors.tsx	BaithakWall	বৈঠকখানা	Baithak wall with tiger	place_set	1		yes
+SET-MANDAP	KaliMandap	remotion_studio/src/cinematic/sets/Sacred.tsx	KaliMandap	কালী মণ্ডপ	Kali puja mandap (no goddess figure)	place_set	1	presence as light only	yes
+SET-LANE	LaneBackdrop	remotion_studio/src/cinematic/sets/Exteriors.tsx	LaneBackdrop	গলি	Village lane night Diwali	place_set	1		yes
+SET-LANE-WALL	LaneWall	remotion_studio/src/cinematic/sets/Exteriors.tsx	LaneWall	গলির দেয়াল	Lane wall	place_set	1		yes
+SET-PADMA-DAY	PadmaDay	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	PadmaDay	পদ্মা নদী (দিন)	Padma river day	place_set	1		yes
+SET-PADMA-NIGHT	PadmaNight	remotion_studio/src/cinematic/sets/Exteriors.tsx	PadmaNight	পদ্মা নদী (রাত)	Padma river night	place_set	1		yes
+SET-NEAR-VILL	NearVillage	remotion_studio/src/cinematic/sets/Exteriors.tsx	NearVillage	কাছের গ্রাম	Near bank village night	place_set	1		yes
+SET-FIELDS	VillageFields	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	VillageFields	ক্ষেত	Village fields establish	place_set	1,2		yes
+SET-STATION	Station	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Station	স্টেশন	River steamer station	place_set	1		yes
+SET-BAZAAR	Bazaar	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Bazaar	বাজার	Bazaar stalls	place_set	1		yes
+SET-KITCHEN	GreatKitchen	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	GreatKitchen	বড় রান্নাঘর	Great kitchen	place_set	1		yes
+SET-MAKTAB	Maktab	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Maktab	মক্তব	Maktab schoolhouse	place_set	1		yes
+SET-MAP	StoryMap	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	StoryMap	গল্পের মানচিত্র	Story journey map	place_set	1		partial
+SET-AERIAL	AerialEstablish	remotion_studio/src/cinematic/sets/AerialEstablish.tsx	AerialEstablish		Aerial pull-back wrapper	place_set		camera wrapper not art	yes
+SET-SKIN	SetSkinContext	remotion_studio/src/cinematic/sets/SetSkin.tsx	SetSkinContext		Set skin injection context	place_set	6 ghibli	API only	yes
+ARCH-UJ-HUT	UjancharHut	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharHut	কাদা বাড়ি	Mud thatched hut	architecture	2,3,5,6	re-export of Hut	yes
+ARCH-UJ-FENCE	UjancharFenceRun	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharFenceRun	বাঁশের বেড়া	Bamboo lattice fence run	architecture	2,3,5,6		yes
+ARCH-UJ-BUSH	UjancharBush	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharBush	ঝোপ	Fence-foot bush	nature	2,3,5,6	optional jaba flowers	yes
+ARCH-UJ-BROOM	UjancharBroom	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharBroom	ঝাঁটা	Clay-yard broom	prop	2,3,5,6		yes
+ARCH-UJ-KOLSHI	UjancharKolshi	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharKolshi	কলসি	Clay pot by hut	prop	2,3,5,6	set dressing pot	yes
+ARCH-UJ-TULSI	UjancharTulsiMancha	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharTulsiMancha	তুলসী মঞ্চ	Tulsi mancha with pradip niche	architecture	2,3,5,6	lamp unlit|lit|none	yes
+ARCH-UJ-JABA	JabaShrub	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	JabaShrub	জবা ঝোপ	Hibiscus shrub	nature	2,3	pickable flowers	yes
+ARCH-UJ-JABA-FL	UjancharJabaFlower	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharJabaFlower	জবা ফুল	Single hibiscus flower	nature	2,3		yes
+ARCH-UJ-LEMON	UjancharLemonTree	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharLemonTree	লেবু গাছ	Lemon tree	nature	2,3,5,6		yes
+ARCH-UJ-GRASS	UjancharForegroundGrass	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharForegroundGrass	কাছের ঘাস	Foreground grass tufts	nature	2,3,5,6		yes
+ARCH-UJ-LEAVES	UjancharNearLeaves	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharNearLeaves	পাতা	Near leaf sprays	nature	2,3,5,6		yes
+ARCH-UJ-MIST	UjancharMist	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharMist	কুয়াশা	Dawn mist	fx	3		yes
+ARCH-UJ-SKY	UjancharSkyLayer	remotion_studio/src/cinematic/sets/UjancharHouse.tsx	UjancharSkyLayer	আকাশ	SVG sky layer	sky_water	2,3,5,6		yes
+PROP-HAY	Haystack	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	Haystack	খড়ের স্তূপ	Haystack (~2m)	prop	6		yes
+PROP-LOG	FallenLog	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	FallenLog	পতিত গুঁড়ি	Fallen log with seats	prop	6		yes
+PROP-JAR	GlassJar	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	GlassJar	কাচের জার	Sweet-stall glass jar	prop	6	kinds lozenge|batasha|toffee|empty	yes
+PROP-SACK	JuteSack	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	JuteSack	পাটের বস্তা	Jute grain sack	prop	6		yes
+PROP-STALL	SweetStall	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	SweetStall	মুদির দোকান	Sweet / mudir stall	architecture	6		yes
+PROP-SHIRT	ShirtOnPeg	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	ShirtOnPeg	পেগে জামা	Shirt on bamboo peg	prop	6		yes
+PROP-CLINE	ClothesLine	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	ClothesLine	কাপড় শুকানোর দড়ি	Clothes line	prop	6	sari+gamchha	yes
+PROP-GOURD	GourdVine	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	GourdVine	লাউয়ের লতা	Bottle-gourd vine on thatch	nature	6		yes
+FX-LONGSHADOW	LongShadow	remotion_studio/src/cinematic/sets/UjancharVillageField.tsx	LongShadow	লম্বা ছায়া	Sunset long shadow	fx	6		yes
+ARCH-MUD	MudHouse	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	MudHouse	কাদা বাড়ি	Parametric mud house	architecture	5,6	door/window/pots/broom/smoke	yes
+ARCH-KACH-FRONT	KachariFront	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	KachariFront	কাছারি সামনে	Kachari front facade+veranda	architecture	5		yes
+ARCH-KACH-BACK	KachariBack	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	KachariBack	কাছারি পিছন	Kachari back wall+door	architecture	5		yes
+NAT-MANGO	MangoTree	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	MangoTree	আম গাছ	Big mango tree	nature	5,6,7	parametric canopy	yes
+NAT-BANANA-P	BananaPlant	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	BananaPlant	কলা গাছ	Detailed banana plant	nature	5,6	tears/suckers/flower	yes
+PROP-BASKET	BambooBasket	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	BambooBasket	ঝুড়ি	Tipped bamboo basket	prop	5		yes
+PROP-TRELLIS	CucumberTrellis	remotion_studio/src/cinematic/sets/KrishnanagarKachari.tsx	CucumberTrellis	শশার মাচা	Cucumber vine trellis	nature	5	torn 0..1	yes
+PROP-PALMMAT	PalmMat	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	PalmMat	চাটাই	Woven palm-leaf mat	prop	6,7		yes
+PROP-SLATE-P	Slate	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	Slate	স্লেট	School slate	prop	6,7	pathshala variant	yes
+PROP-CHALK	Chalk	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	Chalk	খড়ি	Chalk stick	prop	6,7		yes
+PROP-GACHHA	Gachha	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	Gachha	গাছা	Wooden stump seat	prop	6,7		yes
+PROP-MACHAN	BambooMachan	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	BambooMachan	বাঁশের মাচা	Raised bamboo platform bench	architecture	6,7		yes
+PROP-CANE	Cane	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	Cane	বেত	Teacher cane	prop	6,7		yes
+PROP-DESK	TeacherDesk	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	TeacherDesk	গুরুর টেবিল	Teacher low desk	prop	6,7	cane+inkpot	yes
+ARCH-PATH-INT	PathshalaInterior	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	PathshalaInterior	পাঠশালা ভিতর	Furnished schoolroom interior	architecture	6,7		yes
+ARCH-PATH-BLD	PathshalaBuilding	remotion_studio/src/cinematic/sets/LababuPathshala.tsx	PathshalaBuilding	পাঠশালা ঘর	Tin-roof school building	architecture	6,7		yes
+PROP-GOBINDA	BrassGobinda	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	BrassGobinda	গোবিন্দ	Brass Gobinda idol	prop	4	no glow BAL-05	yes
+PROP-GOPAL	StoneGopal	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	StoneGopal	গোপাল	Small stone Gopal	prop	4		yes
+PROP-SHALAGRAM	ShalagramThrone	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	ShalagramThrone	শালগ্রাম	Shalagram on throne	prop	4		yes
+PROP-KHAT	KhatThrone	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	KhatThrone	খাট সিংহাসন	Carved teak khat throne	architecture	4		yes
+PROP-FOPRA	Fopra	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	Fopra	ফোপড়া	Coconut soft pulp piece	prop	4		yes
+PROP-BOWL	StoneBowl	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	StoneBowl	পাথরের বাটি	Stone coconut-water bowl	prop	4		yes
+PROP-COCONUT	GreenCoconut	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	GreenCoconut	ডাব	Cut green coconut	prop	4		yes
+PROP-CONCH	Conch	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	Conch	শঙ্খ	Conch on stand	prop	4		yes
+PROP-BELL	BrassBell	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	BrassBell	ঘণ্টা	Brass hand bell	prop	4		yes
+PROP-KOSHA	KoshaKushi	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	KoshaKushi	কোশা-কুশি	Copper kosha-kushi	prop	4		yes
+PROP-FLOWERPL	FlowerPlate	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	FlowerPlate	ফুলের থালা	Brass flower/bel plate	prop	4		yes
+PROP-GHOT	MangalGhot	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	MangalGhot	মঙ্গল ঘট	Mangal ghot	prop	4		yes
+PROP-LAMP	BrassLamp	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	BrassLamp	প্রদীপ/পিলসুজ	Brass lamp pilsuj|pradip	prop	4		yes
+PROP-DHOOP	DhoopDani	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	DhoopDani	ধূপদানি	Incense burner	prop	4		yes
+NAT-MANDAR	MandarTree	remotion_studio/src/cinematic/sets/VedicHouseDay.tsx	MandarTree	মন্দার গাছ	Mandar/coral tree at pond (internal+drawn)	nature	4	drawn inside VedicPondDay; MandarRaceme/Leaf internal	yes
+SKY-DAY	DaySky	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	DaySky	দিনের আকাশ	Day sky with sun	sky_water	1,2,3	SVG	yes
+NAT-BIRDS	Birds	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Birds	পাখি	Simple bird flock silhouettes	life	1,2,3		yes
+NAT-PALM	Palm	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Palm	নারকেল গাছ	Coconut palm	nature	1,2,3,5,6	reused widely	yes
+NAT-BANANA	Banana	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Banana	কলা গাছ	Simple banana tree	nature	1,2,3,5,6	simpler than BananaPlant	yes
+ARCH-DAYHUT	DayHut	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	DayHut	কুঁড়েঘর	Simple day hut	architecture	1,2		yes
+NAT-BANYAN	Banyan	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Banyan	বট গাছ	Banyan tree	nature	1		yes
+WATER-BOATS	Boats	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Boats	নৌকা	River boats group	prop	1	uses internal Boat	yes
+WATER-BANK	NearBank	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	NearBank	তীর	Near river bank	sky_water	1		yes
+PROP-STEAMER	Steamer	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	Steamer	স্টিমার	River steamer	prop	1		yes
+PROP-POT	GiantPot	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	GiantPot	বড় হাঁড়ি	Giant cooking pot	prop	1		yes
+PROP-RICE	RiceHeaps	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	RiceHeaps	চালের স্তূপ	Rice heaps	prop	1		yes
+PROP-SACK-R	RiceSack	remotion_studio/src/cinematic/sets/S01_DaySets.tsx	RiceSack	চালের বস্তা	Rice sack	prop	1		yes
+SKY-AMAV	AmavasyaSky	remotion_studio/src/cinematic/sets/Exteriors.tsx	AmavasyaSky	অমাবস্যার আকাশ	New-moon night sky	sky_water	1		yes
+WATER-FARBANK	FarBank	remotion_studio/src/cinematic/sets/Exteriors.tsx	FarBank	দূর তীর	Far river bank	sky_water	1		yes
+NAT-FG-PALM	ForegroundPalms	remotion_studio/src/cinematic/sets/Exteriors.tsx	ForegroundPalms	কাছের তাল	Foreground palms night	nature	1		yes
+PROP-TAKHAT	Takhat	remotion_studio/src/cinematic/sets/Interiors.tsx	Takhat	তখত	Takhat platform	prop	1		yes
+PROP-BOLSTER	Bolster	remotion_studio/src/cinematic/sets/Interiors.tsx	Bolster	বালিশ	Bolster cushion	prop	1		yes
+PROP-HOOKAH	Hookah	remotion_studio/src/cinematic/sets/Interiors.tsx	Hookah	হুঁকা	Hookah	prop	1		yes
+PROP-LANTERN	HurricaneLantern	remotion_studio/src/cinematic/sets/Interiors.tsx	HurricaneLantern	হারিকেন	Hurricane lantern	prop	1,2		yes
+PROP-MANDAP-N	MandapNook	remotion_studio/src/cinematic/sets/Interiors.tsx	MandapNook	মণ্ডপ কোণ	House mandap nook	architecture	1		yes
+PROP-DHAK	Dhak	remotion_studio/src/cinematic/sets/Interiors.tsx	Dhak	ঢাক	Dhak drum	prop	1		yes
+PROP-KANSOR	KansorMuri	remotion_studio/src/cinematic/sets/Interiors.tsx	KansorMuri	কাঁসার মুড়ি	Brass bowl of muri	prop	1		yes
+PROP-TULSI	TulsiMancha	remotion_studio/src/cinematic/sets/Interiors.tsx	TulsiMancha	তুলসী মঞ্চ	Courtyard tulsi mancha (Ep1)	architecture	1,2,3,4		yes
+PROP-CHARKHI	Charkhi	remotion_studio/src/cinematic/sets/Interiors.tsx	Charkhi	চরকি	Spinning firework wheel	fx	1		yes
+PROP-TUBRI	Tubri	remotion_studio/src/cinematic/sets/Interiors.tsx	Tubri	তুবড়ি	Firework fountain	fx	1		yes
+PROP-MADUR	Madur	remotion_studio/src/cinematic/sets/S05_Sets.tsx	Madur	মাদুর	Floor mat	prop	1,2		yes
+FX-RAIN	Rain	remotion_studio/src/cinematic/sets/S05_Sets.tsx	Rain	বৃষ্টি	Rain overlay	fx	1,2		yes
+FX-SPLASH	Splashes	remotion_studio/src/cinematic/sets/S05_Sets.tsx	Splashes	জলের ছিটে	Rain splashes	fx	1,2		yes
+FX-BOLT	Bolt	remotion_studio/src/cinematic/sets/S05_Sets.tsx	Bolt	বজ্র	Lightning bolt	fx	1,2		yes
+PROP-KOSTHI	KosthiChart	remotion_studio/src/cinematic/sets/S05_Sets.tsx	KosthiChart	কোষ্ঠী	Astrological chart	prop	1		yes
+FX-DAKSHA	DakshaShadow	remotion_studio/src/cinematic/sets/S05_Sets.tsx	DakshaShadow	দক্ষের ছায়া	Daksha shadow figure	fx	1		partial
+PROP-KHAT-BED	Khat	remotion_studio/src/cinematic/sets/S06_Room.tsx	Khat	খাট	Bed/khat	prop	1,2		yes
+FX-11LIGHTS	ElevenLights	remotion_studio/src/cinematic/sets/S06_Room.tsx	ElevenLights	এগারো প্রদীপ	Eleven lights	fx	1		yes
+FX-PETALS	Petals	remotion_studio/src/cinematic/sets/S06_Room.tsx	Petals	পাপড়ি	Falling petals	fx	1		yes
+PROP-OFFER	Offerings	remotion_studio/src/cinematic/sets/S06_Room.tsx	Offerings	উপহার	Floor offerings	prop	1		yes
+LIFE-CROWD	MandapCrowd	remotion_studio/src/cinematic/sets/Sacred.tsx	MandapCrowd	মণ্ডপের ভিড়	Stylized crowd silhouettes	life	1		yes
+AN-TORTOISE	Tortoise	remotion_studio/src/cinematic/animals/Tortoise.tsx	Tortoise	কচ্ছপ	Bengal pond turtle rig	animal	5	4 variants; walk/roll/bite	yes
+AN-COW	GentleCow	remotion_studio/src/cinematic/animals/GentleCow.tsx	GentleCow	গাভী	Bengal zebu cow rig	animal	2,5	idle/walk/trot/graze/alarm/hidden/nuzzle	yes
+DIV-DEFS	DivineDefs	remotion_studio/src/cinematic/divine/Divine.tsx	DivineDefs		Divine SVG defs	divine	1		yes
+DIV-MOTES	Motes	remotion_studio/src/cinematic/divine/Divine.tsx	Motes	কণা	Divine motes	divine	1		yes
+DIV-AURA	DivineAura	remotion_studio/src/cinematic/divine/Divine.tsx	DivineAura	দিব্য আভা	Soft halo aura	divine	1	BAL restrained	yes
+DIV-LIGHT	SacredLight	remotion_studio/src/cinematic/divine/Divine.tsx	SacredLight	পবিত্র আলো	Ground sacred light	divine	1		yes
+DIV-LOTUS	LotusOfLight	remotion_studio/src/cinematic/divine/Divine.tsx	LotusOfLight	আলোর পদ্ম	Lotus of light	divine	1		yes
+DIV-CATCH	DivineCatchlight	remotion_studio/src/cinematic/divine/Divine.tsx	DivineCatchlight		Eye catchlight	divine	1		yes
+DIV-BABY	BabyThakur	remotion_studio/src/cinematic/divine/Divine.tsx	BabyThakur	শিশু ঠাকুর	Newborn BabyThakur face reference	divine	1	BAL-25 one baby face	yes
+LIFE-HEN	Hen	remotion_studio/src/cinematic/life/VillageLife.tsx	Hen	মুরগি	Village hen	animal	6,7	3 color variants	yes
+LIFE-CHICK	Chick	remotion_studio/src/cinematic/life/VillageLife.tsx	Chick	মুরগির ছানা	Chick	animal	6,7		yes
+LIFE-HENFAM	HenFamily	remotion_studio/src/cinematic/life/VillageLife.tsx	HenFamily	মুরগি+ছানা	Hen with chicks	animal	6,7		yes
+LIFE-CROW	Crow	remotion_studio/src/cinematic/life/VillageLife.tsx	Crow	কাক	Crow	animal	6,7		yes
+LIFE-SPARROW	Sparrow	remotion_studio/src/cinematic/life/VillageLife.tsx	Sparrow	চড়ুই	Sparrow	animal	5,6,7		yes
+LIFE-GOAT	Goat	remotion_studio/src/cinematic/life/VillageLife.tsx	Goat	ছাগল	Tethered goat	animal	6		yes
+LIFE-KITE	Kite	remotion_studio/src/cinematic/life/VillageLife.tsx	Kite	ঘুড়ি	Paper kite	prop	6		yes
+PROP-KOLSHI	Kolshi	remotion_studio/src/cinematic/life/VillageLife.tsx	Kolshi	কলসি	Brass water pot (hip)	prop	5,6	+kolshiProp for Puppet	yes
+FX-GLOWDEFS	GlowDefs	remotion_studio/src/cinematic/fx/Fx.tsx	GlowDefs		Glow SVG defs	fx	1		yes
+FX-GLOW	Glow	remotion_studio/src/cinematic/fx/Fx.tsx	Glow	আভা	Soft glow blob	fx	1		yes
+FX-FLAME	Flame	remotion_studio/src/cinematic/fx/Fx.tsx	Flame	শিখা	Flame	fx	1,4		yes
+FX-DIYA	Diya	remotion_studio/src/cinematic/fx/Fx.tsx	Diya	দিয়া	Clay diya	prop	1		yes
+FX-SMOKE	Smoke	remotion_studio/src/cinematic/fx/Fx.tsx	Smoke	ধোঁয়া	Smoke puff	fx	1		yes
+FX-SPARKS	Sparks	remotion_studio/src/cinematic/fx/Fx.tsx	Sparks	ঝিলিক	Sparks emitter	fx	1		yes
+FX-SPARKLER	Sparkler	remotion_studio/src/cinematic/fx/Fx.tsx	Sparkler	ফটকা	Sparkler	fx	1		yes
+FX-CRACKER	CrackerBundle	remotion_studio/src/cinematic/fx/Fx.tsx	CrackerBundle	পটকা	Cracker bundle	prop	1		yes
+FX-FIREWORKS	Fireworks	remotion_studio/src/cinematic/fx/Fx.tsx	Fireworks	আতশবাজি	Fireworks bursts	fx	1		yes
+FX-BOKEH	Bokeh	remotion_studio/src/cinematic/fx/Fx.tsx	Bokeh		Foreground bokeh	fx	2,3,5,6		yes
+FX-GARLAND	Garland	remotion_studio/src/cinematic/fx/Fx.tsx	Garland	মালা	Flower garland	prop	1,4		yes
+COST-HAIR	HairStyle	remotion_studio/src/cinematic/rig/Puppet.tsx	HairStyle		Hair: parted|tousled|balding|cropped|veil|pigtails|wrap	costume	all	type enum	yes
+COST-OUTFIT	Outfit	remotion_studio/src/cinematic/rig/Puppet.tsx	Outfit		Outfit: kurta|vest|bare|frock|blouse	costume	all	type enum	yes
+COST-LOWER	Lower	remotion_studio/src/cinematic/rig/Puppet.tsx	Lower		Lower: dhoti|saree|none	costume	all	dhotiLength knee|calf|hitched; gamchha waist	yes
+COST-FOOT	footwear_khadam	remotion_studio/src/cinematic/rig/Puppet.tsx	footwear	খড়ম	Wooden khadam footwear variant	costume	5,6	PuppetProps.footwear=khadam	yes
+COST-HAND	Hand	remotion_studio/src/cinematic/rig/Hand.tsx	Hand	হাত	Shared Hand shapes	costume	all	relaxed|open|point|fist|hold|pranam|abhaya|cup; baby variant	yes
+COST-HEAD	Head	remotion_studio/src/cinematic/rig/Head.tsx	Head	মাথা	Shared Head incl baby hair	costume	all	HairStyleV2 +baby	yes
+COST-PLATE	ThakurHeadPlate	remotion_studio/src/cinematic/rig/ThakurHeadPlate.tsx	ThakurHeadPlate	বালকের মুখ	Reference-plate Balak head	costume	4,5,6	BAL-26	yes
+E6-KHADAM1	KhadamOne	remotion_studio/src/episode06/props/Ep06Props.tsx	KhadamOne	খড়ম	Single wooden sandal	prop	5,6		yes
+E6-KHADAM2	KhadamPair	remotion_studio/src/episode06/props/Ep06Props.tsx	KhadamPair	জোড়া খড়ম	Pair of khadam	prop	5,6		yes
+E6-THALI	BrassThali	remotion_studio/src/episode06/props/Ep06Props.tsx	BrassThali	কাঁসার থালা	Empty brass thali	prop	6		yes
+E6-SLATE	Slate	remotion_studio/src/episode06/props/Ep06Props.tsx	Slate	স্লেট	School slate (Ep6 prop)	prop	6,7		yes
+E6-BALL	StitchedBall	remotion_studio/src/episode06/props/Ep06Props.tsx	StitchedBall	সেলাই করা বল	Stitched cloth ball	prop	6		yes
+E6-MARBLE	Marble	remotion_studio/src/episode06/props/Ep06Props.tsx	Marble	কাঁচের গুটি	Glass marble	prop	6		yes
+E6-MHEAP	MarbleHeap	remotion_studio/src/episode06/props/Ep06Props.tsx	MarbleHeap	গুটির স্তূপ	Marble heap	prop	6		yes
+E6-TOP	Top	remotion_studio/src/episode06/props/Ep06Props.tsx	Top	লাট্টু	Wooden spinning top	prop	6		yes
+E6-COPPER	CopperCoin	remotion_studio/src/episode06/props/Ep06Props.tsx	CopperCoin	তামার কয়েন	Copper coin	prop	6		yes
+E6-COPPERS	CopperCoins	remotion_studio/src/episode06/props/Ep06Props.tsx	CopperCoins	তামার কয়েনসমূহ	Copper coins group	prop	6		yes
+E6-SILVER	SilverCoin	remotion_studio/src/episode06/props/Ep06Props.tsx	SilverCoin	রূপার কয়েন	Silver coin	prop	6		yes
+E6-2ANNA	TwoAnnas	remotion_studio/src/episode06/props/Ep06Props.tsx	TwoAnnas	দুই আনা	Two-anna silver coins	prop	6		yes
+E6-SHIRT	FoldedShirt	remotion_studio/src/episode06/props/Ep06Props.tsx	FoldedShirt	ভাঁজ করা জামা	Folded shirt	prop	6		yes
+E6-GAMCHHA	Gamchha	remotion_studio/src/episode06/props/Ep06Props.tsx	Gamchha	গামছা	Checked gamchha on ground	prop	6		yes
+E6-NOTE	TenRupeeNote	remotion_studio/src/episode06/props/Ep06Props.tsx	TenRupeeNote	দশ টাকার নোট	Ten-rupee note (generic)	prop	6	no real currency design	yes
+E6-LOZ	Lozenge	remotion_studio/src/episode06/props/Ep06Props.tsx	Lozenge	লোজেঞ্জ	Round lozenge sweet	prop	6		yes
+E6-LOZJAR	LozengeJar	remotion_studio/src/episode06/props/Ep06Props.tsx	LozengeJar	লোজেঞ্জের জার	Lozenge jar	prop	6		yes
+E6-TWIST	PaperTwist	remotion_studio/src/episode06/props/Ep06Props.tsx	PaperTwist	ঠোঙা	Paper cone of sweets	prop	6		yes
+E5-TORTOISE	Ep05Tortoise	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05Tortoise	কচ্ছপ	Tortoise + hang mode wrapper	animal	5g	ink style	yes
+E5-POLE	Ep05BambooPole	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05BambooPole	বাঁশের লাঠি	Bamboo pole	prop	5g		yes
+E5-CUC	Ep05Cucumber	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05Cucumber	শশা	Young cucumber	prop	5g	bite levels	yes
+E5-VINE	Ep05CucumberVine	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05CucumberVine	শশার লতা	Cucumber vine prop wrap	nature	5g		yes
+E5-COW	Ep05Cow	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05Cow	গাভী	Cow ink wrapper	animal	5g		yes
+E5-LEDGER	Ep05Ledger	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05Ledger	খাতা	Cloth-bound ledger	prop	5g		yes
+E5-LEDSTACK	Ep05LedgerStack	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05LedgerStack	খাতার স্তূপ	Ledger stack	prop	5g		yes
+E5-INKPOT	Ep05Inkpot	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05Inkpot	কালিদানি	Brass inkpot	prop	5g		yes
+E5-PEN	Ep05ReedPen	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05ReedPen	কলম	Reed pen	prop	5g		yes
+E5-FAN	Ep05PalmFan	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05PalmFan	তালপাখা	Palm fan	prop	5g		yes
+E5-MAT	Ep05Mat	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05Mat	মাদুর	Woven madur SVG	prop	5g		yes
+E5-MATCUT	Ep05MatCutout	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05MatCutout	মাদুর প্লেট	Madur image plate cutout	plate	5g	uses Ep4 plate	plate
+E5-DESK	Ep05ClerkDesk	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05ClerkDesk	কেরানির ডেস্ক	Clerk desk plate	plate	5g	painted plate	plate
+E5-LEAF	Ep05MangoLeaf	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	Ep05MangoLeaf	আমের পাতা	Twirlable mango leaf	nature	5g,6g		yes
+E5-BASKET	GhibliTippedBasket	remotion_studio/src/ghibli_pipeline/episode05_rewrite/Ep05RewriteProps.tsx	GhibliTippedBasket	ঝুড়ি	Re-export tipped basket	prop	5g	from GhibliKachariSet	yes
+GL-FLOCK	GhibliBirdFlock	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliBirdFlock	পাখির ঝাঁক	Bird flock	life	5g,6g,7g		yes
+GL-MIST	GhibliMorningMist	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliMorningMist	সকালের কুয়াশা	Morning mist	fx	5g		yes
+GL-SUN	GhibliSunrise	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliSunrise	সূর্যোদয়	Sunrise disc	sky_water	5g		yes
+GL-RAYS	GhibliSunRays	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliSunRays	সূর্যরশ্মি	Sun rays	fx	5g		yes
+GL-SHADOWS	GhibliMovingShadows	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliMovingShadows	ছায়ার চলা	Moving figure shadows	fx			yes
+GL-DAPPLE	GhibliDappledLight	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliDappledLight	ছায়াপাত	Dappled light	fx	5g,6g,7g		yes
+GL-CLOUD	GhibliCloudShadows	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliCloudShadows	মেঘের ছায়া	Cloud shadows	fx	5g,6g		yes
+GL-WATER	GhibliWaterLight	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliWaterLight	জলের আলো	Water caustics light	fx			yes
+GL-MOON	GhibliMoonbeam	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliMoonbeam	চাঁদের আলো	Moonbeam	fx			yes
+GL-GROUND	GhibliGroundCover	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliGroundCover	মাটির আবরণ	Ground weeds/cover	nature	5g		yes
+GL-REEDS	GhibliReeds	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliReeds	নলখাগড়া	Reeds	nature			yes
+GL-LILY	GhibliLilyPads	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliLilyPads	পদ্মপাতা	Lily pads	nature			yes
+GL-DUST	GhibliDustPuff	remotion_studio/src/ghibli_pipeline/core/GhibliLifeKit.tsx	GhibliDustPuff	ধুলো	Dust puff	fx	5g,6g		yes
+E4-BEAM	GhibliVolumetricBeam	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliVolumetricBeam		Volumetric light beam	fx	4g	SVG	yes
+E4-SMOKE	GhibliSmokeCurls	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliSmokeCurls	ধোঁয়া	Smoke curls	fx	4g	SVG	yes
+E4-SPARROW	GhibliSparrow	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliSparrow	চড়ুই	Simple sparrow	animal	4g	SVG	yes
+E4-PETALS	GhibliMandarPetals	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliMandarPetals	মন্দার পাপড়ি	Falling mandar petals	nature	4g	SVG	yes
+E4-DRAGON	GhibliDragonfly	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliDragonfly	ফড়িং	Dragonfly	animal	4g	SVG	yes
+E4-GHAT	GhibliPondGhat	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliPondGhat	ঘাট	Brick bathing ghat SVG	architecture	4g	+lota+gamchha dressing	yes
+E4-PILLARS	GhibliCourtyardPillars	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliCourtyardPillars	স্তম্ভ	Pillar cutouts over plate	plate	4g	PNG cutouts	plate
+E4-COURT	GhibliCourtyardBackdrop	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliCourtyardBackdrop	উঠোন	Courtyard mostly image plates	plate	4g	sky/back/floor/tulsi plates + SVG diya flames	plate
+E4-POND-BACK	GhibliPondBackdrop	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliPondBackdrop	পুকুর	Pond backdrop plates+SVG water	place_set	4g	hybrid plate+SVG water	partial
+E4-SHRINE	GhibliShrineBackdrop	remotion_studio/src/ghibli_pipeline/episode04/Ep04GhibliShared.tsx	GhibliShrineBackdrop	ঠাকুরঘর	Shrine interior plates	plate	4g		plate
+E4-WATER	PondWaterSurface	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondWaterSurface	জল	Animated pond water	sky_water	4g,5g	SVG	yes
+E4-REFL	PondReflection	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondReflection	প্রতিচ্ছবি	Water reflection	fx	4g		yes
+E4-LILIES	PondLilies	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondLilies	পদ্ম/শাপলা	Lily/lotus cluster	nature	4g	pad|lily|lotus|bud|leafUp	yes
+E4-FISH	PondFishRings	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondFishRings	মাছের ঢেউ	Fish ripple rings	life	4g		yes
+E4-DUCKS	PondDucks	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondDucks	হাঁস	Pond ducks	animal	4g		yes
+E4-PDRAG	PondDragonflies	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondDragonflies	ফড়িং	Pond dragonflies	animal	4g		yes
+E4-STRIDER	PondWaterStriders	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondWaterStriders	জলপোকা	Water striders	animal	4g		yes
+E4-KING	PondKingfisher	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondKingfisher	মাছরাঙা	Kingfisher	animal	4g,5g		yes
+E4-EDGE	PondEdgePlants	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondEdgePlants	তীরের গাছ	Pond edge plant clumps	nature	4g		yes
+E4-COVER	PondBankGroundCover	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondBankGroundCover	তীরের ঘাস	Bank ground cover	nature	4g,5g,6g,7g	widely reused	yes
+E4-BUTTER	PondButterflies	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondButterflies	প্রজাপতি	Butterflies	animal	4g,5g,6g,7g		yes
+E4-FPETAL	PondFloatingPetals	remotion_studio/src/ghibli_pipeline/episode04/Ep04PondLife.tsx	PondFloatingPetals	ভাসমান পাপড়ি	Floating petals	nature	4g		yes
+E4-BALAK	Ep04BalakDivine	remotion_studio/src/ghibli_pipeline/episode04/Ep04BalakDivine.tsx	Ep04BalakDivine		Balak divine glow wrapper	divine	4g		yes
+E4-GGLOW	Ep04BalakGroundGlow	remotion_studio/src/ghibli_pipeline/episode04/Ep04BalakDivine.tsx	Ep04BalakGroundGlow		Balak ground glow	divine	4g		yes
+E4-ARCH	ShrineArchFrame	remotion_studio/src/ghibli_pipeline/episode04/scenes/Scene05DhoopAndCoconutGhibli.tsx	ShrineArchFrame	খিলান	Shrine arch (hybrid)	architecture	4g		partial
+E4-VERANDA	VerandaExterior	remotion_studio/src/ghibli_pipeline/episode04/scenes/Scene05DhoopAndCoconutGhibli.tsx	VerandaExterior	বারান্দা	Veranda exterior SVG pieces	architecture	4g		partial
+E4-BELLPROP	BellProp	remotion_studio/src/ghibli_pipeline/episode04/scenes/Scene05DhoopAndCoconutGhibli.tsx	BellProp	ঘণ্টা	Priest bell hand prop	prop	4g	PropRenderer	yes
+E4-FLOWER	OfferedFlower	remotion_studio/src/ghibli_pipeline/episode04/scenes/Scene05DhoopAndCoconutGhibli.tsx	OfferedFlower	ফুল	Offered flower	prop	4g		yes
+PL-SKY-AM	sky_ep04_morning_courtyard.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/sky_ep04_morning_courtyard.png)	sky_ep04_morning_courtyard.png	সকালের আকাশ	Morning courtyard sky plate	plate	4g	IMAGE plate not SVG	plate
+PL-SKY-PM	sky_ep04_afternoon_gold.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/sky_ep04_afternoon_gold.png)	sky_ep04_afternoon_gold.png	বিকেলের আকাশ	Afternoon gold sky plate	plate	4g	IMAGE plate not SVG	plate
+PL-FAR	far_trees_ep04_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/far_trees_ep04_sketch.png)	far_trees_ep04_sketch.png	দূরের গাছ	Far trees sketch plate	plate	4g	IMAGE plate not SVG	plate
+PL-CBACK	courtyard_back_ep04_morning.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/courtyard_back_ep04_morning.png)	courtyard_back_ep04_morning.png	উঠোন পিছন	Courtyard back morning plate	plate	4g	IMAGE plate not SVG	plate
+PL-CPIL	courtyard_pillars_ep04.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/courtyard_pillars_ep04.png)	courtyard_pillars_ep04.png	স্তম্ভ	Courtyard pillars cutout plate	plate	4g	IMAGE plate not SVG	plate
+PL-CFLOOR	courtyard_floor_ep04_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/courtyard_floor_ep04_sketch.png)	courtyard_floor_ep04_sketch.png	উঠোন মেঝে	Courtyard floor plate	plate	4g	IMAGE plate not SVG	plate
+PL-TULSI	tulsi_mancha_ep04_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/tulsi_mancha_ep04_sketch.png)	tulsi_mancha_ep04_sketch.png	তুলসী মঞ্চ	Tulsi mancha plate	plate	4g	IMAGE plate not SVG	plate
+PL-MADUR	madur_mat_veranda_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/madur_mat_veranda_sketch.png)	madur_mat_veranda_sketch.png	মাদুর	Madur mat plate	plate	4g	IMAGE plate not SVG	plate
+PL-SKY-POND	sky_ep04_pond_day.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/sky_ep04_pond_day.png)	sky_ep04_pond_day.png	পুকুর আকাশ	Pond day sky plate	plate	4g	IMAGE plate not SVG	plate
+PL-FBANK	pond_far_bank_baidik_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/pond_far_bank_baidik_sketch.png)	pond_far_bank_baidik_sketch.png	দূর তীর	Pond far bank plate	plate	4g	IMAGE plate not SVG	plate
+PL-WATER	pond_water_emerald_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/pond_water_emerald_sketch.png)	pond_water_emerald_sketch.png	জল	Static emerald water plate fallback	plate	4g	IMAGE plate not SVG	plate
+PL-BANANA	banana_clump_pond_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/banana_clump_pond_sketch.png)	banana_clump_pond_sketch.png	কলার ঝোপ	Banana clump pond plate	plate	4g	IMAGE plate not SVG	plate
+PL-MANDAR	tree_mandar_bloom_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/tree_mandar_bloom_sketch.png)	tree_mandar_bloom_sketch.png	মন্দার	Mandar bloom tree plate	plate	4g	IMAGE plate not SVG	plate
+PL-GHAT	brick_ghat_steps_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/brick_ghat_steps_sketch.png)	brick_ghat_steps_sketch.png	ইটের ঘাট	Brick ghat steps plate (anchor)	plate	4g	IMAGE plate not SVG	plate
+PL-SKY-DUSK	sky_ep04_purnima_dusk.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/sky_ep04_purnima_dusk.png)	sky_ep04_purnima_dusk.png	পূর্ণিমা সন্ধ্যা	Purnima dusk sky plate	plate	4g	IMAGE plate not SVG	plate
+PL-THAKUR	thakur_ghar_interior_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/thakur_ghar_interior_sketch.png)	thakur_ghar_interior_sketch.png	ঠাকুরঘর	Thakur ghar interior plate	plate	4g	IMAGE plate not SVG	plate
+PL-DEITY	deity_khat_shrine_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/deity_khat_shrine_sketch.png)	deity_khat_shrine_sketch.png	দেবতার খাট	Deity khat shrine plate	plate	4g	IMAGE plate not SVG	plate
+PL-ARCH	shrine_arch_frame_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/shrine_arch_frame_sketch.png)	shrine_arch_frame_sketch.png	খিলান	Shrine arch frame plate	plate	4g	IMAGE plate not SVG	plate
+PL-ANTS	ants_cutaway_vignette_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/ants_cutaway_vignette_sketch.png)	ants_cutaway_vignette_sketch.png	পিঁপড়া	Ants cutaway vignette plate	plate	4g	IMAGE plate not SVG	plate
+PL-GRAIN	watercolor_paper_grain.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/watercolor_paper_grain.png)	watercolor_paper_grain.png		Watercolor paper grain overlay	plate	4g	IMAGE plate not SVG	plate
+PL-GLIMPSE	glimpse_ep05_cow_grove_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/glimpse_ep05_cow_grove_sketch.png)	glimpse_ep05_cow_grove_sketch.png		Ep5 cow grove glimpse plate	plate	4g	IMAGE plate not SVG	plate
+PL-OUTRO	card_outro_padma_sketch.png	remotion_studio/src/ghibli_pipeline/episode04/ (public/images/ghibli_ep04/card_outro_padma_sketch.png)	card_outro_padma_sketch.png	পদ্মা	Outro Padma card plate	plate	4g	IMAGE plate not SVG	plate
+E7-TIN	TinRoof	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	TinRoof	টিনের চাল	Painted tin roof SVG	architecture	7g		yes
+E7-WALL	PaintedBackWall	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	PaintedBackWall	রং করা দেয়াল	Painted bamboo-mat wall	architecture	7g		yes
+E7-CHATAI	Chatai	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	Chatai	চাটাই	Palm mat (Ep7)	prop	7g		yes
+E7-GACHHA	Gachha	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	Gachha	গাছা	Stump seat (Ep7)	prop	7g		yes
+E7-MACHA	Macha	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	Macha	মাচা	Bamboo platform (Ep7)	architecture	7g		yes
+E7-CANE	Cane	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	Cane	বেত	Cane (can break)	prop	7g		yes
+E7-CHARA	Chara	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	Chara	চারা	Seedling pot	prop	7g		yes
+E7-CLOTH	ClothBundle	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	ClothBundle	কাপড়ের গোছা	Cloth bundle	prop	7g		yes
+E7-NEEM	NeemSprig	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	NeemSprig	নিম পাতা	Neem sprig	nature	7g		yes
+E7-RICE	RiceBasket	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	RiceBasket	চালের ঝুড়ি	Rice basket	prop	7g		yes
+E7-LOAD	ShoulderLoad	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	ShoulderLoad	কাঁধের বোঝা	Shoulder load	prop	7g		yes
+E7-VERGE	Verge	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	Verge	রাস্তার ধার	Roadside verge weeds	nature	7g		yes
+E7-BANANA	Banana	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	Banana	কলা	Banana via plate image	plate	7g	wraps banana_clump_sketch.png	plate
+E7-BAMBOO	BambooClump	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Set.tsx	BambooClump	বাঁশঝাড়	Bamboo clump via plate	plate	7g	wraps bamboo_clump.png	plate
+E7-CHULHA	Chulha	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S02_Props.tsx	Chulha	চুলো	Kitchen hearth	prop	7g		yes
+E7-HANDI	Handi	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S02_Props.tsx	Handi	হাঁড়ি	Cooking handi with steam	prop	7g		yes
+E7-LADLE	Ladle	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S02_Props.tsx	Ladle	হাতা	Ladle	prop	7g		yes
+E7-POTS	BrassPots	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S02_Props.tsx	BrassPots	কাঁসার হাঁড়ি	Brass pots stack	prop	7g		yes
+E7-FIREWOOD	Firewood	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S02_Props.tsx	Firewood	জ্বালানি কাঠ	Firewood pile	prop	7g		yes
+E7-SLATE	S03SlateArt	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03SlateArt	স্লেট	Slate art	prop	7g		yes
+E7-LETTER	S03Letter	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03Letter	চিঠি	Letter	prop	7g		yes
+E7-GAR	S03Garland	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03Garland	মালা	Garland/flags	prop	7g		yes
+E7-LEAF	S03LeafStrip	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03LeafStrip	পাতার মালা	Mango-leaf strip	nature	7g		yes
+E7-HCANE	S03HungCane	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03HungCane	ঝোলানো বেত	Hung cane	prop	7g		yes
+E7-DIYA	S03Diya	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03Diya	দিয়া	Diya	prop	7g		yes
+E7-MACHA3	S03Macha	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03Macha	মাচা	Macha shelf	architecture	7g		yes
+E7-POST	S03PostSeat	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03PostSeat		Post seat	prop	7g		yes
+E7-REG	S03Register	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03Register	রেজিস্টার	School register	prop	7g		yes
+E7-MEAL	S03MealTray	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	S03MealTray	খাবারের থালা	Meal tray	prop	7g		yes
+E7-UMBRELLA	makeUmbrellaInHand	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S03_Props.tsx	makeUmbrellaInHand	ছাতা	Umbrella hand prop	prop	7g	PropRenderer factory	yes
+E7-VIGLANE	VigLane	remotion_studio/src/ghibli_pipeline/episode07_rewrite/scenes/S01_Vig.tsx	VigLane		Lane vignette hybrid	place_set	7g	houses are image plates	partial

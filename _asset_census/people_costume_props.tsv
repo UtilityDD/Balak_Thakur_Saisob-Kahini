@@ -1,0 +1,167 @@
+id	bn_name	en_name	kind	episode_first	episodes	already_have	have_where	notes	layer_recommendation
+char_balak_newborn	নবজাত বালক ঠাকুর	Balak Thakur (newborn)	CHARACTER	1	1-2	yes	BabyThakur / Divine.tsx; BAL-25	BAL-01..14: no tilak/jewellery/thread; restrained halo only	special_rig
+char_balak_toddler	শিশু বালক ঠাকুর	Balak Thakur (toddler / age 3-5)	CHARACTER	2	2-4	yes	SeatedChild FACE_TODDLER / plate age 5 (Ep3-4 BAL-26a/b)	Ep1-4 keep delivered ages; plate from Ep3 on	special_rig
+char_balak_child	বালক ঠাকুর / বীরু	Balak Thakur (age ~6-9)	CHARACTER	5	5-12	yes	StandingChild + SeatedChild design=plate; EP05_BALAK_LOOK; BAL-26e/f	White dhoti + chadar both shoulders; barefoot; short straight side-part hair (BAL-26); NO Krishna look	special_rig
+char_balak_adolescent	কিশোর বালক ঠাকুর	Balak Thakur (age ~10-12)	CHARACTER	13	13-19	partial	characters.json adolescent_balak_thakur; plate age scale TBD	Same dress rules; longer face/squarer jaw per BAL-26; reuse StandingChild plate scaled	special_rig_age_scale
+char_surendra	সুরেন্দ্রচন্দ্র / বাবুকাকা / সুরেনবাবু	Surendra Chandra (father)	CHARACTER	1	1-2,5-8,10,14-17	yes	CAST.surendra (= babukaka look); FACE_LOOKS.surendra	REUSE same Puppet always; cream panjabi + dhoti + brown shawl; khadam Ep6+	shared_CAST
+char_charu	চারুশীলা দেবী / ননী / মা	Charu / Charushila Devi (mother)	CHARACTER	1	1-6,8,16-17	yes	CAST.charu	REUSE; white sari red border, ghomta (veil), sindoor+bindi; never Balak jewellery rules on her	shared_CAST
+char_thakurma	ঠাকুরমা	Thakurma (grandmother)	CHARACTER	1	1,4,16	yes	CAST.thakurma	REUSE; widow white cotton sari, white hair, no kajal (FACE_LOOKS)	shared_CAST
+char_manorama	মনোরমা দেবী / ধরণীজেঠি	Manorama Devi (jyethi / midwife role)	CHARACTER	1	1	yes	CAST.manorama	REUSE; off-white sari maroon border	shared_CAST
+char_bhagabati	ভগবতী ঠাকুর	Bhagabati Thakur (house priest)	CHARACTER	1	1,4	yes	CAST.bhagabati	REUSE purohit; tilak OK (not Balak); red-trim dhoti + uttariya; holds brass bell	shared_CAST
+char_sundar	সুন্দর ঠাকুর	Sundar Thakur (astrologer/elder)	CHARACTER	1	1,4,14	yes	CAST.sundar	REUSE; Ep1 draws own look — do not overwrite FACE_LOOKS.sundar	shared_CAST
+char_pagol	পাগল / রহস্যময় সাধক	Mysterious mystic (Pagol) at birth	CHARACTER	1	1	yes	characters.json pagol_mystic; Ep1 scene rig	Ochre-brown cloth; NO divine glow (BAL-05)	shared_or_ep1
+char_grumpy	নিন্দুক আত্মীয়	Grumpy relative	CHARACTER	1	1	yes	characters.json grumpy_relative; Ep1	Elder; dhoti + shoulder cloth; spectacles optional	shared_CAST_optional
+char_gopal	গোপাল	Gopal (village boy, Ep1)	CHARACTER	1	1	yes	CAST.gopal	Diwali boys; yellow kurta + dhoti; sparkler hand prop	shared_CAST
+char_rama	রমা	Rama (village boy, Ep1)	CHARACTER	1	1	yes	CAST.rama	Vest + dhoti + teal scarf	shared_CAST
+char_madhu	মধু	Madhu (girl, Ep1)	CHARACTER	1	1	yes	CAST.madhu	Frock + pigtails	shared_CAST
+char_kedar	কেদার / কেদারকাকা	Kedar (rasraj storyteller)	CHARACTER	1	1	yes	CAST.kedarkaka	Elder balding + glasses + shawl	shared_CAST
+char_dhaki	ঢাকী মনমোহন	Dhaki Manmohan	CHARACTER	1	1	yes	CAST.dhaki	Mustache; drum + stick props	shared_CAST
+char_duikha	দুইখা	Duikha (dhaki's son)	CHARACTER	1	1	yes	CAST.duikha	Child; gulur-muri held food	shared_CAST
+char_chedak	ছেদক জয়চন্দ্র	Jaychandra (sacrificer)	CHARACTER	1	1	partial	no dedicated CAST; use listenerA re-tint	Gamchha at waist (scarf waist); near balipith	re_tint_listener
+char_fatik	ফটিক	Fatik (tantradhar / junior priest)	CHARACTER	1	1	partial	re-tint bhagabati/harendra	Assists Bhagabati; namavali optional	re_tint_elder
+char_govind_mali	মালী গোবিন্দ	Govind (gardener)	CHARACTER	1	1	partial	re-tint haricharan / listenerA	Bare / hitched dhoti	re_tint
+char_daksi	ঝি দক্ষি	Daksi (maid)	CHARACTER	1	1	partial	CAST.womanA/B re-tint	Kitchen maid; sari	re_tint_woman
+char_girls_flower	ফুলতোলা মেয়েরা	Young girls (flower pickers)	CHARACTER	3	3	partial	CAST.madhu + woman child variants	Wet hair on sari; flower saaji in hand (Ep3)	re_tint_child_f
+char_harendra	হরেন্দ্র ঠাকুর	Harendra Thakur (Vedic elder)	CHARACTER	4	4	yes	CAST.harendra	Ep4 Vedic house	shared_CAST
+char_jyethi	জেঠি (ভগবতীর স্ত্রী)	Jyethi (Bhagabati's wife)	CHARACTER	4	4	yes	CAST.jyethi	Grey-streaked; married look	shared_CAST
+char_purohit_ep4	পুরোহিত ঠাকুর মশায়	Purohit Thakurmoshai (abhishek priest)	CHARACTER	4	4	yes	reuse CAST.bhagabati or sundar	REUSE priest type; coconut-water bhog scene	shared_CAST
+char_binoy	বিনয়	Binoy (neighbour's son ~14-15)	CHARACTER	5	5	yes	CAST.binoy; EP05R_CAST.binoy taller	Fatua + knee dhoti + jhola bag	shared_CAST
+char_binoy_ma	বিনয়ের মা	Binoy's mother	CHARACTER	5	5	yes	CAST.womanA as EP05R_CAST.binoyMother	Doorframe; sari+ghomta	shared_CAST
+char_haricharan	হরিচরণ	Haricharan (kachari hand)	CHARACTER	5	5	yes	CAST.haricharan; Ep05Haricharan	Bare chest; hitched dhoti; gamchha shoulder; bamboo pole	shared_CAST
+char_senior_clerk	বড়বাবু	Senior clerk	CHARACTER	5	5	yes	EP05R_CAST.seniorClerk (not in CAST.ts yet)	Balding; glasses; fatua+dhoti+chadar; reed pen	promote_to_CAST
+char_junior_clerk	মুহুরিবাবু	Junior clerk	CHARACTER	5	5	yes	EP05R_CAST.juniorClerk	Cream kurta; palm fan	promote_to_CAST
+char_elder_brother	দাদা (জ্যেষ্ঠ ভ্রাতা)	Elder brother (~9, unnamed)	CHARACTER	6	6	yes	CAST.elderBrother	Printed blue shirt (CastMember.print) + knee dhoti; pampered	shared_CAST
+char_village_boys	গ্রামের ছেলেরা A–E	Village boys A–E	CHARACTER	6	6-7,18	yes	CAST.villageBoyA..E	REUSE pool for pathshala pupils, playmates, Ep18 cousins	shared_CAST
+char_culprit	দোষী বন্ধু	Culprit friend	CHARACTER	6	6-7	yes	CAST.culpritFriend; EP07 student2	Waist gamchha; sly face	shared_CAST
+char_friend_dada	বন্ধুর দাদা	Friend's elder brother (~22)	CHARACTER	6	6	yes	CAST.friendDada	Cream half-sleeve shirt + dhoti	shared_CAST
+char_boudi	বৌদি	Friend's boudi (sister-in-law)	CHARACTER	6	6	yes	CAST.boudi	Yellow sari red border + ghomta; sindoor	shared_CAST
+char_sweet_seller	মিষ্টিওয়ালা	Sweet-seller	CHARACTER	6	6	yes	CAST.sweetSeller	Bare + gamchha; grey mustache	shared_CAST
+char_gini_ma	গিন্নি মা (ধেকিঘর)	Gini Ma (dheki-ghar elder woman)	CHARACTER	6	6	yes	Ep6 blueprint: CAST.womanA stand-in; voice Tova	NOT Manorama; damp hair after bath; purity fuss; REUSE womanA/B	shared_CAST_woman
+char_women_dheki	ধেকিঘরের মেয়েরা	Women at dheki	CHARACTER	6	6	partial	CAST.womanA/B pool	Background at dheki house	re_tint_woman
+char_labababu	লববাবু / পোন মশায়	Labababu (head pandit)	CHARACTER	7	7	yes	EP07_CAST.labababu (not in CAST.ts yet)	Cream kurta + white dhoti + chadar; grey cropped hair; thin tilak; cane	promote_to_CAST
+char_inspector	ইন্সপেক্টর সাহেব/বাবু	Inspector Babu	CHARACTER	7	7	yes	EP07_CAST.inspector + Ep07Inspector shoes	1920s Bengali babu: long half-sleeve coat over dhoti, chadar, glasses, leather shoes, umbrella; NO chapkan/watch (STO-24)	promote_to_CAST
+char_pandit_ab	সহকারী পণ্ডিত A/B	Assistant pandits A/B	CHARACTER	7	7	yes	EP07_CAST.panditA/B	Book: 3–4 pandits; two retints of Labababu type	promote_to_CAST
+char_student3	ছাত্র ৩ (ঠোঁটকাটা ছেলে)	Pathshala student 3	CHARACTER	7	7	yes	EP07_CAST.student3	NEW face (not elderBrother); mustard vest	promote_to_CAST
+char_pupils_fill	পাঠশালার অন্যান্য পড়ো	Pathshala pupil fillers	CHARACTER	7	7	yes	Ep07PupilFillers + villageBoy pool	Painted-row / seated fillers; not full face puppets	filler_layer
+char_ananda	আনন্দ মাষ্টার	Ananda Master (home tutor)	CHARACTER	8	8	no	characters.json ananda_master only; no CAST/Puppet yet	40s; wire glasses; white panjabi+dhoti; warm; palm-leaf/manuscript prop	NEW_puppet
+char_ajit	অজিত	Ajit (cousin / boat mate)	CHARACTER	9	9,17	no	book named; manifests thin	~6-7 then older; village-boy scale; Ep9 haat boat + Ep17 sinking boat	NEW_or_re_tint_boy
+char_ambikanath	অম্বিকানাথ বিদ্যাভূষণ	Ambikanath Vidyabhushan (maternal grandfather)	CHARACTER	9	9,16-17	no	book; Ep1 marriage flash only	Scholar elder; panjabi+dhoti; Ep9 haat trip lead	NEW_or_re_tint_elder
+char_kamala	কমলা	Kamala (maternal aunt)	CHARACTER	9	9	no	book	Sends Biru+Ajit to boat; womanA re-tint	re_tint_woman
+char_aditya	আদিত্য (ভৃত্য)	Aditya (family servant)	CHARACTER	9	9	no	book	Brings goods to boat; listenerA re-tint	re_tint_man
+char_hat_crowd	হাটের লোকজন / তাঁতী / মুদী	Haat vendors & crowd	CHARACTER	9	9	partial	listenerA/B, womanA/B, sweetSeller pool	Thread sellers, potters, fruit; silhouette OK	crowd_pool
+char_fakir	ময়নামতীর ফকির	Fakir of Mainamati	CHARACTER	10	10	no	characters.json fakir_mystic; no CAST	50s; white beard; patched ochre-white robe; prayer beads; tearful devotion	NEW_puppet
+char_dream_bride	গ্রামের গৃহস্থ বধূ	Village bride (peacock-boat dream)	CHARACTER	11	11	no	book unnamed	Young married; ghomta; flowers for diksha next morning; boudi/womanB base	re_tint_woman
+char_chinibhai	চিনিভাই	Chinibhai (neighbour who brings seeker)	CHARACTER	12	12	no	book	Adult man; listenerA re-tint	re_tint_man
+char_seeker_man	স্বপ্নাদিষ্ট ভদ্রলোক	Man seeking same mantra (Shiva dream)	CHARACTER	12	12	no	book unnamed	Travel-worn adult; kurta+dhoti; receives flowers + mantra	NEW_or_re_tint
+char_matangini	মাতঙ্গিনী	Matangini (elder housewife, same mantra)	CHARACTER	12	12	no	book	Prouddha; sari+ghomta; Vrindavan dream	re_tint_woman_elder
+char_shodashi	ষোড়শী	Shodashi (child-widow sadhika)	CHARACTER	13	13	no	book; Manifests thin	बाल्यবিধবা; emaciated; plain WHITE widow sari; no sindoor; on taktaposh	NEW_puppet
+char_hem_kaviraj	হেম কবিরাজ	Hem Kaviraj	CHARACTER	13	13	no	book comic beat	Elder; bag + makaradhwaj vial prop; kedarkaka re-tint	re_tint_elder
+char_barada	বরদা চক্রবর্ত্তী	Barada Chakraborty	CHARACTER	14	14	no	book; Manifest wrongly lists sundar	Kachari clerk ~adult; later devotee; walks on water vision with Balak	NEW_puppet
+char_nayeb	নায়েববাবু	Nayeb Babu (kachari head clerk)	CHARACTER	14	14	partial	EP05 seniorClerk re-tint OK	Leads clerks to see Biru	re_tint_clerk
+char_kachari_staff	কাছারির কর্মচারী	Kachari staff crowd	CHARACTER	14	14	partial	clerks + listener pool	Background at Rupbabu kachari	crowd_pool
+char_nasiruddin	নাসিরুদ্দিন হাজী	Nasiruddin Haji	CHARACTER	15	15	no	characters.json nasiruddin_haji; no CAST	60s; white beard; white embroidered CAP; clean panjabi; tasbih beads in hand; Muslim dress	NEW_puppet
+char_kalachand	কালাচাঁদ (জেলে)	Kalachand (fisherman)	CHARACTER	15	15	no	book	Night fisherman; bare/hitched; boat	re_tint_haricharan
+char_fishermen	জেলে হাইরা প্রমুখ	Fishermen (Haira et al.)	CHARACTER	15	15	partial	haricharan / village men pool	Live fish release beat	crowd_pool
+char_herambanath	হেরম্বনাথ	Herambanath (maternal uncle)	CHARACTER	16	16-17	no	book maternal house	Scholar-philosopher; dignified elder; panjabi+dhoti	NEW_or_re_tint_elder
+char_shashibhushan	শশীভূষণ	Shashibhushan (maternal uncle)	CHARACTER	16	16-17	no	book	Strict-affectionate uncle; children steward	NEW_or_re_tint_elder
+char_krishnaprasanna	কৃষ্ণপ্রসন্ন	Krishnaprasanna (jamai)	CHARACTER	16	16-17	no	book	Learned jamai; panjabi	re_tint_adult_m
+char_sudhanshu	সুধাংশু	Sudhanshu (cousin)	CHARACTER	16	16-17	no	book	Young adult; late riser; brass vessel; new bride on boat Ep17	NEW_or_re_tint_youth
+char_ranga_dada	রাঙ্গাদাদা	Ranga-dada (cousin)	CHARACTER	16	16	no	book	Receives gomutra confession; adult cousin	re_tint_adult_m
+char_sarala	সরলা দেবী	Sarala Devi (masi)	CHARACTER	16	16-17	no	book dedication; masi busy at puja	Charu-type sister; sari	re_tint_woman
+char_maternal_crowd	মাতুলালয় আত্মীয়স্বজন	Maternal-house relatives crowd	CHARACTER	16	16-17	partial	womanA/B, listener, villageBoy, madhu pools	Durga Puja house full; many can be fillers	crowd_pool
+char_kunj_majhi	কুঞ্জ মাঝি	Kunj Majhi (boatman)	CHARACTER	17	17	no	book	Head boatman; gamchha; song	re_tint_haricharan
+char_mallahs	মাল্লাদল	Boat crew (3 mallahs)	CHARACTER	17	17	partial	haricharan pool	Rowing; bare/hitched	crowd_pool
+char_new_bride	নববধূ (সুধাংশুর স্ত্রী)	Sudhanshu's new bride	CHARACTER	17	17	no	book	Inside boat chhai; ghomta; boudi base	re_tint_woman
+char_cousin_boys	তুতো ভাইয়ের দল / অনিলদা / ভুঁইয়া	Cousin playmates (Anilda, Bhuiya et al.)	CHARACTER	18	18	partial	villageBoyA–E + elderBrother pool	Gaucha-maucha play; flying gag	shared_CAST
+char_mad_bull	ক্ষেপা ষাঁড়	(animal — see animals)	ANIMAL_COMPANION	18	18	partial	need bull rig or silhouette	Charges play field	animal
+char_youth_idealist	যুবকসঙ্ঘ	Village youth idealist club	CHARACTER	19	19	no	book unnamed group	Young men; dhoti+kurta; lathi when chasing	NEW_or_re_tint_youth_pool
+char_youth_liberal	ইয়োথ টু-মরো সোসাইটি	Youth Tomorrow Society	CHARACTER	19	19	no	book	Dandy president: silk panjabi, green wrapper (lapeta), brushed hair; cigarette optional avoid for kids series	NEW_puppet_dandy
+char_gerua_baba	গেরুয়াধারী বাবাজী	Ochre-clad conspirator sadhu	CHARACTER	19	19	no	book finale	Gerua robe; arrives by boat; snake-in-pot plot; forgiven	NEW_puppet
+char_shikhadhvaj	শিখাধ্বজ পণ্ডিত	Shikhadhvaja pandit (conspirator)	CHARACTER	19	19	no	book finale	Chati-chadar; shikha (tuft); with gerua baba	NEW_puppet
+char_devotee_companion	অন্তরঙ্গ ভক্ত (এপ ১৯)	Companion devotee (Ep19)	CHARACTER	19	19	partial	listenerA / Barada re-tint	Asks why Balak smiled	re_tint
+char_listener_pool	শ্রোতা / গ্রামবাসী A/B	Village listeners A/B	CHARACTER	1	1-19	yes	CAST.listenerA/B	Generic men fillers	shared_CAST
+char_woman_pool	গ্রামের মহিলা A/B	Village women A/B	CHARACTER	1	1-19	yes	CAST.womanA/B	Generic women; ghomta; used as Binoy's ma, Gini Ma stand-in	shared_CAST
+costume_dhoti_white	সাদা ধুতি	White cotton dhoti	COSTUME	1	1-19	yes	Puppet lower=dhoti; lengths calf/knee/hitched	Default men/boys/Balak; Balak calf with chadar	puppet_lower
+costume_panjabi	পাঞ্জাবি / কুর্তা	Panjabi / kurta	COSTUME	1	1-19	yes	Puppet outfit=kurta; sleeves full/half/rolled	Surendra, Labababu, Ananda, clerks, youths	puppet_outfit
+costume_fatua	ফতুয়া	Short fatua (half-sleeve)	COSTUME	5	5,7	yes	Binoy / seniorClerk half sleeve kurta	Youth / clerk short top	puppet_outfit
+costume_vest	কাটা গেঞ্জি / ভেস্ট	Sleeveless vest	COSTUME	1	1,6-7	yes	outfit=vest (rama, villageBoyB, student3)	Boys	puppet_outfit
+costume_bare_chest	উন্মুক্ত বক্ষ + ধুতি	Bare chest + dhoti	COSTUME	5	5-6,15	yes	outfit=bare (haricharan, boys, sweetSeller)	Labour / play	puppet_outfit
+costume_printed_shirt	ছাপা শার্ট (দাদা)	Block-printed child's shirt	COSTUME	6	6	yes	CastMember.print on elderBrother	Elder brother only signature; do not put on Balak	puppet_print
+costume_sari_border	রঙিন পাড়ের শাড়ি	Bordered cotton sari	COSTUME	1	1-19	yes	lower=saree + blouse + veil	Charu red; Manorama maroon; boudi yellow	puppet_saree
+costume_ghomta	ঘোমটা	Ghomta (veil over head)	COSTUME	1	1-19	yes	hairStyle=veil	Charu, boudi, married women; Ep1 "এক হাত ঘোমটা"	puppet_hair
+costume_widow_white	বিধবার সাদা শাড়ি	Widow's plain white sari	COSTUME	1	1,13	partial	Thakurma white sari yes; Shodashi needs thinner plainer no-border + no sindoor	Ep13 Shodashi distinct from Thakurma	NEW_variant_or_tint
+costume_priest_pattavastra	পট্টবস্ত্র ও নামাবলী	Priest silk cloth + namavali	COSTUME	1	1,4,16	partial	bhagabati scarf drape stands in; full namavali not drawn	Puja days; optional stripe on chadar	optional_detail
+costume_uttariya_chadar	উত্তরীয় / চাদর	Uttariya / shoulder chadar	COSTUME	1	1-19	yes	scarf style drape/shawl; Balak chadar on Standing/SeatedChild	Priests, Labababu, Inspector, Balak	puppet_scarf
+costume_gamchha	গামছা	Checked gamchha	COSTUME	1	1,5-6	yes	scarf gamchha | waist	Jaychandra waist; Haricharan/sweetSeller shoulder; culprit waist	puppet_scarf
+costume_ochre_gerua	গেরুয়া বস্ত্র / ওক্রে চীবর	Ochre / gerua robe	COSTUME	10	10,19	no	Fakir patched ochre-white; Ep19 gerua baba full gerua	Need robe silhouette beyond kurta (or tinted bare+long scarf)	NEW_outfit_or_heavy_tint
+costume_inspector_coat	ইন্সপেক্টরের লম্বা কোট	Inspector long half-sleeve coat	COSTUME	7	7	yes	EP07 inspector cast as long kurta stone-grey; shoes drawn in Ep07Inspector	Not a new Outfit enum; silhouette via tall kurta+trim	episode_cast
+costume_haji_cap	হাজীর টুপি / ক্যাপ	Haji embroidered white cap	COSTUME	15	15	no	no headgear variant in HairStyle	characters.json "white embroidered cap"; need cap overlay	NEW_headgear
+costume_silk_panjabi_dandy	সিল্কের পাঞ্জাবি ও লপেটা	Silk panjabi + green lapeta (dandy)	COSTUME	19	19	no	Youth Tomorrow president	Kids-series: skip cigarette; keep silk sheen + green wrap	NEW_tint
+costume_chati_chadar	চটী-চাদর	Coarse chati-chadar	COSTUME	19	19	no	Shikhadhvaja with gerua baba	Rough cloth over shoulder	scarf_tint
+footwear_bare	নক্কা / খালি পা	Barefoot (default)	FOOTWEAR	1	1-19	yes	default Puppet feet	Balak always barefoot (BAL)	default
+footwear_khadam	খড়ম	Wooden sandals (khadam)	FOOTWEAR	6	6	yes	PuppetProps.footwear="khadam"	Surendra's clack; book Ep6; clog SFX stand-in	puppet_footwear
+footwear_leather_shoes	চামড়ার জুতো	Leather shoes (Inspector)	FOOTWEAR	7	7	yes	Ep07Inspector draws shoes over foot anchors	Follow walk; shoe-on-mud SFX	episode_overlay
+footwear_shoes_hand	হাতে জুতো (পথিক)	Shoes carried in hand (path travellers)	FOOTWEAR	0	0 (ch.1 village colour)	no	book path description; not episode-critical	Atmosphere only if shown	optional
+hair_balak_plate	বালকের চুল (প্লেট)	Balak short side-part straight hair	HAIR	5	5-19	yes	plateLook / BAL-26e/f	Replaces curly for age 5+; Ep1-2 babies keep soft curls	special_rig
+hair_balak_curly_baby	কুঁকড়ানো চুল (শিশু)	Baby/toddler soft curly hair	HAIR	1	1-2	yes	BabyThakur / early toddler	BAL-04 for babies; not Krishna ornaments	special_rig
+hair_parted	আঁচড়ানো সিঁথি	Side-parted hair	HAIR	1	1-19	yes	hairStyle=parted	Men default	puppet_hair
+hair_tousled	এলোমেলো	Tousled hair	HAIR	1	1-19	yes	hairStyle=tousled	Boys	puppet_hair
+hair_cropped	ছোট কাটা	Cropped hair	HAIR	5	5-19	yes	hairStyle=cropped	Binoy, Labababu, labour	puppet_hair
+hair_balding	টাক / পাতলা	Balding	HAIR	1	1-19	yes	hairStyle=balding	Elders, sweetSeller, panditA	puppet_hair
+hair_veil	ঘোমটা চুল	Veiled women's hair	HAIR	1	1-19	yes	hairStyle=veil	Married women	puppet_hair
+hair_pigtails	দুই বেণী	Pigtails	HAIR	1	1	yes	hairStyle=pigtails	Madhu	puppet_hair
+hair_white_widow	সাদা চুল	White / grey hair	HAIR	1	1,13	yes	hairGrey look + white hair colour	Thakurma; Shodashi greying thin	puppet_look
+hair_shikha	শিখা	Shikha (brahmanical tuft)	HAIR	19	19	no	no HairStyle for shikha	Shikhadhvaja only; small rear tuft on balding head	NEW_hair_detail
+hair_beard_white	সাদা দাড়ি	White beard	HAIR	10	10,15	no	mustache exists; full beard not a first-class Head flag	Fakir + Haji need beard geometry	NEW_face_flag
+prop_sparkler	বাজি / ফুলঝুরি	Sparkler	HAND_PROP	1	1	yes	Ep1 Diwali scenes	Gopal/Rama	hand_prop
+prop_brass_bell	ঘণ্টা	Brass puja bell	HAND_PROP	1	1,4	yes	Ep1 Bhagabati drops bell	Priest hand	hand_prop
+prop_rice_grains	আতপ চাল	Atap rice grains	HAND_PROP	1	1	yes	with bell drop	Priest	hand_prop
+prop_flower_saaji	সাজি (ফুল)	Flower basket / saaji	HAND_PROP	3	3	yes	Ep3 girls + Balak feet flowers	Held / set	hand_prop
+prop_tulsi	তুলসীপাতা	Tulsi leaves	HAND_PROP	3	3	yes	Balak offers to own feet	hand_prop
+prop_coconut_shell	নারকেল / ফোপড়া	Coconut + empty shell	HAND_PROP	4	4	yes	Ep4 bhog water drunk	Balak drinks; purohit fury	hand_prop
+prop_stone_bati	পাথরের বাটি	Stone bowl	HAND_PROP	4	4	yes	holds coconut water	set/hand	hand_prop
+prop_bamboo_pole	বাঁশ / লাঠি	Bamboo pole (lathi)	HAND_PROP	5	5	yes	Puppet rProp bamboo; Ep05Haricharan two-hand	Haricharan chasing cow	hand_prop
+prop_reed_pen	নলকলম	Reed pen	HAND_PROP	5	5	yes	EP05_HAND_PROPS.reedPen	Senior clerk	hand_prop
+prop_palm_fan	তালপাখা	Palm-leaf fan	HAND_PROP	5	5	yes	EP05_HAND_PROPS.palmFan	Junior clerk	hand_prop
+prop_jhola_bag	ঝোলা / কাপড়ের থলে	Shoulder jhola bag	HAND_PROP	5	5	yes	CastMember.bag on binoy	Binoy from outside	cast_bag
+prop_note_paper	কাগজ / চিরকুট	Note / paper scrap	HAND_PROP	6	6	yes	GESTURES6 holdUpPaper lProp note	Money accusation beat	hand_prop
+prop_ten_rupees	দশ টাকা	Ten-rupee note	HAND_PROP	6	6	yes	Ep6 treasurer / accusation	Friend's dada's money	hand_prop
+prop_stitched_ball	সেলাই করা বল	Stitched cloth ball	HAND_PROP	6	6	yes	Ep6 play field	Boys' game	hand_prop
+prop_marble	কাচের শট / মার্বেল	Marble	HAND_PROP	6	6	partial	Ep6 blueprint	Trick beat	hand_prop
+prop_sweets	মিষ্টি	Sweets	HELD_FOOD	6	6	yes	sweet stall	Bought / offered	held_food
+prop_cane	বাঁশের কঞ্চি / বেত	Bamboo cane (kanchi)	HAND_PROP	7	7	yes	Ep07 cane / caneSnapped / caneRaised	Labababu; snaps on first day	hand_prop
+prop_umbrella	কালো ছাতা	Black cloth umbrella	HAND_PROP	7	7	yes	Ep07 umbrella prop	Inspector	hand_prop
+prop_slate	পাটি / স্লেট	Slate	HAND_PROP	7	7	yes	makeSlateInHand	Pupils / Labababu	hand_prop
+prop_forehead_chara	কপালে চাড়া	Forehead shard / clod (chara)	HAND_PROP	7	7	partial	Ep07 census: NEW SVG	Punishment under tree	NEW_hand_prop
+prop_ladle	হাতা	Ladle	HAND_PROP	7	7	yes	S02_Props ladle	Balak cooking	hand_prop
+prop_rice_sack	চালের বস্তা	Rice sack (charity)	HAND_PROP	7	7	partial	ghibli prop_rice_sack image exists; need held pose	Labababu charity	hand_or_set
+prop_cloth_bundle	কাপড়ের গোছা	Cloth bundle (charity)	HAND_PROP	7	7	no	Nanda Mali's wife beat	Labababu brings cloth	NEW_hand_prop
+prop_register	খাতা / রেজিস্টার	Register / ledger	HAND_PROP	5	5,7	yes	Ep05 ledger; Ep07 S03Register	Clerks / inspector desk	hand_or_set
+prop_inkpot	কলমদানি	Inkpot	HAND_PROP	5	5	yes	Ep05Inkpot	Clerk desk	set_prop
+prop_sapeta	সপেটা (ফল)	Sapota fruit	HELD_FOOD	8	8	no	book mother's favourite; Biru runs home with them	Balak to Charu	NEW_held_food
+prop_datura	ধুতুরা ফুল	Datura flowers (for Shiva)	HAND_PROP	8	8	no	book; Biru calls them kalki	Offer to Charu for Shiva puja	NEW_hand_prop
+prop_manuscript	তালপাতার পুঁথি	Palm-leaf manuscript	HAND_PROP	8	8	no	characters.json Ananda holds manuscript	Ananda Master	NEW_hand_prop
+prop_thread_bundle	সুতোর আঁটি	Thread bundles (haat)	HAND_PROP	9	9	no	Gayali haat colour including gerua thread	Vendors; atmosphere	NEW_or_set
+prop_prayer_beads_fakir	জপমালা (ফকির)	Fakir prayer beads	HAND_PROP	10	10	no	characters.json	In fakir hand	NEW_hand_prop
+prop_flowers_diksha	দীক্ষার ফুল	Diksha flowers	HAND_PROP	10	10-13	partial	flower motifs exist	Seekers bring; Balak gives handful from dala	hand_prop
+prop_peacock_boat	ময়ূরপঙ্খী নৌকা	Peacock-prow boat (dream)	HAND_PROP	11	11	no	dream vision prop/set hybrid	Bride's dream; Balak standing on roof	dream_prop_set
+prop_makaradhwaj	মকরধ্বজ শিশি	Makaradhwaj vial	HAND_PROP	13	13	no	Hem Kaviraj comic	Tiny bottle	NEW_hand_prop
+prop_tasbih	তসবি / মালা	Tasbih (Haji)	HAND_PROP	15	15	no	book: hand mala always turning	Nasiruddin	NEW_hand_prop
+prop_copper_pot	তাম্রঘট	Copper gomutra pot	HAND_PROP	16	16	no	Balak collects in cowshed	Ep16 signature prop	NEW_hand_prop
+prop_brass_vessel	ব্রাস / জলপানির থালা	Brass vessel / prasad tray	HAND_PROP	16	16	partial	brass props in ep05/07	Sudhanshu prasad distribute	hand_or_set
+prop_harmonium	হারমোনিয়াম	Harmonium	HAND_PROP	16	16	no	Phani's room colour; optional background	Atmosphere	optional
+prop_snake_pot	হাড়ি + সাপ	Earthen pot with snake	HAND_PROP	19	19	no	assassins throw through window	Ep19 attempt	NEW_hand_prop
+prop_lathi_youth	লাঠি (যুবক)	Youths' lathi	HAND_PROP	19	19	partial	reuse bamboo pole thinner	Chase gerua pair	hand_prop
+food_gur_muri	গুড়মুড়ি	Gur-muri (puffed rice+jaggery)	HELD_FOOD	1	1	yes	Duikha on kansar back	Ep1 comic	held_food
+food_pan	পান	Betel pan	HELD_FOOD	1	1,2	partial	Kedar listeners; father's friend	Atmosphere	held_food
+food_fish_plate	কবিরাজের মাছের থালা	Kaviraj fish plate (20→4)	HELD_FOOD	7	7	yes	S03 kaviraj meal SVG	Inspector-prep gag; count 20 to 4 not 1	held_food
+food_milk_bowl	দুধের বাটি	Milk bowl	HELD_FOOD	7	7	yes	with fish plate	Labababu indigestion	held_food
+animal_goat	ছাগশিশু	Little goat (kid)	ANIMAL_COMPANION	1	1	yes	characters.json little_goat; Ep1 freed kid	Blesses baby	animal_rig
+animal_cow	গাভী	Cow	ANIMAL_COMPANION	2	2,5	yes	Ujanchar cow walk/trot/graze (Ep2/5)	Ep5 banana grove	animal_rig
+animal_tortoise	কচ্ছপ	Tortoises (×4)	ANIMAL_COMPANION	5	5	yes	Tortoise.tsx; Ep05RewriteProps	Balak play / bite gentle	animal_rig
+animal_dog	কুকুর বাঘা	Dog Bagha	ANIMAL_COMPANION	2	2	partial	Ep2 go-shaap related life	Jackal fight beat	animal_or_life
+animal_jackal	শেয়াল	Jackal	ANIMAL_COMPANION	2	2	partial	life kit / silhouette	Threat to baby	animal_or_life
+animal_goshaap	গোসাপ	Go-shaap (monitor lizard)	ANIMAL_COMPANION	2	2	yes	Ep2 featured	Play with toddler	animal_rig
+animal_foxes_snake	শেয়াল ও কেউটে	Foxes + cobra at Balak's hut	ANIMAL_COMPANION	15	15	no	Haji peeks: foxes + raised cobra	Vision beat; need simple animal SVGs	NEW_animals
+animal_deer_skin	হরিণের ছাল (আসন)	Deer skin asana	HAND_PROP	15	15	no	Balak sits on it in hut	Set/prop under Balak	NEW_set_prop
+animal_bull	ক্ষেপা ষাঁড়	Mad bull	ANIMAL_COMPANION	18	18	no	charges play	Silhouette OK	NEW_animal

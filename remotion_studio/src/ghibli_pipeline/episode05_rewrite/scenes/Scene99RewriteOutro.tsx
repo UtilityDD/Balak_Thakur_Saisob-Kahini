@@ -6,11 +6,13 @@ import { BN_FONT, ensureBanglaFont } from "../../../cinematic/fonts";
 import { CARD_PALETTE } from "../../../episode/SeriesCards";
 import { ContactShadow, GhibliCharFilterDefs, GhibliCutout, GhibliGrade, GhibliPreload, GhibliStage } from "../../GhibliStage";
 import { GHIBLI_ANCHORS } from "../../episode05/plateAnchors";
-import { EP05R_SCALE, Ep05StandingBalak } from "../Ep05RewriteCast";
+import { EP05R_SCALE, Ep05SeatedBalak, Ep05StandingBalak } from "../Ep05RewriteCast";
+import { ep05RiverBankEdgeY, EP05_RIVER_FILES, RiverbankLiving } from "../Ep05RiverLife";
+import { PondBankGroundCover } from "../../episode04/Ep04PondLife";
 import { ep05rPhraseLocal } from "../subtitles";
 import { ep05rScene, ep05rSpan } from "../timing";
 import { frameOn, plateKeep, PLATE_RECT } from "./RewriteKit";
-import { EP05R_RIVER_CAM_END, Ep05RiverbankSunset } from "./Scene05RewriteSereshtaGossip";
+import { EP05R_RIVER_CAM_END, EP05R_RIVER_SEAT } from "./Scene05RewriteSereshtaGossip";
 
 /**
  * Scene 99 `99_closing_sequential_outro` of the Ghibli Episode 5 rewrite (blueprint "Block 99"; TTL-09, TTL-10a).
@@ -31,14 +33,15 @@ const OUTRO = "99_closing_sequential_outro";
 const EP6_LABEL = "পর্ব ছয়";
 const EP6_NAME = "জ্যেষ্ঠ ভ্রাতাকে উদ্ধার ও খেলার সাথী";
 const PRELOAD = [
-  "images/ghibli_ep05/card_outro_padma_sketch.png",
-  "images/ghibli_ep05/grove_floor_sketch.png",
-  "images/ghibli_ep05/tree_mango_sketch.png",
+  ...EP05_RIVER_FILES,
   "images/ghibli_ep05/glimpse_ep06_veranda_sketch.png",
   "images/ghibli_ep05/prop_khadam_sandals.png",
 ] as const;
 /** frames of AG14 before the outro (the riverbank's own clock runs on across the cut) */
 const AG14_FRAMES = ep05rSpan("05_sereshta_gossip", "AG14_afterglow").frames;
+/** Balak's seat and the jamun tree: exactly where Scene 05's AG14 puts them, so the dissolve into the outro holds. */
+const SEAT = EP05R_RIVER_SEAT;
+const RIVER_TREE = { x: 1830, y: ep05RiverBankEdgeY(1830) + 18, h: 1060 };
 /** the slow push's end: Balak small but nearer, under the tree, the river light beside him */
 const CAM_IN: Cam = { ...frameOn(1300, 760, 1.16), focus: 1, dof: 0 }; // the seat stays above the caption band
 
@@ -112,7 +115,23 @@ export const Scene99RewriteOutro: React.FC = () => {
       {/* the riverbank recedes under the glimpse, so the seated child is not a second Balak */}
       <div style={{ position: "absolute", inset: 0, opacity: gOpacity <= 0 ? 1 : Math.max(0, 1 - gOpacity * 8) }}>
         <GhibliStage cam={cam} background="#3a2436">
-          <Ep05RiverbankSunset t={AG14_FRAMES + f} zoom={cam.zoom} dusk={dusk} smile={smile} />
+          <RiverbankLiving f={AG14_FRAMES + f} lifeF={AG14_FRAMES + f} light="sunset" dusk={dusk} balak={SEAT} tree={RIVER_TREE}>
+            <Ep05SeatedBalak
+              x={SEAT.x}
+              y={SEAT.y}
+              s={SEAT.s}
+              f={AG14_FRAMES + f}
+              lifeF={AG14_FRAMES + f}
+              pose="sitCross"
+              expression="serene"
+              face={{ lookX: 0.35, smile, eyesDown: 0.25 }}
+              mouth={0}
+              talk={0}
+              glowK={0}
+              zoom={cam.zoom}
+            />
+            <PondBankGroundCover patches={[{ x: SEAT.x - 6, y: SEAT.y + 14, w: 190, s: 0.62, ferns: 0, flowers: 3, seed: 7 }]} lifeF={AG14_FRAMES + f} shadows={false} />
+          </RiverbankLiving>
           <GhibliGrade warmth={0.3} vignette={0.38 + 0.12 * dusk} bloomAt={[78, 46]} paperOpacity={0.2} />
         </GhibliStage>
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(60,26,60,0.0) 0%, rgba(40,18,40,0.55) 100%)", opacity: 0.5 * dusk, pointerEvents: "none" }} />

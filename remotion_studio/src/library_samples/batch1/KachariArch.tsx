@@ -27,35 +27,16 @@ const STEP_Y = -32;
 const COL_TOP = -484;
 const COLS = [520, 1044, 1268, 1492] as const;
 
-/**
- * Right side wall. The front arris is the corner of the lime front (x = 1572).
- * The back edge is shorter and higher, so the floor beside it recedes.
- * Door, columns, bookshelf and clock stay on their existing coordinates.
- */
-const SIDE_FT = { x: 1572, y: -508 };
-const SIDE_BT = { x: 1812, y: -466 };
-const SIDE_BB = { x: 1844, y: -100 };
-const SIDE_FB = { x: 1572, y: SILL_Y };
-const SIDE_ON = { x: 1688, y: SILL_Y + 40 };
-const SIDE_OF = { x: 1920, y: SILL_Y + 6 };
-const DECK_NL = { x: 500, y: SILL_Y + 34 };
-const DECK_NR = SIDE_ON;
-const DECK_FR = SIDE_FB;
-const DECK_FL = { x: 508, y: SILL_Y };
-const HIP_EAVE_BACK = { x: 1888, y: -488 };
-const HIP_RIDGE_BACK = { x: 1748, y: -608 };
+/** Right end of the lime front. The office is a flat-on front elevation: no receding side wall. */
+const WALL_R = 1600;
+/** One straight eave and ridge, so the roof is a hip seen square-on (trapezoid). */
+const EAVE_Y = -548;
+const RIDGE_Y = -684;
 
 type Pt = { x: number; y: number };
 
 function poly(pts: Pt[]) {
   return `M ${pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L ")} Z`;
-}
-
-/** u along the side wall, v down the face. Both 0..1. */
-function sideUV(u: number, v: number): Pt {
-  const top = { x: lerp(SIDE_FT.x, SIDE_BT.x, u), y: lerp(SIDE_FT.y, SIDE_BT.y, u) };
-  const bot = { x: lerp(SIDE_FB.x, SIDE_BB.x, u), y: lerp(SIDE_FB.y, SIDE_BB.y, u) };
-  return { x: lerp(top.x, bot.x, v), y: lerp(top.y, bot.y, v) };
 }
 
 const TILE = ["#c45332", "#b4482e", "#d15e3c", "#a33e28", "#ce6844", "#9a3a26"];
@@ -191,32 +172,17 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
   const sway = Math.sin(f * 0.07) * 1.6;
   const paper = Math.sin(f * 0.05 + 1.1) * 1.2;
 
-  const eaveX: Edge = (u) => lerp(-32, 1636, u);
-  const eaveY: Edge = (u) => lerp(-548, -536, u) - Math.sin(u * Math.PI) * 6;
-  const ridgeX: Edge = (u) => lerp(58, 1554, u);
-  const ridgeY: Edge = (u) => lerp(-670, -656, u) - Math.sin(u * Math.PI) * 68;
-  const farX: Edge = (u) => lerp(150, 1460, u);
-  const farY: Edge = (u) => ridgeY(u) - 30 - Math.sin(u * Math.PI) * 16;
-  const pentEaveX: Edge = (u) => lerp(500, 1648, u);
-  const pentEaveY: Edge = (u) => lerp(-496, -486, u);
-  const pentWallX: Edge = (u) => lerp(548, 1596, u);
-  const pentWallY: Edge = (u) => lerp(-546, -534, u);
-  const hipEaveX: Edge = (u) => lerp(eaveX(1), HIP_EAVE_BACK.x, u);
-  const hipEaveY: Edge = (u) => lerp(eaveY(1), HIP_EAVE_BACK.y, u);
-  const hipRidgeX: Edge = (u) => lerp(ridgeX(1), HIP_RIDGE_BACK.x, u);
-  const hipRidgeY: Edge = (u) => lerp(ridgeY(1), HIP_RIDGE_BACK.y, u);
+  const eaveX: Edge = (u) => lerp(-40, 1664, u);
+  const eaveY: Edge = () => EAVE_Y;
+  const ridgeX: Edge = (u) => lerp(120, 1504, u);
+  const ridgeY: Edge = () => RIDGE_Y;
+  const pentEaveX: Edge = (u) => lerp(500, 1656, u);
+  const pentEaveY: Edge = () => -486;
+  const pentWallX: Edge = (u) => lerp(500, 1656, u);
+  const pentWallY: Edge = () => -538;
 
   const slope = edgePath(eaveX, eaveY, ridgeX, ridgeY);
-  const farSlope = edgePath(ridgeX, ridgeY, farX, farY);
   const pentSlope = edgePath(pentEaveX, pentEaveY, pentWallX, pentWallY);
-  const hipSlope = edgePath(hipEaveX, hipEaveY, hipRidgeX, hipRidgeY, 10);
-  const sideD = poly([SIDE_FT, SIDE_BT, SIDE_BB, SIDE_FB]);
-  const soffitD = poly([
-    { x: eaveX(1), y: eaveY(1) },
-    HIP_EAVE_BACK,
-    SIDE_BT,
-    SIDE_FT,
-  ]);
 
   const deskL = 730;
   const deskR = 1040;
@@ -224,7 +190,7 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
   const deskTop = deskUnder - 10;
 
   const plasterLip = Array.from({ length: 36 }, (_, i) => {
-    const px = -20 + (i * 1720) / 35;
+    const px = -20 + (i * 1696) / 35;
     const py = -38 - hash(41 + i) * 16;
     return `${px.toFixed(1)} ${py.toFixed(1)}`;
   });
@@ -242,9 +208,9 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
           <stop offset="100%" stopColor="#d5c8b2" />
         </linearGradient>
         <linearGradient id={`${uid}-sun`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#3a3428" stopOpacity={0.16} />
-          <stop offset="48%" stopColor="#fff6e4" stopOpacity={0} />
-          <stop offset="100%" stopColor="#fff6e4" stopOpacity={0.28} />
+          <stop offset="0%" stopColor="#fff6e4" stopOpacity={0.26} />
+          <stop offset="52%" stopColor="#fff6e4" stopOpacity={0} />
+          <stop offset="100%" stopColor="#3a3428" stopOpacity={0.16} />
         </linearGradient>
         <linearGradient id={`${uid}-soffit`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#2a2218" stopOpacity={0.72} />
@@ -265,12 +231,9 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
           <stop offset="100%" stopColor="#b7ae9c" />
         </linearGradient>
         <clipPath id={`${uid}-slope`}><path d={slope} /></clipPath>
-        <clipPath id={`${uid}-far`}><path d={farSlope} /></clipPath>
         <clipPath id={`${uid}-pent`}><path d={pentSlope} /></clipPath>
-        <clipPath id={`${uid}-hip`}><path d={hipSlope} /></clipPath>
-        <clipPath id={`${uid}-side`}><path d={sideD} /></clipPath>
         <clipPath id={`${uid}-plinth`}>
-          <rect x={-24} y={-58} width={1720} height={70} />
+          <rect x={-24} y={-58} width={1696} height={70} />
         </clipPath>
         <clipPath id={`${uid}-step`}>
           <rect x={676} y={STEP_Y} width={430} height={48} />
@@ -279,38 +242,38 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
 
       <ContactShadow x={900} y={12} rx={960} ry={28} opacity={0.34} />
 
-      {/* far slope of the tile roof, darker, peeking over the ridge */}
-      <path d={farSlope} fill="#6a3022" />
-      <PanCourses clipId={`${uid}-far`} xE={ridgeX} yE={ridgeY} xR={farX} yR={farY} courses={5} seed={17} palette={TILE_DARK} />
-      <path d={farSlope} fill="#3a1810" opacity={0.18} />
-
       {/* cutaway section: plaster skins and a brick core, so the open side is a cut, not a ruin */}
-      <path d={`M 46 -572 L 12 -556 L -30 6 L 14 ${SILL_Y} L 38 -168 Z`} fill="#e4dccf" />
-      <path d={`M 40 -566 L 22 -554 L -8 2 L 22 ${SILL_Y + 2} L 36 -162 Z`} fill="#b56a44" opacity={0.85} />
-      <path d={`M 46 -572 L 38 -168 L 30 -166 L 40 -560 Z`} fill="#f4efe6" />
-      <path d={`M 18 -540 L -16 -20`} stroke="#6a3220" strokeWidth={0.6} opacity={0.35} />
+      {/* left end: a plastered corner post, cornice cap and plinth base, plumb */}
+      <rect x={-26} y={-548} width={58} height={548} fill="#e9e2d4" />
+      <rect x={-26} y={-548} width={10} height={548} fill="#6e685c" opacity={0.22} />
+      <rect x={22} y={-548} width={10} height={548} fill="#ffffff" opacity={0.4} />
+      <rect x={-34} y={-566} width={74} height={18} fill="#f6f1e6" />
+      <rect x={-34} y={-552} width={74} height={4} fill="#c4b8a6" />
+      <rect x={-32} y={-66} width={70} height={66} fill="#d9d0c2" />
+      <rect x={-32} y={-66} width={70} height={5} fill="#f7f3ea" />
+      <rect x={-32} y={-6} width={70} height={6} fill="#b7ad9c" />
 
       {/* office floor recedes from the sill to the back wall: lighter at the feet, darker inside */}
-      <path d={`M 18 -188 L 1140 -194 L 1204 ${SILL_Y} L -6 ${SILL_Y} Z`} fill={`url(#${uid}-ifloor)`} />
-      <path d={`M 120 -176 L 1040 -180 L 980 -112 L 190 -108 Z`} fill="#6a5c48" opacity={0.14} />
+      <path d={`M 18 -190 L 1140 -190 L 1204 ${SILL_Y} L -6 ${SILL_Y} Z`} fill={`url(#${uid}-ifloor)`} />
+      <path d={`M 120 -178 L 1040 -178 L 980 -112 L 190 -112 Z`} fill="#6a5c48" opacity={0.14} />
       {Array.from({ length: 8 }, (_, i) => {
         const u = (i + 0.5) / 8;
         const jog = (hash(160 + i) - 0.5) * 8;
         const x0 = lerp(36, 1172, u) + jog;
         const x1 = lerp(150, 980, u);
         return (
-          <line key={`fl${i}`} x1={x0} y1={SILL_Y + 1} x2={x1} y2={-174} stroke="#7a6b58" strokeWidth={1.55} opacity={0.62} />
+          <line key={`fl${i}`} x1={x0} y1={SILL_Y + 1} x2={x1} y2={-178} stroke="#7a6b58" strokeWidth={1.55} opacity={0.62} />
         );
       })}
       {[0.24, 0.46, 0.68, 0.88].map((t, i) => {
-        const y = lerp(SILL_Y, -174, t);
+        const y = lerp(SILL_Y, -178, t);
         return (
           <line
             key={`fc${i}`}
             x1={lerp(36, 150, t)}
             y1={y}
             x2={lerp(1172, 980, t)}
-            y2={y - 1.6}
+            y2={y}
             stroke="#a09078"
             strokeWidth={1.15}
             opacity={0.48}
@@ -332,10 +295,10 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
           />
         );
       })}
-      <path d={`M 40 -80 Q 280 -150 520 -168`} fill="none" stroke="#b7a890" strokeWidth={7} opacity={0.2} strokeLinecap="round" />
+      <path d={`M 40 -80 Q 280 -140 520 -160`} fill="none" stroke="#b7a890" strokeWidth={7} opacity={0.2} strokeLinecap="round" />
 
       {/* back wall of the office */}
-      <path d={`M 40 -176 L 34 -574 L 1124 -580 L 1140 -180 Z`} fill={`url(#${uid}-room)`} />
+      <path d={`M 40 -178 L 40 -576 L 1132 -576 L 1132 -178 Z`} fill={`url(#${uid}-room)`} />
       {Array.from({ length: 18 }, (_, i) => {
         const hx = hash(21 + i);
         const hy = hash(29 + i);
@@ -351,19 +314,19 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
           />
         );
       })}
-      <path d="M 40 -176 L 90 -176 L 78 -560 L 34 -574 Z" fill="#2a241c" opacity={0.08} />
-      <path d="M 1040 -180 L 1140 -180 L 1124 -580 L 1060 -572 Z" fill="#2a241c" opacity={0.1} />
-      <path d="M 48 -560 L 700 -566 L 700 -530 L 48 -524 Z" fill="#2a2218" opacity={0.16} />
-      <rect x={40} y={-574} width={1080} height={18} fill="#3a3428" opacity={0.18} />
+      <path d="M 40 -178 L 90 -178 L 90 -560 L 40 -576 Z" fill="#2a241c" opacity={0.08} />
+      <path d="M 1050 -178 L 1132 -178 L 1132 -576 L 1050 -576 Z" fill="#2a241c" opacity={0.1} />
+      <path d="M 48 -560 L 700 -560 L 700 -526 L 48 -526 Z" fill="#2a2218" opacity={0.16} />
+      <rect x={40} y={-574} width={1092} height={18} fill="#3a3428" opacity={0.18} />
       {/* dado rail */}
-      <path d="M 48 -300 L 1100 -304" stroke="#8a6844" strokeWidth={7} strokeLinecap="round" />
-      <path d="M 48 -303 L 1100 -307" stroke="#e6c898" strokeWidth={1.6} opacity={0.55} />
-      <path d="M 48 -300 L 1100 -304 L 1104 -176 L 44 -172 Z" fill="#cbb892" opacity={0.18} />
+      <path d="M 48 -302 L 1100 -302" stroke="#8a6844" strokeWidth={7} strokeLinecap="round" />
+      <path d="M 48 -305 L 1100 -305" stroke="#e6c898" strokeWidth={1.6} opacity={0.55} />
+      <path d="M 48 -302 L 1100 -302 L 1100 -178 L 48 -178 Z" fill="#cbb892" opacity={0.18} />
       {/* timber ceiling beams in the open cutaway, just under the eave */}
       {[0, 1, 2].map((i) => (
         <g key={`bm${i}`}>
-          <line x1={52} y1={-524 + i * 16} x2={470} y2={-530 + i * 14} stroke="#5a3c22" strokeWidth={8} strokeLinecap="round" />
-          <line x1={52} y1={-526 + i * 16} x2={470} y2={-532 + i * 14} stroke="#c4a06a" strokeWidth={2} opacity={0.4} />
+          <line x1={52} y1={-524 + i * 16} x2={470} y2={-524 + i * 16} stroke="#5a3c22" strokeWidth={8} strokeLinecap="round" />
+          <line x1={52} y1={-526 + i * 16} x2={470} y2={-526 + i * 16} stroke="#c4a06a" strokeWidth={2} opacity={0.4} />
           <ellipse cx={140 + i * 120} cy={-522 + i * 14} rx={7} ry={4.2} fill="#3a2414" />
         </g>
       ))}
@@ -567,7 +530,7 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
       </g>
 
       {/* front wall, right of the door, and the band above the lintel */}
-      <path d={`M 922 ${SILL_Y} L 922 -548 L 1572 -536 L 1572 ${SILL_Y} Z`} fill={`url(#${uid}-lime)`} />
+      <path d={`M 922 ${SILL_Y} L 922 -548 L ${WALL_R} -548 L ${WALL_R} ${SILL_Y} Z`} fill={`url(#${uid}-lime)`} />
       <path d={`M ${DOOR_X - 14} -548 L 922 -548 L 922 ${DOOR_TOP - 16} L ${DOOR_X - 14} ${DOOR_TOP - 16} Z`} fill={`url(#${uid}-lime)`} />
       {Array.from({ length: 14 }, (_, i) => {
         const hx = hash(80 + i);
@@ -584,7 +547,7 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
           />
         );
       })}
-      <path d={`M 922 -548 L 1572 -536 L 1572 ${SILL_Y} L 922 ${SILL_Y} Z`} fill={`url(#${uid}-sun)`} />
+      <path d={`M 922 -548 L ${WALL_R} -548 L ${WALL_R} ${SILL_Y} L 922 ${SILL_Y} Z`} fill={`url(#${uid}-sun)`} />
       {Array.from({ length: 12 }, (_, i) => {
         const nx = noise2D("kca-lime", i * 0.73, 1.7);
         const ny = noise2D("kca-lime", 2.4, i * 0.58);
@@ -605,16 +568,16 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
       <path d="M 1188 -360 L 1288 -356 L 1294 -250 L 1182 -256 Z" fill="#f3efe4" opacity={0.55} />
       <path d="M 1188 -360 Q 1240 -348 1288 -356" fill="none" stroke="#c8bfb0" strokeWidth={1.1} />
       {/* the front turns the corner: a soft shade before the side wall */}
-      <path d={`M 1488 -524 L 1572 -512 L 1572 ${SILL_Y} L 1504 ${SILL_Y} Z`} fill="#5a5044" opacity={0.16} />
+      <path d={`M ${WALL_R - 70} -540 L ${WALL_R} -540 L ${WALL_R} ${SILL_Y} L ${WALL_R - 70} ${SILL_Y} Z`} fill="#5a5044" opacity={0.16} />
       {/* shade under the veranda: dark soffit just below the eave, then a wash down the lime */}
-      <path d="M 936 -486 L 1572 -478 L 1572 -516 L 948 -526 Z" fill="#241c14" opacity={0.58} />
-      <path d="M 930 -500 L 1572 -488 L 1572 -328 L 944 -342 Z" fill={`url(#${uid}-soffit)`} />
-      <path d={`M ${DOOR_X - 18} -520 L ${DOOR_X + DOOR_W + 18} -510 L ${DOOR_X + DOOR_W + 18} ${DOOR_TOP - 8} L ${DOOR_X - 18} ${DOOR_TOP - 8} Z`} fill={`url(#${uid}-soffit)`} />
+      <path d="M 936 -490 L ${WALL_R} -490 L ${WALL_R} -530 L 936 -530 Z" fill="#241c14" opacity={0.58} />
+      <path d="M 930 -500 L ${WALL_R} -500 L ${WALL_R} -336 L 930 -336 Z" fill={`url(#${uid}-soffit)`} />
+      <path d={`M ${DOOR_X - 18} -520 L ${DOOR_X + DOOR_W + 18} -520 L ${DOOR_X + DOOR_W + 18} ${DOOR_TOP - 8} L ${DOOR_X - 18} ${DOOR_TOP - 8} Z`} fill={`url(#${uid}-soffit)`} />
       {/* hairline crack and a soft water stain under the first window */}
       <path d="M 1164 -300 q 6 40 -2 90" fill="none" stroke="#8a8072" strokeWidth={0.8} opacity={0.35} />
       <path d="M 1128 -250 Q 1160 -180 1144 -140 Q 1110 -190 1128 -250 Z" fill="#9aaa8a" opacity={0.08} />
       {COLS.filter((c) => c > 960).map((c) => (
-        <path key={`sh${c}`} d={`M ${c - 14} -498 L ${c + 12} -494 L ${c - 22} ${SILL_Y} L ${c - 68} ${SILL_Y} Z`} fill="#2a241c" opacity={0.24} />
+        <path key={`sh${c}`} d={`M ${c + 17} -498 L ${c + 31} -498 L ${c + 62} ${SILL_Y} L ${c + 34} ${SILL_Y} Z`} fill="#2a241c" opacity={0.13} />
       ))}
 
       {/* two shuttered windows, dark inside, no glass */}
@@ -636,52 +599,24 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
       ))}
 
       {/* cornice under the main eave */}
-      <path d="M -16 -558 L 1588 -542 L 1594 -528 L -8 -544 Z" fill="#f7f3ea" />
-      <path d="M -16 -546 L 1588 -530" stroke="#c4b8a4" strokeWidth={2} />
-      <path d="M -8 -532 L 1592 -516 L 1596 -508 L -4 -524 Z" fill="#e4dccf" />
+      <path d="M -34 -560 L 1664 -560 L 1664 -546 L -34 -546 Z" fill="#f7f3ea" />
+      <path d="M -34 -548 L 1664 -548" stroke="#c4b8a4" strokeWidth={2} />
+      <path d="M -28 -546 L 1664 -546 L 1664 -538 L -28 -538 Z" fill="#e4dccf" />
 
-      {/* right side wall: the office turns the corner, shaded, with one shuttered window */}
-      <path d={sideD} fill={`url(#${uid}-side)`} />
-      <path d={sideD} fill="#3a3428" opacity={0.2} />
-      <path d={poly([sideUV(0, 0), sideUV(1, 0), sideUV(1, 0.16), sideUV(0, 0.14)])} fill="#2a2218" opacity={0.34} />
-      <g clipPath={`url(#${uid}-side)`}>
-        {Array.from({ length: 8 }, (_, i) => {
-          const u = Math.min(0.92, Math.max(0.08, 0.12 + (i % 4) * 0.2 + noise2D("kca-side", i * 0.8, 0.4) * 0.06));
-          const v = Math.min(0.9, Math.max(0.1, 0.18 + (i % 3) * 0.24 + noise2D("kca-side", 1.2, i * 0.7) * 0.05));
-          const p = sideUV(u, v);
-          const k = noise2D("kca-side", i * 1.3, 3.3);
-          return (
-            <ellipse
-              key={`sp${i}`}
-              cx={p.x}
-              cy={p.y}
-              rx={14 + Math.abs(k) * 20}
-              ry={7 + Math.abs(k) * 8}
-              fill={k > 0 ? "#f4efe6" : "#a39888"}
-              opacity={0.08 + Math.abs(k) * 0.06}
-            />
-          );
-        })}
-      </g>
-      <path d={poly([sideUV(0.24, 0.3), sideUV(0.66, 0.28), sideUV(0.7, 0.66), sideUV(0.26, 0.68)])} fill="#5a3820" />
-      <path d={poly([sideUV(0.3, 0.36), sideUV(0.6, 0.34), sideUV(0.64, 0.6), sideUV(0.32, 0.62)])} fill="#16120e" />
-      {[0.38, 0.48, 0.56].map((u) => {
-        const p = sideUV(u, 0.38);
-        const q = sideUV(u + 0.02, 0.58);
-        return <line key={`sb${u}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="#8a6840" strokeWidth={2.6} strokeLinecap="round" />;
-      })}
-      <path d={poly([sideUV(0.32, 0.46), sideUV(0.62, 0.45), sideUV(0.63, 0.5), sideUV(0.33, 0.51)])} fill="#6b4528" />
-      <path d={poly([sideUV(0.14, 0.33), sideUV(0.26, 0.32), sideUV(0.28, 0.66), sideUV(0.16, 0.68)])} fill="#7a5434" />
-      <path d={poly([sideUV(0.68, 0.3), sideUV(0.82, 0.28), sideUV(0.86, 0.62), sideUV(0.7, 0.64)])} fill="#6a4428" />
-      <path
-        d={`M ${sideUV(0.9, 0.24).x.toFixed(1)} ${sideUV(0.9, 0.24).y.toFixed(1)} Q ${sideUV(0.92, 0.42).x.toFixed(1)} ${sideUV(0.92, 0.42).y.toFixed(1)} ${sideUV(0.88, 0.58).x.toFixed(1)} ${sideUV(0.88, 0.58).y.toFixed(1)}`}
-        fill="none"
-        stroke="#8a8072"
-        strokeWidth={0.8}
-        opacity={0.4}
-      />
-      <line x1={SIDE_FB.x} y1={SIDE_FT.y} x2={SIDE_FB.x} y2={SIDE_FB.y} stroke="#fffaf2" strokeWidth={3} opacity={0.75} />
-      <line x1={SIDE_FB.x} y1={SIDE_FB.y} x2={SIDE_BB.x} y2={SIDE_BB.y} stroke="#8a7e6c" strokeWidth={3.5} />
+      {/* right end of the front: a plain pilaster edge, shaded away from the sun */}
+      <rect x={WALL_R - 12} y={-548} width={12} height={548 + SILL_Y} fill="#b7ae9c" opacity={0.7} />
+      <line x1={WALL_R - 12} y1={-548} x2={WALL_R - 12} y2={SILL_Y} stroke="#fffaf2" strokeWidth={2} opacity={0.6} />
+      {/* the corner turns: the end wall seen very obliquely, a flat plumb plane in shade */}
+      <rect x={WALL_R} y={-548} width={52} height={548 + SILL_Y} fill="#bdb4a2" />
+      <rect x={WALL_R} y={-548} width={52} height={548 + SILL_Y} fill="#3a3428" opacity={0.18} />
+      <rect x={WALL_R} y={-548} width={52} height={22} fill="#2a2218" opacity={0.32} />
+      <rect x={WALL_R + 12} y={-400} width={28} height={92} fill="#16120e" />
+      <rect x={WALL_R + 8} y={-406} width={36} height={8} fill="#6b4528" />
+      <rect x={WALL_R + 8} y={-308} width={36} height={8} fill="#5a3820" />
+      {[0, 1, 2].map((i) => (
+        <line key={i} x1={WALL_R + 19 + i * 8} y1={-396} x2={WALL_R + 19 + i * 8} y2={-312} stroke="#8a6840" strokeWidth={2.4} strokeLinecap="round" />
+      ))}
+      <rect x={WALL_R + 52} y={-548} width={3} height={548 + SILL_Y} fill="#8a8072" opacity={0.6} />
 
       {/* main country-tile roof */}
       <path d={slope} fill="#a84832" />
@@ -721,136 +656,42 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
         const u = i / 24;
         return `${i === 0 ? "M" : "L"}${ridgeX(u).toFixed(1)} ${(ridgeY(u) - 6).toFixed(1)}`;
       }).join(" ")} fill="none" stroke="#f0c4a8" strokeWidth={1.4} opacity={0.45} />
-      {/* tile ends at the left rake */}
+      {/* tile ends along both hip lines */}
       {Array.from({ length: 8 }, (_, i) => {
         const t = (i + 0.5) / 8;
-        const x0 = lerp(eaveX(0), ridgeX(0), t);
-        const y0 = lerp(eaveY(0), ridgeY(0), t);
+        const xl = lerp(eaveX(0), ridgeX(0), t);
+        const xr = lerp(eaveX(1), ridgeX(1), t);
+        const yy = lerp(EAVE_Y, RIDGE_Y, t);
         return (
-          <line key={`rk${i}`} x1={x0} y1={y0} x2={x0 - 14} y2={y0 + 8} stroke="#6a3022" strokeWidth={2.4} strokeLinecap="round" />
+          <g key={`rk${i}`}>
+            <line x1={xl} y1={yy} x2={xl - 8} y2={yy + 6} stroke="#6a3022" strokeWidth={2.4} strokeLinecap="round" />
+            <line x1={xr} y1={yy} x2={xr + 8} y2={yy + 6} stroke="#6a3022" strokeWidth={2.4} strokeLinecap="round" />
+          </g>
         );
       })}
-
-      {/* hip of the same red tiles, over the side wall, with the shaded soffit under the eave */}
-      <path d={soffitD} fill="#3a3026" />
-      <path d={soffitD} fill="#1a140e" opacity={0.38} />
-      <path d={hipSlope} fill="#8a3828" />
-      <PanCourses clipId={`${uid}-hip`} xE={hipEaveX} yE={hipEaveY} xR={hipRidgeX} yR={hipRidgeY} courses={6} seed={47} palette={TILE} />
-      <path d={hipSlope} fill="#3a1810" opacity={0.14} />
-      {Array.from({ length: 14 }, (_, i) => {
-        const u = (i + 0.5) / 14;
-        const px = hipEaveX(u);
-        const py = hipEaveY(u);
-        const k = hash(140 + i);
-        return (
-          <path
-            key={`hlip${i}`}
-            d={`M ${px - 8} ${py + 2} Q ${px} ${py + 7 + k * 3} ${px + 9} ${py + 1}`}
-            fill="none"
-            stroke={k > 0.55 ? "#d46848" : "#6a3022"}
-            strokeWidth={2}
-            strokeLinecap="round"
-          />
-        );
-      })}
-      {Array.from({ length: 8 }, (_, i) => {
-        const u = (i + 0.5) / 8;
-        const px = hipRidgeX(u);
-        const py = hipRidgeY(u);
-        return (
-          <path
-            key={`hrg${i}`}
-            d={`M ${px - 12} ${py + 3} Q ${px} ${py - 9} ${px + 12} ${py + 2} Q ${px} ${py + 5} ${px - 12} ${py + 3} Z`}
-            fill={i % 2 === 0 ? "#d46848" : "#a33e28"}
-          />
-        );
-      })}
+      <path d={`M ${eaveX(0)} ${EAVE_Y} L ${ridgeX(0)} ${RIDGE_Y} M ${eaveX(1)} ${EAVE_Y} L ${ridgeX(1)} ${RIDGE_Y}`} stroke="#d46848" strokeWidth={3} opacity={0.7} />
 
       {/* plastered brick plinth, full 64px, lime skim worn at the damp course */}
-      <g clipPath={`url(#${uid}-plinth)`}>{bricks(-18, -52, 1700, 62, 41)}</g>
+      <g clipPath={`url(#${uid}-plinth)`}>{bricks(-18, -52, 1696, 62, 41)}</g>
       <path
-        d={`M -20 ${SILL_Y} L 1700 ${SILL_Y} L 1700 -30 ${plasterLip.slice().reverse().map((p) => `L ${p}`).join(" ")} Z`}
+        d={`M -20 ${SILL_Y} L 1676 ${SILL_Y} L 1676 -30 ${plasterLip.slice().reverse().map((p) => `L ${p}`).join(" ")} Z`}
         fill="#f3eee4"
       />
-      <path d="M -16 -8 Q 400 0 820 -6 T 1680 -4" fill="none" stroke="#6a8a48" strokeWidth={3} opacity={0.18} strokeLinecap="round" />
+      <path d="M -16 -8 Q 400 0 820 -6 T 1676 -4" fill="none" stroke="#6a8a48" strokeWidth={3} opacity={0.18} strokeLinecap="round" />
 
-      {/* red-oxide floor: the sill is the far edge, the lip comes toward the yard, the side deck recedes */}
-      <path d={poly([DECK_NL, DECK_NR, DECK_FR, DECK_FL])} fill={`url(#${uid}-deck)`} />
-      <path d={poly([SIDE_FB, SIDE_BB, SIDE_OF, SIDE_ON])} fill={`url(#${uid}-deck)`} />
-      <path
-        d={poly([
-          DECK_FL,
-          DECK_FR,
-          { x: lerp(DECK_FR.x, DECK_NR.x, 0.42), y: lerp(DECK_FR.y, DECK_NR.y, 0.42) },
-          { x: lerp(DECK_FL.x, DECK_NL.x, 0.42), y: lerp(DECK_FL.y, DECK_NL.y, 0.42) },
-        ])}
-        fill="#4a2018"
-        opacity={0.32}
-      />
-      <path
-        d={poly([
-          SIDE_FB,
-          SIDE_BB,
-          { x: lerp(SIDE_BB.x, SIDE_OF.x, 0.48), y: lerp(SIDE_BB.y, SIDE_OF.y, 0.48) },
-          { x: lerp(SIDE_FB.x, SIDE_ON.x, 0.48), y: lerp(SIDE_FB.y, SIDE_ON.y, 0.48) },
-        ])}
-        fill="#4a2018"
-        opacity={0.28}
-      />
-      {Array.from({ length: 11 }, (_, i) => {
-        const u = (i + 0.5) / 11;
-        const jog = (hash(180 + i) - 0.5) * 5;
-        return (
-          <line
-            key={`dj${i}`}
-            x1={lerp(DECK_NL.x, DECK_NR.x, u) + jog}
-            y1={lerp(DECK_NL.y, DECK_NR.y, u)}
-            x2={lerp(DECK_FL.x, DECK_FR.x, u)}
-            y2={SILL_Y}
-            stroke="#7a3428"
-            strokeWidth={1.15}
-            opacity={0.5}
-          />
-        );
+      {/* red-oxide veranda floor, seen square-on: level band, level lip */}
+      <rect x={500} y={SILL_Y} width={1152} height={34} fill={`url(#${uid}-deck)`} />
+      <rect x={500} y={SILL_Y} width={1152} height={12} fill="#4a2018" opacity={0.3} />
+      {Array.from({ length: 12 }, (_, i) => {
+        const x0 = 500 + ((i + 0.5) * 1140) / 12;
+        return <line key={`dj${i}`} x1={x0} y1={SILL_Y} x2={x0 + (x0 - 900) * 0.04} y2={SILL_Y + 34} stroke="#7a3428" strokeWidth={1.15} opacity={0.45} />;
       })}
-      {Array.from({ length: 5 }, (_, i) => {
-        const u = (i + 1) / 6;
-        return (
-          <line
-            key={`sj${i}`}
-            x1={lerp(SIDE_ON.x, SIDE_OF.x, u)}
-            y1={lerp(SIDE_ON.y, SIDE_OF.y, u)}
-            x2={lerp(SIDE_FB.x, SIDE_BB.x, u)}
-            y2={lerp(SIDE_FB.y, SIDE_BB.y, u)}
-            stroke="#6a2c22"
-            strokeWidth={1.15}
-            opacity={0.48}
-          />
-        );
-      })}
-      <path
-        d={poly([
-          DECK_NL,
-          DECK_NR,
-          { x: DECK_NR.x + 6, y: DECK_NR.y + 12 },
-          { x: DECK_NL.x - 8, y: DECK_NL.y + 12 },
-        ])}
-        fill="#6a2c22"
-      />
-      <path
-        d={poly([
-          SIDE_ON,
-          SIDE_OF,
-          { x: SIDE_OF.x + 8, y: SIDE_OF.y + 12 },
-          { x: SIDE_ON.x + 4, y: SIDE_ON.y + 12 },
-        ])}
-        fill="#5c2618"
-      />
+      <rect x={500} y={SILL_Y + 34} width={1152} height={10} fill="#6a2c22" />
+      <rect x={500} y={SILL_Y + 34} width={1152} height={2} fill="#d98a68" opacity={0.5} />
       <ellipse cx={835} cy={SILL_Y + 16} rx={72} ry={7} fill="#4a2018" opacity={0.22} />
       {COLS.filter((c) => c > 960).map((c) => (
-        <ellipse key={`csh${c}`} cx={c - 10} cy={SILL_Y + 18} rx={26} ry={6.5} fill="#3a2018" opacity={0.2} />
+        <ellipse key={`csh${c}`} cx={c + 26} cy={SILL_Y + 18} rx={26} ry={6.5} fill="#3a2018" opacity={0.2} />
       ))}
-      <ellipse cx={1760} cy={16} rx={150} ry={14} fill="#24180e" opacity={0.16} />
 
       {/* one entrance step, tread 32px above the yard */}
       <g clipPath={`url(#${uid}-step)`}>{bricks(688, STEP_Y, 412, 44, 42)}</g>
@@ -864,17 +705,17 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
       ))}
 
       {/* veranda beam, rafter tails, pent tiles */}
-      <path d="M 500 -534 Q 1040 -548 1640 -526" stroke="#6b4528" strokeWidth={14} fill="none" strokeLinecap="round" />
-      <path d="M 500 -538 Q 1040 -552 1640 -530" stroke="#e6c898" strokeWidth={3} fill="none" opacity={0.4} strokeLinecap="round" />
+      <path d="M 500 -536 L 1656 -536" stroke="#6b4528" strokeWidth={14} fill="none" strokeLinecap="round" />
+      <path d="M 500 -540 L 1656 -540" stroke="#e6c898" strokeWidth={3} fill="none" opacity={0.4} strokeLinecap="round" />
       {[0, 1, 2, 3, 4].map((i) => (
         <ellipse key={i} cx={620 + i * 220} cy={-536} rx={9} ry={5} fill="#3a2414" />
       ))}
-      {Array.from({ length: 22 }, (_, i) => {
+      {Array.from({ length: 23 }, (_, i) => {
         const px = 530 + i * 50;
         return (
           <g key={`rf${i}`}>
-            <line x1={px} y1={-536} x2={px + 18} y2={-476} stroke="#6b4528" strokeWidth={6} strokeLinecap="round" />
-            <line x1={px + 1.4} y1={-534} x2={px + 18} y2={-478} stroke="#e6c898" strokeWidth={1.5} opacity={0.4} />
+            <line x1={px} y1={-536} x2={px + 18} y2={-488} stroke="#6b4528" strokeWidth={6} strokeLinecap="round" />
+            <line x1={px + 1.4} y1={-534} x2={px + 18} y2={-490} stroke="#e6c898" strokeWidth={1.5} opacity={0.4} />
           </g>
         );
       })}
@@ -882,26 +723,19 @@ export const KachariArch: React.FC<{ x?: number; y?: number; f?: number }> = ({
       <PanCourses clipId={`${uid}-pent`} xE={pentEaveX} yE={pentEaveY} xR={pentWallX} yR={pentWallY} courses={4} seed={29} palette={TILE} />
 
       {/* door frame. Clear opening is DOOR_X .. DOOR_X+DOOR_W, DOOR_TOP .. SILL_Y */}
-      <path
-        d={`M ${DOOR_X} ${DOOR_TOP + 10} L ${DOOR_X - 70} ${DOOR_TOP + 28} L ${DOOR_X - 78} ${SILL_Y - 8} L ${DOOR_X} ${SILL_Y} Z`}
-        fill="#6b4528"
-      />
-      <path
-        d={`M ${DOOR_X - 4} ${DOOR_TOP + 14} L ${DOOR_X - 62} ${DOOR_TOP + 30} L ${DOOR_X - 68} ${SILL_Y - 10} L ${DOOR_X - 8} ${SILL_Y - 2} Z`}
-        fill="#7a5434"
-      />
-      {[0, 1, 2, 3].map((i) => (
-        <path
-          key={i}
-          d={`M ${DOOR_X - 8} ${DOOR_TOP + 40 + i * 86} L ${DOOR_X - 64} ${DOOR_TOP + 52 + i * 84}`}
-          stroke="#5a3820"
-          strokeWidth={1.6}
-          opacity={0.55}
-        />
+      {/* open door leaf, swung toward the viewer and seen nearly edge-on: a narrow plumb panel
+          hinged on the jamb, top and bottom edges level (1 px slope only) */}
+      <ellipse cx={DOOR_X - 34} cy={SILL_Y - 1} rx={46} ry={5} fill="#2a1c10" opacity={0.24} />
+      <path d={`M ${DOOR_X} ${DOOR_TOP + 4} L ${DOOR_X - 62} ${DOOR_TOP + 3} L ${DOOR_X - 62} ${SILL_Y - 1} L ${DOOR_X} ${SILL_Y} Z`} fill="#6b4528" />
+      <path d={`M ${DOOR_X - 62} ${DOOR_TOP + 3} L ${DOOR_X - 62} ${SILL_Y - 1}`} stroke="#3a2414" strokeWidth={3} />
+      <rect x={DOOR_X - 56} y={DOOR_TOP + 18} width={48} height={150} fill="#7a5434" />
+      <rect x={DOOR_X - 56} y={DOOR_TOP + 186} width={48} height={150} fill="#7a5434" />
+      <path d={`M ${DOOR_X - 56} ${DOOR_TOP + 18} H ${DOOR_X - 8} M ${DOOR_X - 56} ${DOOR_TOP + 186} H ${DOOR_X - 8}`} stroke="#c4a06a" strokeWidth={1.4} opacity={0.5} />
+      <rect x={DOOR_X - 8} y={DOOR_TOP + 4} width={8} height={-DOOR_TOP - 4 + SILL_Y} fill="#4a3018" />
+      {[DOOR_TOP + 40, DOOR_TOP + 350].map((hy) => (
+        <rect key={hy} x={DOOR_X - 12} y={hy} width={12} height={14} rx={1.5} fill="#2a1c12" />
       ))}
-      <circle cx={DOOR_X - 18} cy={DOOR_TOP + 70} r={3} fill="#5a4630" />
-      <circle cx={DOOR_X - 20} cy={SILL_Y - 80} r={3} fill="#5a4630" />
-      <rect x={DOOR_X - 52} y={SILL_Y - 210} width={8} height={8} rx={1} fill="#c4a05a" />
+      <circle cx={DOOR_X - 55} cy={DOOR_TOP + 214} r={3.4} fill="#c4a05a" />
 
       <rect x={DOOR_X - 16} y={DOOR_TOP - 18} width={DOOR_W + 32} height={16} fill="#5a3820" />
       <rect x={DOOR_X - 16} y={DOOR_TOP - 18} width={DOOR_W + 32} height={4} fill="#c4a06a" opacity={0.55} />

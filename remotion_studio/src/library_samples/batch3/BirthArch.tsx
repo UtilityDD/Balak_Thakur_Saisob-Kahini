@@ -57,8 +57,9 @@ const OUT_L = 158;
 
 const LAMP_X = 1048;
 const LAMP_BASE = -292;
-const KOLSHI_X = BED_R + 64;
-const KOLSHI_Y = -64;
+/** Near foot of the charpai, on the packed-earth floor (FLOOR_Y), clear of Charu. */
+const KOLSHI_X = BED_R - 36;
+const KOLSHI_Y = FLOOR_Y;
 
 const WIN_X = 1268;
 const WIN_Y = -440;
@@ -367,6 +368,8 @@ export const BirthRoomArch: React.FC<{ x?: number; y?: number; f?: number }> = (
 
       {/* packed-earth floor. Front edge is the standing line, y = -28. */}
       <path d={FLOOR_PATH} fill={`url(#${uid}-floor)`} />
+      {/* apron under the standing line so SampleShell's distant grass never shows as a green strip */}
+      <path d={`M 200 ${FLOOR_Y} L 1640 ${FLOOR_Y} L 1680 220 L 160 220 Z`} fill="#b89060" />
       <path d={`M 236 ${FLOOR_Y} L 1610 ${FLOOR_Y} L 1596 ${FLOOR_Y - 8} L 250 ${FLOOR_Y - 8} Z`} fill="#6a4428" opacity={0.16} />
       {[0, 1, 2, 3, 4].map((i) => (
         <path
@@ -456,20 +459,21 @@ export const BirthRoomArch: React.FC<{ x?: number; y?: number; f?: number }> = (
         ))}
       </g>
 
-      {/* water kolshi at the foot of the bed, on the floor */}
-      <g transform={`translate(${KOLSHI_X}, ${KOLSHI_Y}) scale(1.38)`}>
-        <ellipse cx={2} cy={4} rx={18} ry={4.5} fill="#2a1608" opacity={0.38} />
+      {/* water kolshi at the foot of the bed — large enough to read in the close shot */}
+      <g transform={`translate(${KOLSHI_X}, ${KOLSHI_Y}) scale(1.9)`}>
+        <ellipse cx={2} cy={4} rx={20} ry={5} fill="#2a1608" opacity={0.42} />
         <path
           d="M -8 -48 C -8 -38 -18 -34 -18 -20 C -18 -6 -10 0 0 0 C 10 0 18 -6 18 -20 C 18 -34 8 -38 8 -48 Z"
           fill={`url(#${uid}-clay)`}
           stroke="#5a2818"
-          strokeWidth={0.8}
+          strokeWidth={1}
         />
-        <path d="M 2 -42 C 9 -34 13 -26 13 -16 C 13 -8 8 -2 2 0" fill="#8d3e1c" opacity={0.28} />
-        <path d="M -12 -28 C -5 -33 2 -34 7 -30" stroke="#f0b07a" strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.7} />
-        <ellipse cx={0} cy={-49} rx={10} ry={3.1} fill="#8d3e1c" stroke="#5a2818" strokeWidth={0.6} />
-        <ellipse cx={0} cy={-50} rx={5.6} ry={1.5} fill="#1a3344" />
-        <ellipse cx={-1.4} cy={-50.4} rx={1.8} ry={0.45} fill="#d5e8f2" opacity={0.5} />
+        <path d="M 2 -42 C 9 -34 13 -26 13 -16 C 13 -8 8 -2 2 0" fill="#8d3e1c" opacity={0.32} />
+        <path d="M -12 -28 C -5 -33 2 -34 7 -30" stroke="#f0b07a" strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.8} />
+        <path d="M -14 -18 C -4 -14 6 -14 14 -18" stroke="#f6f1e6" strokeWidth={2} fill="none" strokeLinecap="round" opacity={0.65} />
+        <ellipse cx={0} cy={-49} rx={11} ry={3.4} fill="#8d3e1c" stroke="#5a2818" strokeWidth={0.7} />
+        <ellipse cx={0} cy={-50.5} rx={6.2} ry={1.7} fill="#1a3344" />
+        <ellipse cx={-1.6} cy={-51} rx={2} ry={0.5} fill="#d5e8f2" opacity={0.55} />
       </g>
 
       {/* shelf and clay lamp. The warm pool is already on the floor under this. */}

@@ -42,34 +42,33 @@ const DOOR_R = 1120;
 const MID_SEAT_Y = -128;
 const BACK_SEAT_Y = -196;
 
-/** Front eave rises to the right: that end is further from the camera. */
-const FL = pt(36, -436);
-const FR = pt(1610, -536);
-const RL = pt(470, -644);
-const RR = pt(1140, -728);
-const BL = pt(-70, -418);
-const BR = pt(1988, -448);
-const BKL = pt(540, -706);
-const BKR = pt(1060, -782);
+/**
+ * Flat-on front elevation: ONE projection. Verticals are vertical, horizontals are level.
+ * The chouchala is seen square-on, so the front slope is a symmetric trapezoid (level eave,
+ * level ridge, equal hips) and the two end slopes are edge-on: no second roof plane shows.
+ */
+const EL = 40;
+const ER = 1760;
+const EAVE_Y = -490;
+const RIDGE_Y = -700;
+const RL_X = 360;
+const RR_X = 1440;
+const FL = pt(EL, EAVE_Y);
+const FR = pt(ER, EAVE_Y);
+const RL = pt(RL_X, RIDGE_Y);
+const RR = pt(RR_X, RIDGE_Y);
 
-const eaveY = (x: number) => FL.y + ((x - FL.x) / (FR.x - FL.x)) * (FR.y - FL.y);
-/** Wall plate, a hand under the eave. */
-const plateY = (x: number) => eaveY(x) + 22;
+/** Level wall plate, a hand under the eave. */
+const PLATE_Y = EAVE_Y + 22;
+const plateY = (_x: number) => PLATE_Y;
 
-/** Open front, between the two solid wings. Balak's door (760..1120) sits inside it. */
+/** Wall ends (plumb), and the open front between the two solid wings. Symmetric about x = 900. */
+const WALL_L = 100;
+const WALL_R = 1700;
 const OPEN_L = 348;
 const OPEN_R = 1452;
-/** Front-right arris, where the side wall turns away. */
-const CORNER = 1568;
-const SIDE_FT = pt(1872, -430);
-const SIDE_FB = pt(1972, -96);
-const SIDE_NB = pt(CORNER, 2);
-
-const sidePt = (u: number, v: number): Pt => {
-  const top = lp(pt(CORNER, plateY(CORNER)), SIDE_FT, u);
-  const bot = lp(SIDE_NB, SIDE_FB, u);
-  return lp(top, bot, v);
-};
+/** Level top of the red-oxide dado across the whole front. */
+const DADO_Y = -176;
 
 function TealPost({ x, y0, y1, w = 20 }: { x: number; y0: number; y1: number; w?: number }) {
   const h = y1 - y0;
@@ -217,16 +216,13 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
   const sway = noise1(f * 0.05, 51) * 1.4;
 
   const frontD = quad(FL, FR, RR, RL);
-  const hipLD = `M ${FL.x} ${FL.y} L ${RL.x} ${RL.y} L ${BL.x} ${BL.y} Z`;
-  const hipRD = `M ${FR.x} ${FR.y} L ${BR.x} ${BR.y} L ${RR.x} ${RR.y} Z`;
-  const backD = quad(RL, RR, BKR, BKL);
-  const floorD = "M 390 -2 L 1436 -8 L 1372 -172 L 448 -158 Z";
-  const yL = plateY(OPEN_L);
-  const yR = plateY(OPEN_R);
-  const yC = plateY(CORNER);
-  const openD = `M ${OPEN_L} 2 L ${OPEN_L} ${yL.toFixed(1)} L ${OPEN_R} ${yR.toFixed(1)} L ${OPEN_R} 2 Z`;
-  const soffitD = `M ${(FL.x + 6).toFixed(1)} ${(FL.y + 1).toFixed(1)} L ${(FR.x - 8).toFixed(1)} ${(FR.y + 1).toFixed(1)} L ${(CORNER - 6).toFixed(1)} ${(yC + 2).toFixed(1)} L 58 ${plateY(58).toFixed(1)} Z`;
-  const sideD = quad(pt(CORNER, yC), SIDE_FT, SIDE_FB, SIDE_NB);
+  const floorD = "M 390 0 L 1410 0 L 1372 -166 L 428 -166 Z";
+  const yL = PLATE_Y;
+  const yR = PLATE_Y;
+  const yC = PLATE_Y;
+  const CORNER = WALL_R;
+  const openD = `M ${OPEN_L} 0 L ${OPEN_L} ${PLATE_Y} L ${OPEN_R} ${PLATE_Y} L ${OPEN_R} 0 Z`;
+  const soffitD = `M ${EL + 6} ${EAVE_Y + 1} L ${ER - 6} ${EAVE_Y + 1} L ${WALL_R} ${PLATE_Y} L ${WALL_L} ${PLATE_Y} Z`;
 
   const stumpX = [440, 620, 820, 1040, 1160];
 
@@ -303,15 +299,7 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
         <clipPath id={`${uid}-front`}>
           <path d={frontD} />
         </clipPath>
-        <clipPath id={`${uid}-hipl`}>
-          <path d={hipLD} />
-        </clipPath>
-        <clipPath id={`${uid}-hipr`}>
-          <path d={hipRD} />
-        </clipPath>
-        <clipPath id={`${uid}-back`}>
-          <path d={backD} />
-        </clipPath>
+        {/* front-elevation chouchala: hips/back are edge-on, so no hip/back clip planes */}
         <clipPath id={`${uid}-floor`}>
           <path d={floorD} />
         </clipPath>
@@ -325,57 +313,15 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
 
       <ContactShadow x={980} y={14} rx={860} ry={22} opacity={0.32} />
 
-      {/* short shaded return on the near left, so that edge is not a sawn cut */}
-      <path d={`M 52 ${plateY(52).toFixed(1)} L -78 ${(plateY(52) + 38).toFixed(1)} L -40 -18 L 52 2 Z`} fill={`url(#${uid}-weave)`} />
-      <path d="M 52 -168 L -62 -142 L -40 -18 L 52 2 L 48 -168 Z" fill={`url(#${uid}-dado)`} />
-      <path d={`M 52 ${plateY(52).toFixed(1)} L -78 ${(plateY(52) + 38).toFixed(1)} L -40 -18 L 52 2 Z`} fill="#2a1c10" opacity={0.3} />
-      <path d="M 52 -176 L -58 -150 L -62 -142 L 48 -168 Z" fill="#2c514b" />
-
-      {/* right side wall, receding. The school turns a corner here. */}
-      <path d={sideD} fill={`url(#${uid}-weave)`} />
-      <path d={quad(sidePt(0, 0.64), sidePt(1, 0.64), sidePt(1, 1), sidePt(0, 1))} fill={`url(#${uid}-dado)`} />
-      <path d={quad(sidePt(0, 0.6), sidePt(1, 0.6), sidePt(1, 0.66), sidePt(0, 0.66))} fill="#3f736b" />
-      <path d={sideD} fill={`url(#${uid}-sidefade)`} />
-      {[0.22, 0.46, 0.7].map((u) => {
-        const a = sidePt(u, 0);
-        const b = sidePt(u, 1);
-        return <line key={u} x1={a.x.toFixed(1)} y1={a.y.toFixed(1)} x2={b.x.toFixed(1)} y2={b.y.toFixed(1)} stroke="#c4ae74" strokeWidth={2.4} opacity={0.4} />;
-      })}
-      <path d={quad(sidePt(0.3, 0.3), sidePt(0.58, 0.3), sidePt(0.58, 0.58), sidePt(0.3, 0.58))} fill="#3f736b" />
-      <path d={quad(sidePt(0.34, 0.34), sidePt(0.54, 0.34), sidePt(0.54, 0.54), sidePt(0.34, 0.54))} fill="#24180e" />
-      {[0.38, 0.44, 0.5].map((u) => {
-        const a = sidePt(u, 0.35);
-        const b = sidePt(u, 0.53);
-        return <line key={`sb${u}`} x1={a.x.toFixed(1)} y1={a.y.toFixed(1)} x2={b.x.toFixed(1)} y2={b.y.toFixed(1)} stroke="#5a3c1c" strokeWidth={3} />;
-      })}
-      <path d={quad(sidePt(0.48, 0.72), sidePt(0.66, 0.7), sidePt(0.64, 0.84), sidePt(0.46, 0.86))} fill="#8f4330" opacity={0.32} />
-      <path d={quad(pt(1556, -22), lp(pt(CORNER, -8), SIDE_FB, 0.96), pt(SIDE_FB.x + 8, SIDE_FB.y + 14), pt(1572, 8))} fill="#b89060" />
-      <path d={quad(pt(1556, -22), lp(pt(CORNER, -8), SIDE_FB, 0.96), lp(pt(CORNER, -16), pt(SIDE_FB.x - 6, SIDE_FB.y - 8), 0.96), pt(1564, -30))} fill="#e2c49a" />
-      {Array.from({ length: 7 }, (_, i) => {
-        const u0 = 0.04 + i * 0.12;
-        const u1 = u0 + 0.07;
-        return (
-          <path
-            key={`sbk${i}`}
-            d={quad(lp(pt(1572, -14), pt(1944, -90), u0), lp(pt(1572, -14), pt(1944, -90), u1), lp(pt(1576, -4), pt(1956, -80), u1), lp(pt(1576, -4), pt(1956, -80), u0))}
-            fill={hash(i + 21) > 0.5 ? "#c47a52" : "#a85d3c"}
-            stroke="#6a3220"
-            strokeWidth={0.4}
-          />
-        );
-      })}
-      <path d={`M ${CORNER} ${yC.toFixed(1)} L ${SIDE_FT.x} ${SIDE_FT.y} L ${SIDE_FT.x} ${SIDE_FT.y + 16} L ${CORNER} ${(yC + 18).toFixed(1)} Z`} fill="#3f736b" />
-      <path d={`M ${CORNER} ${yC.toFixed(1)} L ${SIDE_FT.x} ${SIDE_FT.y} L ${SIDE_FT.x} ${SIDE_FT.y + 4} L ${CORNER} ${(yC + 4).toFixed(1)} Z`} fill="#7aada3" opacity={0.5} />
-
       {/* interior: side walls of the room, then the back wall. The right side sits higher. */}
-      <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L 418 -422 L 430 -156 Z`} fill="#cbb07a" />
-      <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L 418 -422 L 430 -156 Z`} fill="#1c0e04" opacity={0.22} />
-      <path d={`M ${OPEN_R} -2 L ${OPEN_R} ${yR.toFixed(1)} L 1364 -468 L 1388 -176 Z`} fill="#a89060" />
-      <path d={`M ${OPEN_R} -2 L ${OPEN_R} ${yR.toFixed(1)} L 1364 -468 L 1388 -176 Z`} fill="#140c06" opacity={0.38} />
-      <path d="M 430 -156 L 1388 -176 L 1364 -468 L 418 -422 Z" fill={`url(#${uid}-inweave)`} />
-      <path d="M 430 -156 L 1388 -176 L 1364 -468 L 418 -422 Z" fill={`url(#${uid}-ceiling)`} />
-      <path d="M 418 -422 L 1364 -468 L 1360 -454 L 422 -410 Z" fill="#3a2414" opacity={0.28} />
-      <path d="M 418 -422 L 530 -432 L 500 -156 L 430 -156 Z" fill="#1c0e04" opacity={0.16} />
+      <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L 418 -440 L 430 -166 Z`} fill="#cbb07a" />
+      <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L 418 -440 L 430 -166 Z`} fill="#1c0e04" opacity={0.22} />
+      <path d={`M ${OPEN_R} 0 L ${OPEN_R} ${yR.toFixed(1)} L 1382 -440 L 1370 -166 Z`} fill="#a89060" />
+      <path d={`M ${OPEN_R} 0 L ${OPEN_R} ${yR.toFixed(1)} L 1382 -440 L 1370 -166 Z`} fill="#140c06" opacity={0.38} />
+      <path d="M 430 -166 L 1370 -166 L 1382 -440 L 418 -440 Z" fill={`url(#${uid}-inweave)`} />
+      <path d="M 430 -166 L 1370 -166 L 1382 -440 L 418 -440 Z" fill={`url(#${uid}-ceiling)`} />
+      <path d="M 418 -440 L 1382 -440 L 1378 -426 L 422 -426 Z" fill="#3a2414" opacity={0.28} />
+      <path d="M 418 -440 L 530 -440 L 500 -166 L 430 -166 Z" fill="#1c0e04" opacity={0.16} />
 
       <TealOpening x={860} y={-390} w={170} h={96} bars={6} seed={61} />
       {/* chalk board, no glass */}
@@ -482,73 +428,56 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
 
       {/* shade inside the open front: dark under the lintel, clear by the front tier */}
       <path d={openD} fill={`url(#${uid}-cavity)`} />
-      <path d={`M ${OPEN_L} 2 L ${OPEN_L} ${yL.toFixed(1)} L 470 ${(yL + 36).toFixed(1)} L 448 -8 Z`} fill="#140c06" opacity={0.16} />
-      <path d={`M ${OPEN_R} -2 L ${OPEN_R} ${yR.toFixed(1)} L 1404 -148 L 1424 -16 Z`} fill="#140c06" opacity={0.22} />
+      <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L 470 ${(yL + 36).toFixed(1)} L 448 -8 Z`} fill="#140c06" opacity={0.16} />
+      <path d={`M ${OPEN_R} 0 L ${OPEN_R} ${yR.toFixed(1)} L 1404 -148 L 1424 -16 Z`} fill="#140c06" opacity={0.22} />
 
       {/* bamboo tie under the plate, along the front only */}
-      <path d={`M 56 ${(plateY(56) + 8).toFixed(1)} L ${CORNER - 8} ${(yC + 8).toFixed(1)} L ${CORNER - 8} ${(yC + 18).toFixed(1)} L 56 ${(plateY(56) + 18).toFixed(1)} Z`} fill="#c6a056" />
-      <path d={`M 56 ${(plateY(56) + 10).toFixed(1)} L ${CORNER - 8} ${(yC + 10).toFixed(1)}`} stroke="#f0dc9a" strokeWidth={2.2} opacity={0.45} />
+      <path d={`M ${WALL_L} ${PLATE_Y + 8} L ${CORNER - 8} ${(yC + 8).toFixed(1)} L ${CORNER - 8} ${(yC + 18).toFixed(1)} L ${WALL_L} ${PLATE_Y + 18} Z`} fill="#c6a056" />
+      <path d={`M ${WALL_L} ${PLATE_Y + 10} L ${CORNER - 8} ${(yC + 10).toFixed(1)}`} stroke="#f0dc9a" strokeWidth={2.2} opacity={0.45} />
 
       {/* painted bera wings. Tops follow the rising plate. */}
-      <path d={`M 48 ${plateY(48).toFixed(1)} L ${OPEN_L} ${yL.toFixed(1)} L ${OPEN_L} 0 L 48 2 Z`} fill={`url(#${uid}-weave)`} />
-      <path d={`M 48 -172 L ${OPEN_L} -178 L ${OPEN_L} 0 L 48 2 Z`} fill={`url(#${uid}-dado)`} />
-      <path d={`M 48 -178 L ${OPEN_L} -184 L ${OPEN_L} -174 L 48 -168 Z`} fill="#3f736b" />
-      <path d={`M 48 ${plateY(48).toFixed(1)} L ${OPEN_L} ${yL.toFixed(1)} L ${OPEN_L} ${(yL + 34).toFixed(1)} L 48 ${(plateY(48) + 34).toFixed(1)} Z`} fill={`url(#${uid}-eave)`} />
-      <path d={`M ${OPEN_R} ${yR.toFixed(1)} L ${CORNER} ${yC.toFixed(1)} L ${CORNER} 2 L ${OPEN_R} -2 Z`} fill={`url(#${uid}-weave)`} />
-      <path d={`M ${OPEN_R} -180 L ${CORNER} -186 L ${CORNER} 2 L ${OPEN_R} -2 Z`} fill={`url(#${uid}-dado)`} />
-      <path d={`M ${OPEN_R} -186 L ${CORNER} -192 L ${CORNER} -182 L ${OPEN_R} -176 Z`} fill="#3f736b" />
-      <path d={`M ${OPEN_R} ${yR.toFixed(1)} L ${CORNER} ${yC.toFixed(1)} L ${CORNER} ${(yC + 32).toFixed(1)} L ${OPEN_R} ${(yR + 32).toFixed(1)} Z`} fill={`url(#${uid}-eave)`} />
+      <path d={`M ${WALL_L} ${PLATE_Y} L ${OPEN_L} ${PLATE_Y} L ${OPEN_L} 0 L ${WALL_L} 0 Z`} fill={`url(#${uid}-weave)`} />
+      <path d={`M ${WALL_L} ${DADO_Y} L ${OPEN_L} ${DADO_Y} L ${OPEN_L} 0 L ${WALL_L} 0 Z`} fill={`url(#${uid}-dado)`} />
+      <path d={`M ${WALL_L} ${DADO_Y - 10} L ${OPEN_L} ${DADO_Y - 10} L ${OPEN_L} ${DADO_Y} L ${WALL_L} ${DADO_Y} Z`} fill="#3f736b" />
+      <path d={`M ${WALL_L} ${PLATE_Y} L ${OPEN_L} ${PLATE_Y} L ${OPEN_L} ${PLATE_Y + 34} L ${WALL_L} ${PLATE_Y + 34} Z`} fill={`url(#${uid}-eave)`} />
+      <path d={`M ${OPEN_R} ${PLATE_Y} L ${WALL_R} ${PLATE_Y} L ${WALL_R} 0 L ${OPEN_R} 0 Z`} fill={`url(#${uid}-weave)`} />
+      <path d={`M ${OPEN_R} ${DADO_Y} L ${WALL_R} ${DADO_Y} L ${WALL_R} 0 L ${OPEN_R} 0 Z`} fill={`url(#${uid}-dado)`} />
+      <path d={`M ${OPEN_R} ${DADO_Y - 10} L ${WALL_R} ${DADO_Y - 10} L ${WALL_R} ${DADO_Y} L ${OPEN_R} ${DADO_Y} Z`} fill="#3f736b" />
+      <path d={`M ${OPEN_R} ${PLATE_Y} L ${WALL_R} ${PLATE_Y} L ${WALL_R} ${PLATE_Y + 32} L ${OPEN_R} ${PLATE_Y + 32} Z`} fill={`url(#${uid}-eave)`} />
       <ellipse cx={160} cy={-250} rx={28} ry={10} fill="#c4ae74" opacity={0.35} />
-      <line x1={CORNER - 1} y1={yC} x2={CORNER - 1} y2={2} stroke="#2a1c10" strokeWidth={3} opacity={0.45} />
+      <line x1={WALL_R - 1} y1={PLATE_Y} x2={WALL_R - 1} y2={0} stroke="#2a1c10" strokeWidth={3} opacity={0.35} />
+      <line x1={WALL_L + 1} y1={PLATE_Y} x2={WALL_L + 1} y2={0} stroke="#2a1c10" strokeWidth={3} opacity={0.3} />
 
-      <TealOpening x={108} y={-314} w={148} h={108} bars={5} seed={71} />
-      <TealOpening x={1472} y={-360} w={72} h={96} bars={4} seed={81} />
+      <TealOpening x={140} y={-314} w={148} h={108} bars={5} seed={71} />
+      <TealOpening x={1512} y={-314} w={148} h={108} bars={5} seed={81} />
 
       {/* open-front jambs: the wall's thickness, sun from the right */}
-      <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L ${(OPEN_L + 46).toFixed(0)} ${(yL - 6).toFixed(1)} L ${OPEN_L + 40} -22 Z`} fill="#d8c49a" />
+      <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L ${OPEN_L + 46} ${yL - 8} L ${OPEN_L + 40} -22 Z`} fill="#d8c49a" />
       <path d={`M ${OPEN_L} 0 L ${OPEN_L} ${yL.toFixed(1)} L ${OPEN_L + 10} ${(yL + 4).toFixed(1)} L ${OPEN_L + 8} -2 Z`} fill="#6b4a2c" />
-      <path d={`M ${OPEN_R} -2 L ${OPEN_R} ${yR.toFixed(1)} L ${OPEN_R - 44} ${(yR - 8).toFixed(1)} L ${OPEN_R - 36} -26 Z`} fill="#3a2414" />
-      <path d={`M ${OPEN_L} ${yL.toFixed(1)} L ${OPEN_R} ${yR.toFixed(1)} L ${OPEN_R - 44} ${(yR - 8).toFixed(1)} L ${OPEN_L + 46} ${(yL - 6).toFixed(1)} Z`} fill="#24180e" />
-      <path d={`M ${OPEN_L} ${(yL + 8).toFixed(1)} L ${OPEN_R} ${(yR + 6).toFixed(1)}`} stroke="#1a100c" strokeWidth={10} opacity={0.28} />
+      <path d={`M ${OPEN_R} 0 L ${OPEN_R} ${yR.toFixed(1)} L ${OPEN_R - 46} ${yR - 8} L ${OPEN_R - 40} -22 Z`} fill="#3a2414" />
+      <path d={`M ${OPEN_L} ${yL.toFixed(1)} L ${OPEN_R} ${yR.toFixed(1)} L ${OPEN_R - 46} ${yR - 8} L ${OPEN_L + 46} ${yL - 8} Z`} fill="#24180e" />
+      <path d={`M ${OPEN_L} ${(yL + 8).toFixed(1)} L ${OPEN_R} ${(yR + 8).toFixed(1)}`} stroke="#1a100c" strokeWidth={10} opacity={0.28} />
 
       {/* plinth under the front wings: plaster, one brick course at the toe */}
-      <path d="M 36 -34 L 346 -34 L 354 6 L 28 8 Z" fill="#c4a06c" />
-      <path d="M 36 -34 L 346 -34 L 342 -26 L 40 -26 Z" fill="#e2c49a" />
-      <MudMottle x={40} y={-32} w={300} h={36} seed={17} />
-      {Array.from({ length: 8 }, (_, i) => (
-        <rect
-          key={i}
-          x={52 + i * 34}
-          y={-16}
-          width={26}
-          height={11}
-          rx={1}
-          fill={hash(i + 4) > 0.5 ? "#c47a52" : "#a85d3c"}
-          stroke="#6a3220"
-          strokeWidth={0.4}
-        />
+      {/* level plinth along the whole front: plaster step with one brick course, wings only */}
+      <path d={`M ${WALL_L} -30 L ${OPEN_L} -30 L ${OPEN_L} 0 L ${WALL_L} 0 Z`} fill="#c4a06c" />
+      <path d={`M ${WALL_L} -30 L ${OPEN_L} -30 L ${OPEN_L} -22 L ${WALL_L} -22 Z`} fill="#e2c49a" />
+      <MudMottle x={WALL_L} y={-28} w={OPEN_L - WALL_L} h={28} seed={17} />
+      {Array.from({ length: 7 }, (_, i) => (
+        <rect key={i} x={WALL_L + 12 + i * 34} y={-16} width={26} height={11} rx={1} fill={hash(i + 4) > 0.5 ? "#c47a52" : "#a85d3c"} stroke="#6a3220" strokeWidth={0.4} />
       ))}
-      <path d={`M ${OPEN_R - 8} -30 L ${CORNER + 10} -36 L ${CORNER + 16} 8 L ${OPEN_R - 16} 6 Z`} fill="#b89060" />
-      <path d={`M ${OPEN_R - 8} -30 L ${CORNER + 10} -36 L ${CORNER + 6} -26 L ${OPEN_R - 4} -22 Z`} fill="#e2c49a" />
-      {Array.from({ length: 3 }, (_, i) => (
-        <rect
-          key={`rp${i}`}
-          x={OPEN_R + 8 + i * 34}
-          y={-16 + (i % 2)}
-          width={24}
-          height={11}
-          rx={1}
-          fill={hash(i + 9) > 0.5 ? "#c47a52" : "#a85d3c"}
-          stroke="#6a3220"
-          strokeWidth={0.4}
-        />
+      <path d={`M ${OPEN_R} -30 L ${WALL_R} -30 L ${WALL_R} 0 L ${OPEN_R} 0 Z`} fill="#c4a06c" />
+      <path d={`M ${OPEN_R} -30 L ${WALL_R} -30 L ${WALL_R} -22 L ${OPEN_R} -22 Z`} fill="#e2c49a" />
+      <MudMottle x={OPEN_R} y={-28} w={WALL_R - OPEN_R} h={28} seed={19} />
+      {Array.from({ length: 7 }, (_, i) => (
+        <rect key={`rp${i}`} x={OPEN_R + 12 + i * 34} y={-16} width={26} height={11} rx={1} fill={hash(i + 9) > 0.5 ? "#c47a52" : "#a85d3c"} stroke="#6a3220" strokeWidth={0.4} />
       ))}
 
       {/* teal wall plate, rising with the eave */}
-      <path d={`M 40 ${plateY(40).toFixed(1)} L ${CORNER} ${yC.toFixed(1)} L ${CORNER} ${(yC + 24).toFixed(1)} L 40 ${(plateY(40) + 24).toFixed(1)} Z`} fill="#3f736b" />
-      <path d={`M 40 ${plateY(40).toFixed(1)} L ${CORNER} ${yC.toFixed(1)} L ${CORNER} ${(yC + 5).toFixed(1)} L 40 ${(plateY(40) + 5).toFixed(1)} Z`} fill="#7aada3" opacity={0.55} />
-      <path d={`M 40 ${(plateY(40) + 20).toFixed(1)} L ${CORNER} ${(yC + 20).toFixed(1)} L ${CORNER} ${(yC + 24).toFixed(1)} L 40 ${(plateY(40) + 24).toFixed(1)} Z`} fill="#2c514b" />
-      <path d={`M 620 ${plateY(620).toFixed(1)} L 636 ${(plateY(620) + 8).toFixed(1)} L 620 ${(plateY(620) + 14).toFixed(1)} Z`} fill="#6b4528" />
+      <path d={`M ${WALL_L - 10} ${PLATE_Y} L ${WALL_R + 10} ${PLATE_Y} L ${WALL_R + 10} ${PLATE_Y + 24} L ${WALL_L - 10} ${PLATE_Y + 24} Z`} fill="#3f736b" />
+      <path d={`M ${WALL_L - 10} ${PLATE_Y} L ${WALL_R + 10} ${PLATE_Y} L ${WALL_R + 10} ${PLATE_Y + 5} L ${WALL_L - 10} ${PLATE_Y + 5} Z`} fill="#7aada3" opacity={0.55} />
+      <path d={`M ${WALL_L - 10} ${PLATE_Y + 20} L ${WALL_R + 10} ${PLATE_Y + 20} L ${WALL_R + 10} ${PLATE_Y + 24} L ${WALL_L - 10} ${PLATE_Y + 24} Z`} fill="#2c514b" />
+      <path d={`M 620 ${PLATE_Y} L 636 ${PLATE_Y + 8} L 620 ${PLATE_Y + 14} Z`} fill="#6b4528" />
 
       {/* door: opening x 760..1120, y -400..0, height 400. Leaves folded clear of the seat */}
       <path d={`M ${DOOR_L} ${-DOOR_H} L 692 ${-DOOR_H + 16} L 684 -14 L ${DOOR_L} 0 Z`} fill="#2f5e57" />
@@ -587,10 +516,10 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
       <rect x={776} y={-12} width={328} height={3} fill="#e2c49a" opacity={0.7} />
       <ellipse cx={940} cy={-4} rx={46} ry={3} fill="#f0e2c4" opacity={0.35} />
 
-      <TealPost x={70} y0={plateY(70)} y1={0} w={22} />
-      <TealPost x={CORNER - 6} y0={yC} y1={0} w={20} />
-      <TealPost x={749} y0={plateY(749)} y1={0} w={22} />
-      <TealPost x={1131} y0={plateY(1131)} y1={0} w={22} />
+      <TealPost x={WALL_L + 10} y0={PLATE_Y} y1={0} w={22} />
+      <TealPost x={WALL_R - 10} y0={PLATE_Y} y1={0} w={22} />
+      <TealPost x={749} y0={PLATE_Y} y1={0} w={22} />
+      <TealPost x={1131} y0={PLATE_Y} y1={0} w={22} />
 
       {/* broom by the left jamb */}
       <line x1={708} y1={-156} x2={682} y2={-6} stroke="#7a5a32" strokeWidth={4} strokeLinecap="round" />
@@ -603,14 +532,14 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
       <g clipPath={`url(#${uid}-soffit)`}>
         {Array.from({ length: 36 }, (_, i) => {
           const t = (i + 0.5) / 36;
-          const e = lp(FL, FR, t);
-          const inner = lp(pt(58, plateY(58)), pt(CORNER - 6, yC + 2), t);
+          const e = lp(pt(EL + 6, EAVE_Y), pt(ER - 6, EAVE_Y), t);
+          const inner = lp(pt(WALL_L, PLATE_Y), pt(WALL_R, PLATE_Y), t);
           return <line key={i} x1={e.x.toFixed(1)} y1={(e.y + 2).toFixed(1)} x2={inner.x.toFixed(1)} y2={inner.y.toFixed(1)} stroke="#3e484c" strokeWidth={2} opacity={0.45} />;
         })}
       </g>
       {[0.14, 0.3, 0.46, 0.62, 0.78, 0.92].map((t) => {
-        const e = lp(FL, FR, t);
-        const inner = lp(pt(58, plateY(58)), pt(CORNER - 6, yC + 2), t);
+        const e = lp(pt(EL + 6, EAVE_Y), pt(ER - 6, EAVE_Y), t);
+        const inner = lp(pt(WALL_L, PLATE_Y), pt(WALL_R, PLATE_Y), t);
         return (
           <g key={t}>
             <line x1={inner.x.toFixed(1)} y1={inner.y.toFixed(1)} x2={e.x.toFixed(1)} y2={e.y.toFixed(1)} stroke="#c6a056" strokeWidth={7} strokeLinecap="round" />
@@ -620,12 +549,6 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
       })}
 
       {/* chouchala: back slope, hips, front slope. Corrugations are ridges, not a flat slab */}
-      <path d={backD} fill="#7a848a" />
-      <TinRidges clipId={`${uid}-back`} eaveL={BKL} eaveR={BKR} ridgeL={RL} ridgeR={RR} n={26} face="#8e989e" shade="#6e787e" lit="#c5ced3" />
-      <path d={hipLD} fill="#7d878d" />
-      <TinFan clipId={`${uid}-hipl`} from={RL} eaveL={BL} eaveR={FL} n={16} face="#8a949c" shade="#6a747a" />
-      <path d={hipRD} fill="#8d979d" />
-      <TinFan clipId={`${uid}-hipr`} from={RR} eaveL={FR} eaveR={BR} n={18} face="#b7c1c6" shade="#8a949c" />
       <path d={frontD} fill="#aeb8be" />
       <TinRidges clipId={`${uid}-front`} eaveL={FL} eaveR={FR} ridgeL={RL} ridgeR={RR} n={78} face="#d5dee2" shade="#9aa4aa" lit="#f7fafb" />
       <g clipPath={`url(#${uid}-front)`}>
@@ -653,16 +576,13 @@ export const PathshalaArch: React.FC<{ x?: number; y?: number; f?: number }> = (
         <path d={frontD} fill={`url(#${uid}-sheen)`} />
       </g>
 
-      <path d={`M ${FR.x} ${FR.y} L ${BR.x} ${BR.y} L ${BR.x - 10} ${BR.y + 10} L ${FR.x - 4} ${FR.y + 12} Z`} fill="#7a848c" />
+      {/* eave fascia and ridge cap: all level, hips symmetric */}
       <path d={`M ${FL.x} ${FL.y} L ${FR.x} ${FR.y} L ${FR.x} ${FR.y + 12} L ${FL.x} ${FL.y + 12} Z`} fill="#6a747a" />
       <path d={`M ${FL.x} ${FL.y} L ${FR.x} ${FR.y}`} stroke="#f4f7f8" strokeWidth={2.2} />
-      <path d={`M ${BL.x} ${BL.y} L ${FL.x} ${FL.y}`} stroke="#9aa4aa" strokeWidth={6} strokeLinecap="round" />
       <path d={`M ${FL.x} ${FL.y} L ${RL.x} ${RL.y}`} stroke="#d5dce0" strokeWidth={8} strokeLinecap="round" />
-      <path d={`M ${FR.x} ${FR.y} L ${RR.x} ${RR.y}`} stroke="#e4eaec" strokeWidth={8} strokeLinecap="round" />
-      <path d={`M ${FR.x} ${FR.y} L ${BR.x} ${BR.y}`} stroke="#c5ced3" strokeWidth={7} strokeLinecap="round" />
+      <path d={`M ${FR.x} ${FR.y} L ${RR.x} ${RR.y}`} stroke="#d5dce0" strokeWidth={8} strokeLinecap="round" />
       <path d={`M ${RL.x} ${RL.y} L ${RR.x} ${RR.y}`} stroke="#eef2f4" strokeWidth={14} strokeLinecap="round" />
       <path d={`M ${RL.x} ${RL.y - 3} L ${RR.x} ${RR.y - 3}`} stroke="#ffffff" strokeWidth={2.4} opacity={0.75} />
-      <path d={`M ${BKL.x} ${BKL.y} L ${BKR.x} ${BKR.y}`} stroke="#9aa4aa" strokeWidth={6} strokeLinecap="round" />
     </g>
   );
 };

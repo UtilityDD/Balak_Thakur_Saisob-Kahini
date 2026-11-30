@@ -290,15 +290,6 @@ const BEDS: readonly Bed[] = [
     ],
   },
   {
-    // the parents' walla (6B 1): from their shared laugh in P1, through the slip, shot 4 and AG3, cut by Binoy's shout
-    name: "01-parents-walla",
-    from: A(S01, "P1", 0),
-    to: A(S01, L.shout, 4),
-    fadeIn: 12,
-    fadeOut: 5,
-    layers: [{ file: `${R5}/adults_murmur_laugh.wav`, open: 0.2, under: 0.08 }],
-  },
-  {
     // Binoy's corner room (present and flashback: the same yard)
     name: "02-corner-room",
     from: S(S02, -10),
@@ -538,7 +529,7 @@ const MUSIC_CUES: readonly MusicCue[] = [
   { beat: "M0-IntroDrone", file: M("tanpura_drone"), from: 0, to: S(S01, 30), fadeIn: 6, fadeOut: 30, under: -35, open: -24.5 },
   { beat: "M0-IntroBansuri", file: M("bansuri_relief"), from: 0, to: RELIEF_F, fadeIn: 2, fadeOut: 12, under: -32, open: -20.5, hit: true },
   { beat: "M0-SourceTabla", file: M("tabla_soft"), from: S(SOURCE, -18), to: S(S01, 12), fadeIn: 30, fadeOut: 24, under: -38, open: -24.5 },
-  { beat: "M0-CarryBansuri", file: M("bansuri_compassion"), from: S(S01, -96), to: S(S01, -96) + COMPASSION_F, fadeIn: 2, fadeOut: 12, under: -34, open: -21.5, hit: true },
+  { beat: "M0-CarryBansuri", file: M("bansuri_compassion"), from: S(S01, -96), to: A(S01, L.kachari, 0), fadeIn: 2, fadeOut: 12, under: -34, open: -21.5, hit: true },
 
   /* Scene 01: drone + light playful plucks under the chat (brightest in P1) -> pluck + tabla tiptoe (the slip) ->
      drone alone (shot 4, P2, AG3) -> the jolt on Binoy's shout -> low drone (Charu's alarm) -> quick pulse + tabla run */

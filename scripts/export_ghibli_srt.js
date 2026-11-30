@@ -13,22 +13,26 @@
 const fs = require("fs");
 const path = require("path");
 
-const epNum = parseInt(process.argv[2] || "", 10);
+const epArg = process.argv[2] || "";
 const outPath = process.argv[3];
+const folderArg = process.argv[4];
+const epNum = parseInt(epArg, 10);
 if (!Number.isInteger(epNum) || !outPath) {
-  console.error("Usage: node scripts/export_ghibli_srt.js <episodeNumber> <outPath.srt>");
+  console.error("Usage: node scripts/export_ghibli_srt.js <episodeNumber> <outPath.srt> [episodeFolder]");
+  console.error("  episodeFolder example: episode05_rewrite");
   process.exit(1);
 }
 const NN = String(epNum).padStart(2, "0");
 const FPS = 24;
 const NARRATOR = "কথক";
-const src = path.join(__dirname, "..", "remotion_studio", "src", "ghibli_pipeline", `episode${NN}`, "subtitles.ts");
+const folder = folderArg || `episode${NN}`;
+const src = path.join(__dirname, "..", "remotion_studio", "src", "ghibli_pipeline", folder, "subtitles.ts");
 const ts = fs.readFileSync(src, "utf8");
 
 const STR = '"(?:[^"\\\\]|\\\\.)*"';
 const k = (name) => `"?${name}"?\\s*:\\s*`;
 const cueRe = new RegExp(
-  `\\{\\s*${k("from")}(\\d+)\\s*,\\s*${k("to")}(\\d+)\\s*,\\s*${k("text")}(${STR})\\s*,\\s*${k("speaker")}(${STR})\\s*,?\\s*\\}`,
+  `\\{\\s*${k("from")}(\\d+)\\s*,\\s*${k("to")}(\\d+)\\s*,\\s*${k("text")}(${STR})\\s*,\\s*${k("speaker")}(${STR})(?:\\s*,\\s*${k("file")}${STR})?\\s*,?\\s*\\}`,
   "g",
 );
 const cues = [...ts.matchAll(cueRe)].map((m) => ({

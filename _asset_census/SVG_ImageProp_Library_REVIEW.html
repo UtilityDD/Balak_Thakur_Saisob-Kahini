@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Balak Thakur — library review desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#f6f1e6; --ink:#2a1f14; --muted:#6a5644; --line:#d9cbb8;
+  --paper:#fffaf2; --accent:#7a4e1d; --ok:#2f6b3a; --warn:#8a5a12; --bad:#8a2a22;
+  --okbg:#e5f0e4; --warnbg:#f7edd4; --badbg:#f6e1de; --chip:#efe4d4; --link:#1f5f8b;
+  --drawer:420px;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.45 "Source Sans 3", "Baloo Da 2", sans-serif; }
+.bn { font-family:"Baloo Da 2", sans-serif; font-weight:500; }
+header.top {
+  position:sticky; top:0; z-index:30; background:#2a1f14; color:#f6f1e6;
+  padding:14px 22px 10px; border-bottom:3px solid #c4a574;
+}
+header.top h1 { margin:0; font-size:22px; font-weight:700; }
+header.top .sub { opacity:.85; font-size:13px; margin-top:4px; }
+nav.tabs { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+nav.tabs button {
+  background:transparent; color:#f6f1e6; border:1px solid #8a745c; border-radius:999px;
+  padding:5px 12px; cursor:pointer; font:inherit;
+}
+nav.tabs button.on { background:#f6f1e6; color:#2a1f14; }
+nav.tabs .cmt-n { background:#c4a574; color:#2a1f14; }
+main { max-width:1280px; margin:0 auto; padding:18px 18px 100px; }
+body.drawer-open main { padding-right: calc(var(--drawer) + 18px); }
+.banner {
+  background:var(--paper); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; margin-bottom:16px;
+}
+.banner h2 { margin:0 0 8px; font-size:18px; }
+.stats { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; }
+.stat { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-width:110px; }
+.stat b { display:block; font-size:22px; }
+.stat span { color:var(--muted); font-size:12px; }
+.toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0 12px; }
+.toolbar input {
+  flex:1; min-width:220px; padding:8px 12px; border:1px solid var(--line);
+  border-radius:8px; font:inherit; background:#fff;
+}
+.pill {
+  border:1px solid var(--line); background:var(--chip); border-radius:999px;
+  padding:4px 10px; cursor:pointer; font:inherit; color:var(--ink);
+}
+.pill.on { background:#2a1f14; color:#f6f1e6; }
+.panel { display:none; }
+.panel.on { display:block; }
+.rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:10px; }
+.rule { background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.rule h3 { margin:0 0 6px; font-size:14px; color:var(--accent); }
+.rule p { margin:0; font-size:14px; }
+.tablewrap { overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:10px; max-height:70vh; }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th { position:sticky; top:0; background:#3c2c1c; color:#f6f1e6; text-align:left; padding:8px; font-weight:600; }
+td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr:nth-child(even) td { background:#fbf6ec; }
+tr.clickable { cursor:pointer; }
+tr.clickable:hover td { background:#f0e2cc; }
+tr.has-cmt td:first-child { box-shadow: inset 3px 0 0 #7a4e1d; }
+code { font-size:11px; background:#efe4d4; padding:1px 4px; border-radius:4px; }
+.tag { display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; background:var(--chip); }
+.tag.ok { background:var(--okbg); color:var(--ok); }
+.tag.warn { background:var(--warnbg); color:var(--warn); }
+.tag.bad { background:var(--badbg); color:var(--bad); }
+.tag.keep { background:var(--okbg); color:var(--ok); }
+.tag.improve { background:var(--warnbg); color:var(--warn); }
+.tag.drop, .tag.need_new { background:var(--badbg); color:var(--bad); }
+.mute { color:var(--muted); }
+.path { font-size:12px; word-break:break-all; }
+a.link { color:var(--link); text-decoration:none; font-weight:600; }
+a.link:hover { text-decoration:underline; }
+.thumb { width:88px; height:56px; object-fit:cover; border-radius:6px; border:1px solid var(--line); background:#ddd; cursor:zoom-in; display:block; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+.card {
+  background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px 14px;
+  cursor:pointer;
+}
+.card:hover { border-color:#7a4e1d; }
+.card h3 { margin:0 0 4px; font-size:15px; }
+.card .exports { font-size:12px; color:var(--muted); margin:6px 0; }
+.card .row-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.how { background:#fff6d8; border:1px solid #e4d08a; border-radius:10px; padding:12px 14px; margin-bottom:14px; }
+footer { color:var(--muted); font-size:12px; margin-top:24px; }
+#drawer {
+  position:fixed; top:0; right:0; width:var(--drawer); max-width:100%; height:100vh;
+  background:#fffaf2; border-left:1px solid #d9cbb8; z-index:40;
+  transform:translateX(110%); transition:transform .2s ease; overflow:auto;
+  padding:16px 16px 40px; box-shadow:-8px 0 24px rgba(42,31,20,.12);
+}
+#drawer.on { transform:none; }
+#drawer h2 { margin:8px 0 4px; font-size:18px; }
+#drawer .close {
+  float:right; border:0; background:#efe4d4; width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:18px;
+}
+#drawer textarea {
+  width:100%; min-height:120px; padding:10px; font:inherit; border:1px solid var(--line); border-radius:8px; resize:vertical;
+}
+#drawer .verdicts { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 12px; }
+#drawer .verdicts button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 10px; cursor:pointer; font:inherit; }
+#drawer .verdicts button.on { background:#2a1f14; color:#f6f1e6; }
+#drawer .save {
+  background:#2a1f14; color:#f6f1e6; border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; margin-top:8px;
+}
+#drawer .preview img { max-width:100%; border-radius:8px; border:1px solid var(--line); cursor:zoom-in; }
+#drawer pre {
+  background:#2a1f14; color:#f6f1e6; font-size:11px; padding:10px; border-radius:8px;
+  max-height:220px; overflow:auto; white-space:pre-wrap; word-break:break-word;
+}
+#lightbox {
+  display:none; position:fixed; inset:0; background:rgba(20,12,6,.88); z-index:60;
+  align-items:center; justify-content:center; padding:24px;
+}
+#lightbox.on { display:flex; }
+#lightbox img { max-width:96vw; max-height:92vh; border-radius:8px; }
+.hint { font-size:12px; color:var(--muted); }
+.cmt-list article {
+  background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; cursor:pointer;
+}
+.export-bar { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 14px; }
+.export-bar button, .export-bar a {
+  border:1px solid var(--line); background:var(--chip); border-radius:8px; padding:6px 12px;
+  cursor:pointer; font:inherit; color:var(--ink); text-decoration:none;
+}
+@media (max-width:900px) {
+  body.drawer-open main { padding-right:18px; }
+  #drawer { width:100%; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Library review desk — SVG pieces + image props</h1>
+  <div class="sub">Stories of Balak Thakur · this page is the review place · click any row to comment · SVG links open the made files · no art generated</div>
+  <nav class="tabs" id="tabs">
+    <button type="button" class="on" data-tab="policy">How to review</button>
+    <button type="button" data-tab="places">Places</button>
+    <button type="button" data-tab="svgs">Made SVG</button>
+    <button type="button" data-tab="items">Every piece</button>
+    <button type="button" data-tab="images">Existing images</button>
+    <button type="button" data-tab="usage">Episodes 1–7</button>
+    <button type="button" data-tab="comments" class="cmt-n">Your comments <span id="cmt-count">0</span></button>
+  </nav>
+</header>
+<main>
+<section class="panel on" id="policy">
+  <div class="how">
+    <b>How you review here.</b>
+    Click any place, SVG file, piece or image. The side panel opens with what we already have (SVG source and/or the picture). Write your comment and pick Keep / Improve / Drop / Need new. Save. Your notes stay on this page and in <code>library_review_comments.json</code>. Use the Comments tab to read them all and export.
+  </div>
+  <div class="banner">
+    <h2>What this is</h2>
+    <p>You started in SVG, then added Ghibli painted backgrounds. Zoom on those full scenes is restricted. From here the camera world is <b>SVG-created architecture and nature</b>, plus <b>image props</b> (cut-outs with alpha) and <b>image textures</b> (sky, grass, water, paper). No complete painted background as the set.</p>
+    <p class="bn">আগে একটি পাঠে শুধু “পাঠশালা” থাকলে, পরের পাঠে যদি বোঝা যায় সেটা নতুন টিনের চৌচালা — তবে আগের শটও সেই টিনের পাঠশালা।</p>
+    <p>Nothing on this page is a drawing brief yet. After you approve the list we set quality and production standards.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <h2>Later-revelation rules (locked unless you change them)</h2>
+  <div class="rules" id="rules"></div>
+</section>
+
+<section class="panel" id="places">
+  <div class="banner"><p>One stable place per story location. Open the made SVG when a link is shown. Click a row to comment on that place.</p></div>
+  <div class="toolbar"><input id="q-places" placeholder="Search places (Bengali or English)…"/></div>
+  <div class="tablewrap"><table><thead><tr>
+    <th>Place</th><th>First / full</th><th>Episodes</th><th>Now</th><th>Made SVG</th><th>Your note</th>
+  </tr></thead><tbody id="tbody-places"></tbody></table></div>
+</section>
+
+<section class="panel" id="svgs">
+  <div class="banner"><p>Every SVG we already have — React files that draw the sets, props, nature and characters. <b>Open SVG</b> shows the source. <b>Open in Cursor</b> jumps to the file. Click a card to comment on that whole file.</p></div>
+  <div class="toolbar"><input id="q-svgs" placeholder="Search made SVG — pathshala, UjancharHouse, tortoise…"/></div>
+  <p class="mute" id="svg-count"></p>
+  <div class="cards" id="svg-cards"></div>
+</section>
+
+<section class="panel" id="items">
+  <div class="banner"><p>Every piece from the book (all 28 chapters), nature including grasses, people/costume, existing SVG, and active image plates. Click a row to comment.</p></div>
+  <div class="toolbar">
+    <input id="q-items" placeholder="Search any piece — grass, ঢেকী, khadam, tin roof…"/>
+    <button type="button" class="pill on" data-group="all">all</button>
+    <button type="button" class="pill" data-group="book">book</button>
+    <button type="button" class="pill" data-group="nature">nature</button>
+    <button type="button" class="pill" data-group="people">people</button>
+    <button type="button" class="pill" data-group="have_svg">already SVG</button>
+    <button type="button" class="pill" data-group="images">images</button>
+  </div>
+  <p class="mute" id="item-count"></p>
+  <div class="tablewrap"><table><thead><tr>
+    <th>id</th><th>বাংলা / English</th><th>Layer</th><th>Status</th><th>Made / have</th><th>Your note</th>
+  </tr></thead><tbody id="tbody-items"></tbody></table></div>
+</section>
+
+<section class="panel" id="images">
+  <div class="banner"><p>Plates already on disk. Click the thumbnail to see it large. <b>REPLACE_WITH_SVG</b> = complete background. <b>KEEP_AS_IMAGE_PROP</b> = cut-out. <b>KEEP_AS_TEXTURE</b> = sky/grass/water wash.</p></div>
+  <div class="toolbar"><input id="q-images" placeholder="Search image path or role…"/></div>
+  <div class="tablewrap"><table><thead><tr>
+    <th></th><th>Picture</th><th>Role</th><th>Why</th><th>Your note</th>
+  </tr></thead><tbody id="tbody-images"></tbody></table></div>
+</section>
+
+<section class="panel" id="usage">
+  <div class="banner"><p>What is actually on screen in already-animated episodes. Click a row to comment on that shot’s place.</p></div>
+  <div class="tablewrap"><table><thead><tr>
+    <th>Ep</th><th>Scene</th><th>Place</th><th>Set / plate</th><th>Status</th><th>Problem</th><th>Your note</th>
+  </tr></thead><tbody id="tbody-usage"></tbody></table></div>
+</section>
+
+<section class="panel" id="comments">
+  <div class="banner">
+    <p>Everything you have saved on this desk. Notes also live in <code>02_Shared_Assets/library_review_comments.json</code>.</p>
+  </div>
+  <div class="export-bar">
+    <button type="button" id="btn-export-md">Download comments as Markdown</button>
+    <button type="button" id="btn-export-json">Download JSON</button>
+  </div>
+  <div class="cmt-list" id="cmt-list"></div>
+</section>
+
+<footer>
+  Workbook in production <code>_asset_census/</code>. SVG files are the Remotion TSX sources (inline SVG).
+  After you approve: drawing quality, then production — still no generation until you say so.
+</footer>
+</main>
+
+<aside id="drawer" aria-label="Review panel">
+  <button type="button" class="close" id="drawer-close" title="Close">×</button>
+  <div class="hint" id="d-kind"></div>
+  <h2 id="d-title"></h2>
+  <p class="bn" id="d-bn"></p>
+  <p class="mute" id="d-meta"></p>
+  <p id="d-notes"></p>
+  <div class="row-links" id="d-links"></div>
+  <div class="preview" id="d-preview"></div>
+  <h3>Your verdict</h3>
+  <div class="verdicts" id="d-verdicts">
+    <button type="button" data-v="keep">Keep</button>
+    <button type="button" data-v="improve">Improve</button>
+    <button type="button" data-v="drop">Drop</button>
+    <button type="button" data-v="need_new">Need new</button>
+    <button type="button" data-v="">Clear</button>
+  </div>
+  <label for="d-text"><b>Your comment / suggestion</b></label>
+  <textarea id="d-text" placeholder="What should change? What to keep? Colour, shape, missing grass, wrong building…"></textarea>
+  <button type="button" class="save" id="d-save">Save on this page</button>
+  <p class="hint" id="d-saved"></p>
+</aside>
+<div id="lightbox"><img alt="preview"/></div>
+
+<script>
+window.LIB = null;
+</script>
+<script>
+(function () {
+  let LIB = {};
+  const LS_KEY = "bt_library_review_comments_v1";
+  let COMMENTS = {};
+  let current = null;
+  let itemGroup = "all";
+  const painted = {};
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const toneOf = (st) => {
+    const low = String(st || "").toUpperCase();
+    if (["HAVE","HAVE_SVG","KEEP_AS_IMAGE_PROP","KEEP_AS_TEXTURE","BUILT_SVG"].includes(low) || (low.includes("HAVE_SVG") && !low.includes("WRONG") && !low.includes("REPLACE"))) return "ok";
+    if (/MISSING|WRONG|STAND_IN/.test(low)) return "bad";
+    if (/PARTIAL|REPLACE|FULL_BG/.test(low)) return "warn";
+    return "";
+  };
+  const fileGroups = () => {
+    const map = {};
+    (LIB.svgs || []).forEach((s) => {
+      const k = s.file || s.id;
+      if (!map[k]) map[k] = { id: "file:" + k, file: s.file, name: s.fileName, href: s.href, cursor: s.cursor, exists: s.exists, exports: [], eps: s.eps, category: s.category };
+      map[k].exports.push(s);
+    });
+    return Object.values(map);
+  };
+
+  function cmtOf(id) { return COMMENTS[id] || null; }
+  function cmtChip(id) {
+    const c = cmtOf(id);
+    if (!c || (!c.text && !c.verdict)) return '<span class="mute">—</span>';
+    const v = c.verdict ? `<span class="tag ${esc(c.verdict)}">${esc(c.verdict)}</span> ` : "";
+    const t = c.text ? esc(c.text.slice(0, 80)) : "";
+    return v + t;
+  }
+
+  function renderStats() {
+    const missing = (LIB.items || []).filter(i => String(i.status||"").includes("MISSING")).length;
+    const svgN = (LIB.svgs || []).length;
+    const filesN = fileGroups().length;
+    const img = LIB.imageRoles || {};
+    $("stats").innerHTML = [
+      ["Places", (LIB.places||[]).length],
+      ["Listed pieces", (LIB.items||[]).length],
+      ["Made SVG pieces", svgN],
+      ["Made SVG files", filesN],
+      ["Missing", missing],
+      ["Full BGs → SVG", img.REPLACE_WITH_SVG || 0],
+      ["Keep as props", img.KEEP_AS_IMAGE_PROP || 0],
+      ["Keep as textures", img.KEEP_AS_TEXTURE || 0],
+    ].map(([l,n]) => `<div class="stat"><b>${n}</b><span>${esc(l)}</span></div>`).join("");
+    $("rules").innerHTML = (LIB.canon || []).map(([t,b]) => `<article class="rule"><h3>${esc(t)}</h3><p>${esc(b)}</p></article>`).join("");
+  }
+
+  function svgLinksHtml(links) {
+    if (!links || !links.length) return '<span class="mute">none yet</span>';
+    return links.filter(l => l.href || l.cursor).map(l => {
+      const bits = [];
+      if (l.href && l.exists !== false) bits.push(`<a class="link" href="${esc(l.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open SVG</a>`);
+      else if (l.href) bits.push(`<span class="mute">file missing</span>`);
+      if (l.cursor) bits.push(`<a class="link" href="${esc(l.cursor)}" onclick="event.stopPropagation()">Open in Cursor</a>`);
+      return `<div>${esc(l.name || l.export || "")} ${bits.join(" · ")}</div>`;
+    }).join("");
+  }
+
+  function renderPlaces() {
+    const tb = $("tbody-places");
+    tb.innerHTML = (LIB.places || []).map(p => `
+      <tr class="clickable" data-kind="place" data-id="${esc(p.id)}" data-q="${esc((p.id+" "+p.bn+" "+p.en+" "+p.rule).toLowerCase())}">
+        <td><code>${esc(p.id)}</code><div class="bn">${esc(p.bn)}</div><div>${esc(p.en)}</div><div class="mute">${esc(p.rule)}</div></td>
+        <td>${esc(p.first)} → ${esc(p.full)}</td>
+        <td>${esc(p.eps)}</td>
+        <td><span class="tag ${toneOf(p.status)}">${esc(p.status)}</span></td>
+        <td>${svgLinksHtml(p.links)}</td>
+        <td class="cmt-cell">${cmtChip(p.id)}</td>
+      </tr>`).join("");
+  }
+
+  function renderSvgs(q) {
+    q = (q || "").trim().toLowerCase();
+    const groups = fileGroups().filter(g => {
+      if (!q) return true;
+      const blob = [g.file, g.name, ...(g.exports||[]).map(e => [e.id,e.bn,e.en,e.export].join(" "))].join(" ").toLowerCase();
+      return blob.includes(q);
+    });
+    $("svg-count").textContent = groups.length + " files · " + groups.reduce((n,g)=>n+g.exports.length,0) + " pieces";
+    $("svg-cards").innerHTML = groups.map(g => {
+      const names = g.exports.map(e => e.export || e.id).slice(0, 12).join(", ");
+      const extra = g.exports.length > 12 ? "…" : "";
+      const href = g.href && g.exists !== false
+        ? `<a class="link" href="${esc(g.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open SVG</a>`
+        : `<span class="mute">source not found</span>`;
+      const cur = g.cursor ? `<a class="link" href="${esc(g.cursor)}" onclick="event.stopPropagation()">Open in Cursor</a>` : "";
+      return `<article class="card clickable" data-kind="svgfile" data-id="${esc(g.id)}">
+        <h3>${esc(g.name || g.file)}</h3>
+        <div class="exports">${g.exports.length} pieces: ${esc(names)}${extra}</div>
+        <div class="row-links">${href} ${cur}</div>
+        <div class="cmt-cell" style="margin-top:8px">${cmtChip(g.id)}</div>
+      </article>`;
+    }).join("") || '<p class="empty">No SVG files match.</p>';
+  }
+
+  function itemHave(it) {
+    if (it.links && it.links.length) return svgLinksHtml(it.links);
+    if (it.img) return `<a class="link" href="${esc(it.img)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open image</a>`;
+    return `<span class="mute">${esc((it.have || "").slice(0,90))}</span>`;
+  }
+
+  function renderItems() {
+    const q = ($("q-items").value || "").trim().toLowerCase();
+    const rows = (LIB.items || []).filter(it => {
+      if (itemGroup !== "all" && it.group !== itemGroup) return false;
+      if (!q) return true;
+      return (it._q || "").includes(q);
+    });
+    $("item-count").textContent = rows.length + " rows showing";
+    $("tbody-items").innerHTML = rows.map(it => `
+      <tr class="clickable" data-kind="item" data-id="${esc(it.id)}">
+        <td><code>${esc(it.id)}</code></td>
+        <td><div class="bn">${esc(it.bn)}</div><div>${esc(it.en)}</div><div class="mute">${esc((it.notes||"").slice(0,140))}</div></td>
+        <td>${esc(it.layer)}<div class="mute">${esc(it.cat)}</div></td>
+        <td><span class="tag ${toneOf(it.status)}">${esc(it.status || "—")}</span></td>
+        <td>${itemHave(it)}</td>
+        <td class="cmt-cell">${cmtChip(it.id)}</td>
+      </tr>`).join("");
+  }
+
+  function renderImages() {
+    const q = ($("q-images").value || "").trim().toLowerCase();
+    const rows = (LIB.images || []).filter(r => !q || (r._q || "").includes(q));
+    $("tbody-images").innerHTML = rows.map(r => {
+      const img = r.img && r.exists !== false
+        ? `<img class="thumb" src="${esc(r.img)}" alt="${esc(r.en)}" data-full="${esc(r.img)}" loading="lazy" decoding="async" onclick="event.stopPropagation()"/>`
+        : `<span class="mute">no file</span>`;
+      return `<tr class="clickable" data-kind="image" data-id="${esc(r.id)}">
+        <td>${img}</td>
+        <td><div class="bn">${esc(r.bn)}</div><div>${esc(r.en)}</div>
+          ${r.img ? `<a class="link" href="${esc(r.img)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open image</a>` : ""}
+          <div class="path mute">${esc(r.path)}</div></td>
+        <td><span class="tag ${toneOf(r.role)}">${esc(r.role)}</span></td>
+        <td>${esc(r.reason)}</td>
+        <td class="cmt-cell">${cmtChip(r.id)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderUsage() {
+    $("tbody-usage").innerHTML = (LIB.usage || []).map(r => `
+      <tr class="clickable" data-kind="usage" data-id="${esc(r.id)}">
+        <td>${esc(r.episode)}</td>
+        <td>${esc(r.scene)}</td>
+        <td><code>${esc(r.place_id)}</code><div class="bn">${esc(r.place_bn)}</div></td>
+        <td class="mute">${esc(r.set)}</td>
+        <td><span class="tag ${toneOf(r.status)}">${esc(r.status)}</span></td>
+        <td>${esc(r.problem)}</td>
+        <td class="cmt-cell">${cmtChip(r.id)}</td>
+      </tr>`).join("");
+  }
+
+  function renderCommentList() {
+    const ids = Object.keys(COMMENTS).filter(id => COMMENTS[id] && (COMMENTS[id].text || COMMENTS[id].verdict));
+    $("cmt-count").textContent = ids.length;
+    if (!ids.length) {
+      $("cmt-list").innerHTML = '<p class="mute">No comments yet. Click any row or SVG card.</p>';
+      return;
+    }
+    $("cmt-list").innerHTML = ids.map(id => {
+      const c = COMMENTS[id];
+      return `<article data-open-id="${esc(id)}" data-open-kind="${esc(c.kind || "item")}">
+        <div><code>${esc(id)}</code> ${c.verdict ? `<span class="tag ${esc(c.verdict)}">${esc(c.verdict)}</span>` : ""}</div>
+        <div class="bn">${esc(c.bn || "")} ${esc(c.en || "")}</div>
+        <p>${esc(c.text || "")}</p>
+        <div class="hint">${esc(c.at || "")}</div>
+      </article>`;
+    }).join("");
+  }
+
+  function refreshCmtCells() {
+    renderPlaces();
+    renderSvgs($("q-svgs").value);
+    renderItems();
+    renderImages();
+    renderUsage();
+    renderCommentList();
+  }
+
+  function recordOf(kind, id) {
+    if (kind === "place") return (LIB.places || []).find(p => p.id === id);
+    if (kind === "item") return (LIB.items || []).find(p => p.id === id);
+    if (kind === "image") return (LIB.images || []).find(p => p.id === id);
+    if (kind === "usage") return (LIB.usage || []).find(p => p.id === id);
+    if (kind === "svgfile") return fileGroups().find(p => p.id === id);
+    if (kind === "svg") return (LIB.svgs || []).find(p => p.id === id);
+    return null;
+  }
+
+  function openDrawer(kind, id) {
+    const rec = recordOf(kind, id);
+    if (!rec) return;
+    current = { kind, id, rec };
+    const title = rec.en || rec.name || rec.export || rec.file || id;
+    const bn = rec.bn || "";
+    $("d-kind").textContent = kind + " · click links to inspect what is already made";
+    $("d-title").textContent = title;
+    $("d-bn").textContent = bn;
+    $("d-meta").textContent = [rec.status || rec.role, rec.eps || rec.episode, rec.file || rec.path || ""].filter(Boolean).join(" · ");
+    $("d-notes").textContent = rec.rule || rec.notes || rec.reason || rec.problem || "";
+    const links = rec.links || (rec.href ? [{ name: rec.name || rec.fileName, href: rec.href, cursor: rec.cursor, exists: rec.exists, export: rec.export }] : []);
+    $("d-links").innerHTML = svgLinksHtml(links) || "";
+    if (rec.img && rec.exists !== false) {
+      $("d-preview").innerHTML = `<img src="${esc(rec.img)}" alt="" data-full="${esc(rec.img)}"/>`;
+    } else if (rec.href && rec.exists !== false && String(rec.href).startsWith("/svg/")) {
+      $("d-preview").innerHTML = '<p class="hint">Loading SVG source…</p>';
+      fetch(rec.href).then(r => r.text()).then(t => {
+        $("d-preview").innerHTML = "<pre>" + esc(t.slice(0, 4000)) + (t.length > 4000 ? "\n…" : "") + "</pre>";
+      }).catch(() => { $("d-preview").innerHTML = '<p class="mute">Could not load source. Use Open SVG.</p>'; });
+    } else {
+      $("d-preview").innerHTML = "";
+    }
+    const c = cmtOf(id) || {};
+    $("d-text").value = c.text || "";
+    $("d-verdicts").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === (c.verdict || "")));
+    $("d-saved").textContent = c.at ? ("Last saved " + c.at) : "";
+    $("drawer").classList.add("on");
+    document.body.classList.add("drawer-open");
+  }
+
+  function closeDrawer() {
+    $("drawer").classList.remove("on");
+    document.body.classList.remove("drawer-open");
+    current = null;
+  }
+
+  async function saveCurrent() {
+    if (!current) return;
+    const text = $("d-text").value.trim();
+    const vBtn = $("d-verdicts").querySelector("button.on");
+    const verdict = vBtn ? (vBtn.dataset.v || "") : "";
+    const rec = current.rec || {};
+    const payload = {
+      id: current.id,
+      kind: current.kind,
+      text, verdict,
+      bn: rec.bn || "",
+      en: rec.en || rec.name || rec.export || "",
+      at: new Date().toISOString()
+    };
+    if (!text && !verdict) delete COMMENTS[current.id];
+    else COMMENTS[current.id] = payload;
+    localStorage.setItem(LS_KEY, JSON.stringify(COMMENTS));
+    try {
+      await fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      $("d-saved").textContent = "Saved on this page.";
+    } catch (e) {
+      $("d-saved").textContent = "Saved in this browser (server not reached).";
+    }
+    refreshCmtCells();
+    openDrawer(current.kind, current.id);
+  }
+
+  async function loadComments() {
+    let fromLs = {};
+    try { fromLs = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { fromLs = {}; }
+    COMMENTS = fromLs;
+    try {
+      const r = await fetch("/api/comments");
+      if (r.ok) {
+        const data = await r.json();
+        const server = data.comments || {};
+        COMMENTS = Object.assign({}, fromLs, server);
+        localStorage.setItem(LS_KEY, JSON.stringify(COMMENTS));
+      }
+    } catch (e) {}
+    renderCommentList();
+  }
+
+  function exportMd() {
+    const lines = ["# Library review comments", "", "From the SVG + image-prop review desk.", ""];
+    Object.keys(COMMENTS).forEach(id => {
+      const c = COMMENTS[id];
+      if (!c || (!c.text && !c.verdict)) return;
+      lines.push("## " + id + (c.verdict ? " — " + c.verdict : ""));
+      if (c.bn || c.en) lines.push("*" + [c.bn, c.en].filter(Boolean).join(" / ") + "*");
+      if (c.text) lines.push("", c.text);
+      lines.push("");
+    });
+    download("library_review_comments.md", lines.join("\n"), "text/markdown");
+  }
+  function exportJson() {
+    download("library_review_comments.json", JSON.stringify({ comments: COMMENTS }, null, 2), "application/json");
+  }
+  function download(name, text, type) {
+    const blob = new Blob([text], { type });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  document.getElementById("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === b.dataset.tab));
+    paintTab(b.dataset.tab);
+  });
+  document.body.addEventListener("click", (e) => {
+    if (e.target.closest("#lightbox")) { $("lightbox").classList.remove("on"); return; }
+    const img = e.target.closest("img[data-full]");
+    if (img) {
+      $("lightbox").querySelector("img").src = img.dataset.full;
+      $("lightbox").classList.add("on");
+      return;
+    }
+    const art = e.target.closest("[data-open-id]");
+    if (art) { openDrawer(art.dataset.openKind || "item", art.dataset.openId); return; }
+    const row = e.target.closest("[data-kind][data-id]");
+    if (row && !e.target.closest("a")) openDrawer(row.dataset.kind, row.dataset.id);
+  });
+  $("drawer-close").addEventListener("click", closeDrawer);
+  $("d-save").addEventListener("click", saveCurrent);
+  $("d-verdicts").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("d-verdicts").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  });
+  $("q-places").addEventListener("input", () => {
+    const q = $("q-places").value.trim().toLowerCase();
+    $("tbody-places").querySelectorAll("tr").forEach(tr => {
+      tr.style.display = !q || (tr.dataset.q || "").includes(q) ? "" : "none";
+    });
+  });
+  $("q-svgs").addEventListener("input", () => renderSvgs($("q-svgs").value));
+  $("q-items").addEventListener("input", renderItems);
+  $("q-images").addEventListener("input", renderImages);
+  document.querySelectorAll("#items .pill").forEach(p => {
+    p.addEventListener("click", () => {
+      document.querySelectorAll("#items .pill").forEach(x => x.classList.remove("on"));
+      p.classList.add("on");
+      itemGroup = p.dataset.group;
+      renderItems();
+    });
+  });
+  $("btn-export-md").addEventListener("click", exportMd);
+  $("btn-export-json").addEventListener("click", exportJson);
+
+  function paintTab(id) {
+    if (id === "places" && !painted.places) { renderPlaces(); painted.places = true; }
+    if (id === "svgs" && !painted.svgs) { renderSvgs($("q-svgs").value); painted.svgs = true; }
+    if (id === "items" && !painted.items) { renderItems(); painted.items = true; }
+    if (id === "images" && !painted.images) { renderImages(); painted.images = true; }
+    if (id === "usage" && !painted.usage) { renderUsage(); painted.usage = true; }
+    if (id === "comments") renderCommentList();
+  }
+
+  async function boot() {
+    $("stats").innerHTML = '<div class="stat"><b>…</b><span>Loading library</span></div>';
+    try {
+      const r = await fetch("library_review_data.json?t=" + Date.now());
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      LIB = await r.json();
+      window.LIB = LIB;
+    } catch (err) {
+      $("stats").innerHTML = '<div class="stat"><b>!</b><span>Could not load library_review_data.json</span></div>';
+      return;
+    }
+    renderStats();
+    loadComments().then(refreshCmtCells);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

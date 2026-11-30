@@ -1,0 +1,195 @@
+id	bn_name	en_name	kind	source	book_rows	episodes	already_have	have_where	layer_recommendation	notes
+TREE-01	নারকেল	coconut palm	TREE	BOOK	07;12;29	cin-01;ghi-03;ghi-04;ghi-05	yes	S01_DaySets.Palm; UjancharHouse.UjancharTreesLayer	mid-trees 0.5-0.85	Named as narikel jal (row 12) and puja fruit (29). SVG coconut-style palm; reuse Palm, do not redraw.
+TREE-02	কলা / কলাবাগান	banana / banana grove	TREE	BOOK	14;18;29	cin-01;cin-05;ghi-04;ghi-05	yes	S01_DaySets.Banana; KrishnanagarKachari grove; images/ghibli_ep04|ep05/banana_clump	mid-trees 0.5-0.85 + fg leaves	Kalabagicha is the Ep5 set. SVG Banana plus painted clumps. Near leaves as FG frame.
+TREE-03	লেবু	lemon tree	TREE	BOOK	09	cin-02	yes	UjancharHouse lemon tree	mid-trees courtyard 0.85	Courtyard lemon in the Ujanchar go-saap yard (row 09).
+TREE-04	মান্দার	mandar / coral tree	TREE	BOOK	11	ghi-04	yes	images/ghibli_ep04/tree_mandar_bloom; Ep04PondLife PondBankGroundCover petals	mid-trees pond 0.65 + petal overlay	Pond-side mandar of the shivalinga play. Painted bloom plate; fallen petals SVG.
+TREE-05	আম	mango	TREE	BOOK	17;32	cin-05;ghi-05	yes	images/ghibli_ep05/tree_mango; KrishnanagarKachari 'big mango tree'	mid-trees 0.5-0.65	Mango on the dhenki-ghar roof (17); am/jam pair (32). Kachari compound mango.
+TREE-06	জাম / কালোজাম	jamun	TREE	BOOK	14;32	ghi-05	yes	images/ghibli_ep05/tree_jamun; Ep05RiverLife jamun cutout	mid-trees riverbank 0.5-0.65	Jamgach of the cow-rescue walk; riverbank jamun in Ghi5.
+TREE-07	দেবদারু	debdaru / Indian fir	TREE	BOOK	14;18	ghi-05;ghi-07	yes	images/ghibli_ep05/tree_debdaru; Ep07 pathshala debdaru-leaf garlands	mid-trees 0.5 + prop leaves	Grove tree (14) and pathshala leaf decorations (18). Painted tree plus SVG leaf props.
+TREE-08	বাঁশ	bamboo	TREE	BOOK	14;18	cin-02;cin-05;ghi-05;ghi-06	yes	images/ghibli_ep06/bamboo_clump; UjancharFenceRun; KrishnanagarKachari posts	mid-plants 0.65-0.85 + fence	House posts, lattice, pathshala cane (bamsh kanchi), cucumber-grove bamboo. Clump plate plus SVG fence.
+TREE-09	বট	banyan	TREE	EXISTING		ghi-06	yes	images/ghibli_ep06/tree_banyan_field	far/mid-trees field 0.4-0.6	Not named in the book. Painted field banyan in Ghi6. Keep as village shade tree.
+TREE-10	অশ্বত্থ / পিপল	peepal	TREE	AMBIENT_REQUIRED			no		mid-trees courtyard/path 0.5	East-Bengal village sacred fig; not named, not drawn. Needed at a BOOK courtyard/path. Not Himalayan.
+TREE-11	হিজল	hijal / Indian oak	TREE	AMBIENT_REQUIRED			no		far/mid riverbank 0.4-0.6	Padma/Titas/Dhaleshwari bank tree of East Bengal. Director-listed. Not drawn.
+TREE-12	শিমুল	shimul / silk-cotton	TREE	AMBIENT_REQUIRED			no		far riverbank/field 0.35-0.55	Spring riverbank silk-cotton of East Bengal. Director-listed. Not drawn. Not Himalayan.
+TREE-13	পলাশ	palash / flame of the forest	TREE	AMBIENT_REQUIRED			no		far jungle/field 0.35-0.55	Spring jungle/field of East Bengal. Director-listed. Not drawn.
+TREE-14	কাঁঠাল	jackfruit	TREE	BOOK	29		no		mid-trees courtyard 0.6	Implied: packed-sleeping simile কাঁঠালের নৌকো and village timber/fruit. Not drawn as a tree.
+TREE-15	খেজুর	date palm	TREE	BOOK	29		no		mid-trees field-edge 0.5-0.7	Implied by এখো-গুড় (date-palm jaggery) at the Vedic house puja. Distinct from coconut Palm.
+TREE-16	জঙ্গলের ছাউনি	far jungle canopy	TREE	BOOK	09;22;27;31	cin-02;cin-05	yes	UjancharHouse.UjancharJungleLayer	far-trees 0.3-0.45	Ujanchar jungle of go-saap play, Titas-side jungle, madhabilata jungle, katabon. Generic canopy+palms, not species.
+TREE-17	দূরের গাছের ভিড়	far tree masses (painted)	TREE	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	images/ghibli_ep03-06 far_trees_sketch	far-trees painted plate 0.3	Ghibli far-tree plates. Species unreadable; keep as mass, put named trees in front.
+TREE-18	জবা গাছ	hibiscus shrub	TREE	BOOK	10	cin-02;ghi-03	yes	images/ghibli_ep03/tree_jaba; UjancharHouse jaba shrubs	mid-plants courtyard 0.85	Flower-picking (row 10). Painted Ghi3 tree plus courtyard SVG shrubs. Blooms also FLOWER-02.
+TREE-19	শিউলি গাছ	shiuli / night-jasmine tree	TREE	BOOK	10;29	ghi-03	yes	images/ghibli_ep03/tree_shiuli	mid-trees courtyard 0.65-0.85	Sharad dawn picking (10) and Durga-puja morning (29). Painted tree; falling flowers still a kit gap.
+TREE-20	ঝুমকো গাছ	jhumko / hanging-flower shrub	TREE	BOOK	10	ghi-03	yes	images/ghibli_ep03/tree_jhumko	mid-plants courtyard 0.85	Named with jaba and shiuli in the flower-picking scene.
+TREE-21	বাতাবি লেবু	pomelo	TREE	BOOK	29		no		mid-trees courtyard 0.7	Named as puja fruit at the mama's house. Distinct courtyard citrus from the Ujanchar lemon.
+TREE-22	সাপেটা	sapodilla / sofeda	TREE	BOOK	20		no		mid-trees courtyard 0.7	Sapeta fruit the child eats (row 20). Village garden tree; not drawn.
+PLANT-01	তুলসী / তুলসীমঞ্চ	tulsi on a mancha	PLANT	BOOK	10	cin-01;cin-02;ghi-03;ghi-05	yes	images/ghibli_ep03/tulsi_mancha; UjancharHouse tulsi; Interiors TulsiMancha	ground/courtyard 1.0	Girls pick tulsi leaves for his feet (10). Shared mancha; do not redraw.
+PLANT-02	শশা / শশার মাচা	cucumber on a trellis	PLANT	BOOK	14	cin-05;ghi-05	yes	KrishnanagarKachari.CucumberTrellis; Ghi5 Scene04RewriteCucumberBamboo	ground 1.0 against kachari back wall	The cow-in-the-grove plant. Torn-trellis state is story-critical.
+PLANT-03	মাধবীলতা	madhabilata creeper	PLANT	BOOK	27		no		mid-plants jungle/fence 0.7-0.85	Named in Barda's jungle of trees. Not drawn. East-Bengal courtyard/jungle creeper.
+PLANT-04	পান / বরজ	betel vine / baraj	PLANT	AMBIENT_REQUIRED	21		no		mid-plants homestead 0.7	Pan is a hat commodity (21). A baraj is the East-Bengal homestead layer the director listed. Not drawn.
+PLANT-05	কলমি	kalmi / water spinach	PLANT	EXISTING		ghi-04;ghi-05	yes	Ep04PondLife PondEdgePlants kalmi; Ep05RiverLife kalmi	water-lip 1.0	Not named. Region-true pond/river edge. SVG trumpets on the lip.
+PLANT-06	কচুরিপানা	water hyacinth	PLANT	EXISTING		ghi-04;ghi-05	yes	Ep04PondLife Hyacinth; Ep05RiverLife hyacinth	water-life 0.72	Not named. Region-true East-Bengal pond/river. Director-listed. SVG rafts.
+PLANT-07	নল / খাগড়া / হোগলা	reeds / hogla	PLANT	EXISTING		cin-01;ghi-04;ghi-05	yes	S01_DaySets.NearBank; GhibliLifeKit.GhibliReeds; Ep04PondLife reeds	water-lip + far bank 0.45-1.0	Padma near-bank and pond/river edge. SVG. Distinct from kash plumes.
+PLANT-08	বনফার্ন	ferns	PLANT	EXISTING		ghi-04	yes	Ep04PondLife PondBankGroundCover ferns	ground pond-lip 1.0	Damp ghat/pond shade. SVG. Typical of a BOOK pond ghat.
+PLANT-09	কলার পাতা (কাছের)	near banana leaf	PLANT	BOOK	14	ghi-04;ghi-05	yes	GhibliForegroundFrame; Banana near leaves	fg 1.14	Grove FG. Out-of-focus painted/SVG leaf, not a second banana species.
+PLANT-10	কাঁটাবন	thorn thicket	PLANT	BOOK	31		no		mid-plants field-edge 0.7	Katabon of the climbing/play chapter. Not drawn.
+PLANT-11	আগাছা	small weeds	PLANT	EXISTING		ghi-04	yes	Ep04PondLife PondBankGroundCover weeds	ground 1.0	White/yellow weed flowers on the pond lip. Ambient village ground.
+PLANT-12	শাপলার পাতা / পদ্মপাতা	lily pads	PLANT	EXISTING		ghi-04;ghi-05	yes	GhibliLifeKit.GhibliLilyPads; Ep04PondLife PondLilies pads	water-life 0.72	Pads are the plant; blooms are FLOWER-08/09. SVG.
+PLANT-13	শৈবাল / পুকুরের শ্যাওলা	pond algae	PLANT	AMBIENT_REQUIRED		ghi-04	partial	PondWaterSurface green tint only	water-far 0.45	Director-listed. No distinct algal mats; pond is already emerald. Add soft surface patches, not a new species.
+PLANT-14	খড়ের গাদা	haystack	PLANT	EXISTING		ghi-06	yes	images/ghibli_ep06 haystacks	ground field 1.0	Harvested paddy straw of a BOOK dhan khet. Painted stacks in Ghi6.
+PLANT-15	ঝোপ / গুল্ম	generic bush	PLANT	EXISTING		cin-02;cin-05	yes	UjancharHouse.UjancharBush	mid-plants 0.85	Courtyard/jungle bushes. Not a named species; keep as mass behind named shrubs.
+PLANT-16	কাঁচাহলুদ (বাগান)	turmeric in a kitchen garden	PLANT	BOOK	29		no		ground kitchen-garden 1.0	Named as household produce at Durga puja. Implies a Vedic-house kitchen garden, not a wild plant.
+PLANT-17	পড়ে-থাকা ডালপালা	fallen twigs / log	PLANT	EXISTING		ghi-04	yes	Ep04PondLife PondBankGroundCover litter	ground pond-lip 1.0	Bank litter under mandar. SVG.
+FLOWER-01	শিউলি ফুল	shiuli blossoms	FLOWER	BOOK	10;29	ghi-03	partial	images/ghibli_ep03/tree_shiuli (on the tree)	mid-trees + falling overlay	On-tree blooms exist as plate. Falling shiuli (STO-22b GhibliFallingFlowers) not implemented.
+FLOWER-02	জবা	hibiscus / jaba	FLOWER	BOOK	10	cin-02;ghi-03;ghi-05	yes	tree_jaba; Ujanchar jaba; Ghi5 FlowerCreeper kind=jaba	mid-plants courtyard 0.85	Picking scene and later fence creeper. Red.
+FLOWER-03	ঝুমকো ফুল	jhumko blossoms	FLOWER	BOOK	10	ghi-03	yes	images/ghibli_ep03/tree_jhumko	mid-plants courtyard 0.85	Picked with jaba and shiuli.
+FLOWER-04	মান্দার ফুল	mandar blossoms	FLOWER	BOOK	11	ghi-04	yes	tree_mandar_bloom; PondFloatingPetals; PondBankGroundCover petals	mid-trees + water-life petals	On-tree plate plus SVG fallen/floating petals.
+FLOWER-05	স্থলপদ্ম	sthalapadma / land lotus	FLOWER	BOOK	29		no		ground courtyard 1.0	Sharad Durga-puja morning with shiuli. Not drawn. Courtyard/land hibiscus-mallow, not the water lotus.
+FLOWER-06	ধুতুরা	datura	FLOWER	BOOK	20		no		ground courtyard edge 1.0	Used as a play kalki. White trumpet; village waste-ground plant. Not drawn.
+FLOWER-07	তুলসী মঞ্জরী	tulsi flower spikes	FLOWER	BOOK	10	cin-01;cin-02;ghi-03	partial	tulsi_mancha plates (plant, spikes not isolated)	ground courtyard 1.0	Part of the mancha plant. No separate bloom overlay.
+FLOWER-08	পদ্ম	lotus	FLOWER	EXISTING		ghi-04;ghi-05	yes	Ep04PondLife PondLilies lotus; Ep05RiverLife lotus	water-life 0.72	Not named as a pond flower (dedication padma is metaphor). Director-listed; drawn on the BOOK pond/river.
+FLOWER-09	শাপলা	shapla / water lily	FLOWER	EXISTING		ghi-04;ghi-05	yes	Ep04PondLife PondLilies lily; Ep05RiverLife shapla	water-life 0.72	Not named. Region-true East-Bengal water. White lilies with the lotus.
+FLOWER-10	অপরাজিতা	aparajita / butterfly pea	FLOWER	EXISTING		ghi-05	yes	Ghi5 Scene02 AparajitaCreeper; Scene03 FlowerCreeper kind=aparajita	mid-plants fence 0.85	Not named. Director-listed. Blue creeper on the kachari fence.
+FLOWER-11	গাঁদা / গেন্ধা	marigold	FLOWER	EXISTING		cin-03;ghi-05;ghi-06	yes	cinematic Scene07Flowers.Marigold; Ghi5 MarigoldBush/Clump; Ghi6 MarigoldClump	ground courtyard/yard 1.0 + fg	Not named. Director-listed. Puja-season courtyard marigold; already in flower-picking and kachari yards.
+FLOWER-12	সাদা বুনো ফুল	white wild daisy	FLOWER	EXISTING		cin-02;ghi-05	yes	UjancharHouse FG grass kind 2; Ghi5 FgGrassClump flowers=wild	fg 1.14 + ground tufts	Ambient village FG. Not a named species.
+FLOWER-13	হলুদ বুনো ফুল	yellow wildflower	FLOWER	EXISTING		cin-02;ghi-04;ghi-05	yes	Ujanchar FG grass kind 1; PondBankGroundCover weeds; Ep05RiverLife FlowerClump yellow	fg + ground + riverbank	Ambient. Distinct from marigold bushes.
+FLOWER-14	গোলাপি বুনো ফুল	pink wildflower	FLOWER	EXISTING		ghi-05	yes	Ep05RiverLife FlowerClump pink	riverbank 0.85-1.0	Ambient Padma bank. Not a named species (not Rajasthani oleander).
+FLOWER-15	কলমি ফুল	kalmi trumpet flower	FLOWER	EXISTING		ghi-04;ghi-05	yes	PondEdgePlants / RiverLife kalmi	water-lip 1.0	Bloom of PLANT-05.
+FLOWER-16	কচুরির শিষ	hyacinth spike	FLOWER	EXISTING		ghi-04;ghi-05	yes	Ep04PondLife Hyacinth	water-life 0.72	Lilac spike of PLANT-06.
+GRASS-01	দূর্বা	durba / Bermuda grass	GRASS	AMBIENT_REQUIRED	10		no		ground courtyard 1.0 around tulsi	Director-listed. Hindu courtyard grass at the tulsi mancha (row 10 place). Fine bright blades, not paddy.
+GRASS-02	ঘন উঠোনের ঘাস	thick courtyard lawn	GRASS	EXISTING		cin-02;ghi-03;ghi-04;ghi-05	yes	GhibliLifeKit.GhibliGroundCover courtyard; Ujanchar yard grass	ground 1.0	Director 2026-11-28 Bengal-green pass. Broad mixed blades under feet.
+GRASS-03	ধানগাছ / ধানক্ষেত	standing paddy	GRASS	BOOK	30	cin-01;ghi-05	yes	S01_DaySets.VillageFields; Ghi5 paddy with egrets	far/mid fields 0.35-0.65	Paka dhan khet, dhangach (30). Ripe heads. SVG fields plus Ghi5 paddy plane.
+GRASS-04	নাড়া / ধানের খড়	rice stubble	GRASS	AMBIENT_REQUIRED	30	ghi-06	partial	Ghi6 field_floor / haystacks (straw, not stubble rows)	ground harvested field 1.0	Director-listed. Follows a BOOK ripe field. Need short cut-stem rows, not only haystacks.
+GRASS-05	কাশবন / কাশফুল	kash / kans grass	GRASS	BOOK	33	ghi-05	yes	Ep05RiverLife.KashClump	riverbank 0.7-1.0 + far kashbon	Kashbon of the Dhaleshwari chapter. Bank clumps drawn; a far kashbon thicket still thin. White autumn plumes.
+GRASS-06	নদীর নলঘাস	bank reeds (grass form)	GRASS	EXISTING		cin-01;ghi-04;ghi-05	yes	S01_DaySets.NearBank; GhibliReeds	water-lip + far bank	Same family as PLANT-07; listed as grass because the director asked for grass types. Tall wetland blades.
+GRASS-07	কাছের ঘাসঝোপ	foreground grass tufts	GRASS	EXISTING		cin-02;cin-05;ghi-05	yes	UjancharHouse.UjancharForegroundLayer kinds 0/1/2; Ghi5 FgGrassClump	fg 1.14	Three kinds: green blades, yellow-flowered, white-daisy. Sways on lifeF. Out of focus.
+GRASS-08	বাগানের তলাঘাস	grove undergrowth grass	GRASS	EXISTING		ghi-04;ghi-05	yes	GhibliGroundCover grove; images/ghibli_ep05/grove_floor	ground grove 1.0	Banana-grove floor. Painted texture plus SVG tufts.
+GRASS-09	মাঠের ঘাস	open-field grass	GRASS	EXISTING		ghi-06	yes	images/ghibli_ep06/field_floor; GhibliGroundCover	ground field 1.0	Treasurer-field floor. Mixed green, not paddy.
+GRASS-10	পুকুরপাড়ের ঘাস	pond-edge grass tufts	GRASS	EXISTING		ghi-04	yes	GhibliGroundCover pond; PondBankGroundCover grass tufts	ground pond-lip 1.0	Damp darker blades at the ghat.
+GRASS-11	গোরুর পথের ধারের ঘাস	cow-path verge grass	GRASS	AMBIENT_REQUIRED	14		no		ground path 1.0	Trampled mixed grass beside cow-path mud on the way to the grove (row 14 walk).
+GRASS-12	আলের ঘাস	paddy-bund grass	GRASS	EXISTING		ghi-05	yes	Ghi5 Scene03 paddy bund	ground bund 1.0	Narrow grassy walk between paddy. Egrets stand in the rice, people on the bund.
+GRASS-13	শুকনো শীতের ঘাস	dry winter grass	GRASS	BOOK	06	cin-01	partial	VillageFields winter not a separate state	far fields 0.35	Winter roads and fields dry (row 06). Need a dry/ochre grass state vs monsoon green.
+GROUND-01	উঠোনের পিটি মাটি	beaten-earth courtyard	GROUND	BOOK	07;09	cin-01;cin-02;ghi-03;ghi-05	yes	Interiors.CourtyardFloor; Ujanchar/Kachari yard	ground 1.0	Gobor-smeared and beaten. Contact shadows live here.
+GROUND-02	উঁচু মাটির ভিত্তি	raised mud plinth	GROUND	BOOK	06	cin-01;cin-02;ghi-03	yes	house plinths in BaidikBari / UjancharHouse / Ghibli houses	ground architecture 1.0	Houses 7-8 hat above road because of monsoon. The plinth is the moss seat.
+GROUND-03	ভিত্তি/ঘাটের শ্যাওলা	moss on plinth and ghat	GROUND	AMBIENT_REQUIRED	06		no		ground wet-edge 1.0	Director-listed. Damp green film on brick ghat and mud plinth. Not drawn.
+GROUND-04	গোরুর পথের কাদা	cow-path mud	GROUND	AMBIENT_REQUIRED	14		no		ground path 1.0	Director-listed. Hoof-cut wet earth between house and grove/field.
+GROUND-05	গোবর-লেপা উঠোন	cow-dung courtyard smear	GROUND	BOOK	07;29	cin-01	partial	CourtyardFloor warm earth (smear not a separate material)	ground 1.0	Kartik/Diwali smear and gomoy of the goyalghar chapter. Need a fresh-smear sheen, not only brown fill.
+GROUND-06	বাগানের মেঝে	grove floor	GROUND	EXISTING		ghi-05	yes	images/ghibli_ep05/grove_floor	ground grove 1.0 painted	Leafy green banana-grove floor plate.
+GROUND-07	মাঠের মেঝে	field floor	GROUND	EXISTING		ghi-06	yes	images/ghibli_ep06/field_floor	ground field 1.0 painted	Open field under haystacks and banyan.
+GROUND-08	ধানক্ষেতের কাদা/আল	paddy mud and bund	GROUND	BOOK	30	cin-01;ghi-05	yes	VillageFields; Ghi5 paddy	far/mid fields	Wet clay between rice, dry-ish bund on top.
+GROUND-09	পুকুরপাড়ের ভিজে মাটি	damp pond lip	GROUND	EXISTING		ghi-04	yes	Ep04PondLife PondBankGroundCover	ground pond-lip 1.0	Dark wet earth, litter, mandar petals.
+GROUND-10	ইটের ঘাট	brick ghat steps	GROUND	BOOK	06;11	ghi-04	yes	images/ghibli_ep04 brick_ghat	ground/water join painted	Pukur ghat of the Vedic house and the mandar pond. Painted brick.
+GROUND-11	বালুকণা / নদীর বালি	river sand	GROUND	BOOK	27	ghi-05	partial	Ep05RiverLife bank (grove_floor, not sand)	ground riverbank 1.0	Named with akash/batas as Balak walks the river. Need a sand lip on Padma/Titas, not only grass.
+GROUND-12	জঙ্গলের মেঝে	jungle floor	GROUND	BOOK	09;22;27	cin-02	partial	Ujanchar courtyard/jungle grade (no distinct floor plate)	ground jungle 0.85-1.0	Leaf-dark earth under canopy for go-saap and later jungles.
+GROUND-13	মাটির রাস্তা / গ্রামের পথ	packed-earth lane	GROUND	BOOK	06	cin-01;cin-02;ghi-05	yes	S01 village road; Ujanchar lane; Ghi5 lane	ground 1.0	Winter walking road; monsoon it floods (see WATER-09).
+GROUND-14	পত্রময় মাটি	leaf litter	GROUND	EXISTING		ghi-04;ghi-05	yes	PondBankGroundCover litter; grove_floor	ground 1.0	Dry leaves under trees. SVG plus painted grove.
+GROUND-15	বর্ষায় ডোবা মাঠ	flooded field as ground	GROUND	BOOK	06;29	cin-01	partial	VillageFields monsoon not a full flood state	far fields + water overlay	Houses as islands (06); Vikrampur sharad still flooded (29). Need water-over-paddy, not a new place.
+GROUND-16	শুকনো শীতের রাস্তা	dry winter road	GROUND	BOOK	06	cin-01	partial	S01 roads (golden day, not a dry-season grade)	ground 1.0	Walkers carry shoes; distinct from monsoon mud.
+GROUND-17	জল-কাদা	rain mud / jal-kada	GROUND	BOOK	07	cin-01	partial	courtyard wet not isolated	ground courtyard 1.0	The pagol pranams Charu in jal-kada under mousol-dhara rain.
+GROUND-18	চাষ-করা মাঠ	ploughed field	GROUND	BOOK	11		no		far/mid field 0.4-0.7	Dogs and jackals on the ploughed field in the mandar chapter. Furrow texture missing.
+GROUND-19	ডোবার কাদা	doba ditch mud	GROUND	BOOK	27		no		ground/water join	Muddy ditch of Barda's walk. Not drawn as its own set.
+GROUND-20	গোময়	cow-dung pats	GROUND	BOOK	29		no		ground goyalghar 1.0	Collected with gomutra. Small pats near the cowshed, not a smear.
+GROUND-21	ছায়া / কনট্যাক্ট শ্যাডো	contact shadow on ground	GROUND	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	GhibliLifeKit.GhibliShadows	ground overlay	Keeps feet planted (MOT-01). Not a soil type; required with every nature layer.
+GROUND-22	ছড়ানো ধান / চাল	scattered rice grain	GROUND	EXISTING		ghi-06	yes	VillageLife.Sparrow pecking	ground yard 1.0	Sparrow food. Tiny ochre specks, not a crop.
+SKY-01	সোনালি দিনের আকাশ	golden day sky	SKY	EXISTING		cin-01	yes	S01_DaySets.DaySky	sky-far	Ep1 Medinimandal introduction. Gold-blue gradient + sun disc.
+SKY-02	শরতের ভোর	sharad dawn	SKY	BOOK	10;29	ghi-03	yes	images/ghibli_ep03 skies; flower-picking dawn	sky-far	Shiuli morning, honeyed air. Soft gold, not monsoon grey.
+SKY-03	উঠোনের সকাল	courtyard morning	SKY	EXISTING		cin-02;ghi-03;ghi-05	yes	UjancharHouse.UjancharSkyLayer DawnSky; Ghi courtyard skies	sky-far	Ujanchar and kachari mornings.
+SKY-04	দুপুরের সোনালি আকাশ	afternoon gold	SKY	EXISTING		cin-05;ghi-05	yes	kachari/grove afternoon plates	sky-far	Banana-grove heat. Harder sun than dawn.
+SKY-05	পুকুরের দিন	pond-day sky	SKY	EXISTING		ghi-04	yes	images/ghibli_ep04 pond skies	sky-far	Open pond, slightly cooler than grove gold.
+SKY-06	পূর্ণিমার গোধূলি	purnima dusk	SKY	EXISTING		ghi-04;ghi-05	yes	Ghi dusk plates	sky-far	Warm dusk before night scenes.
+SKY-07	নদীর সূর্যাস্ত	river sunset	SKY	EXISTING		ghi-05	yes	Ep05RiverLife / padma outro sunset	sky-far	Padma plate at sunset with geese and cormorant.
+SKY-08	কার্তিক অমাবস্যা	Kartik amavasya night	SKY	BOOK	07	cin-01	yes	Exteriors.AmavasyaSky	sky-far	Balak's birth night. Deep, few stars, no sharad moon.
+SKY-09	মেঘবিহীন নীল আকাশ	cloudless autumn blue	SKY	BOOK	29	ghi-03	partial	Ghi3 skies (dawn, not the empty noon blue)	sky-far	Named with shiuli and sthalapadma. Need a clear noon/morning blue with almost no cloud.
+SKY-10	বর্ষার ধূসর আকাশ	monsoon grey sky	SKY	BOOK	06;07;08	cin-01	partial	rain scenes in Ep1 (not a shared monsoon sky)	sky-far	Mousol-dhara and Sasthi rain. Broken grey, not gold.
+SKY-11	জোৎস্না / চাঁদের আলো	moonlit sky	SKY	BOOK	23;30	cin-01;ghi-04	partial	GhibliLifeKit.GhibliMoonbeam; night plates	sky-far + moonbeam overlay	Dream-river moonlight (23) and Bijoya jyotsna (30). Village night, not Himalayan.
+SKY-12	সূর্যোদয় ও কুয়াশা	sunrise with mist	SKY	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	GhibliLifeKit.GhibliSunrise	sky-far + mist overlay	Kit sunrise, mist, sun-rays. Use on BOOK dawn places.
+SKY-13	গ্রামের রাত	village night sky	SKY	BOOK	07;25	cin-02;ghi-04	yes	Ujanchar dusk/night; Ghi4 night; Palpara night implied	sky-far	Jackal and dog calls at Palpara (25). Darker than amavasya birth if lamps are on.
+CLOUD-01	সাদা কুমুলোস মেঘ	fair-weather cumulus	CLOUD	EXISTING		cin-01;ghi-03;ghi-04;ghi-05;ghi-06	yes	S01_DaySets.DaySky clouds; Ghi sky plates	sky-cloud	Slow drift. Background calmer than subjects (CAM-11).
+CLOUD-02	শরতের পাতলা মেঘ	thin autumn streaks	CLOUD	BOOK	29	ghi-03	partial	Ghi3 skies	sky-cloud	Cloudless is the rule (29); a few high wisps only.
+CLOUD-03	বর্ষার বৃষ্টিমেঘ	monsoon raincloud	CLOUD	BOOK	07;08	cin-01	partial	Ep1 rain (not a shared raincloud plate)	sky-cloud	Sky breaking (আকাশ ভেঙ্গে পড়েছিল). Heavy, low, moving.
+CLOUD-04	মেঘের ছায়া মাটিতে	cloud shadows on ground	CLOUD	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	GhibliLifeKit.GhibliCloudShadows	ground overlay	Slow dark washes across fields/water. Kit.
+CLOUD-05	ঘিবলি আকাশ-প্লেটের মেঘ	painted sky-plate clouds	CLOUD	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	images/ghibli_ep03-06 sky_*.png	sky-cloud painted	Do not redraw; grade per time of day.
+WATER-01	পদ্মা	Padma river	WATER	BOOK	06;07;14;27	cin-01;ghi-05	yes	S01_DaySets.PadmaDay; Ep05RiverLife Padma plate	far water 0.35-0.55	Kirti-nasha Padma at Medinimandal and the Ujanchar bank. Living flow in Ghi5.
+WATER-02	তিতাস	Titas river	WATER	BOOK	22		no		far water 0.35-0.55	Named in the Maynamati fakir's call to Ujanchar. Same East-Bengal river grammar as Padma; do not invent a new look, reuse Padma kit with a calmer channel.
+WATER-03	ধলেশ্বরী	Dhaleshwari river	WATER	BOOK	33		no		far water + kashbon bank	Kashbon chapter. Needs kash bank (GRASS-05) on a Padma-kit river.
+WATER-04	আঠার-বেঁকী খাল	Athar-benki canal	WATER	BOOK	06	cin-01	partial	S01 village canal (generic khal, not labelled)	far/mid water 0.4	Hand-cut snake-canal into the Padma. Medinimandal identity.
+WATER-05	কালিরখিল	Kalirkhil canal	WATER	BOOK	07	cin-01	partial	S01 road-beside-canal to Baidik Bari	mid water 0.5	Path to the Vedic house runs beside it.
+WATER-06	গ্রামের পুকুর	village pond	WATER	BOOK	06;11	ghi-04	yes	Ep04PondLife PondWaterSurface; Ghi4 pond plates	water-far 0.45 + life 0.72	Pukur ghat (06) and mandar pond (11). The living pond kit.
+WATER-07	ডোবা	doba / ditch pool	WATER	BOOK	27		no		ground/water small	Muddy ditch of Barda's chapter. Smaller and dirtier than the pukur.
+WATER-08	পুকুরঘাটের জল	ghat water	WATER	BOOK	06;11	ghi-04	yes	brick_ghat + PondWaterSurface at lip	water-lip 1.0	Steps meeting emerald water. Same pond as WATER-06, distinct join.
+WATER-09	বর্ষায় ডোবা মাঠের জল	flooded monsoon fields	WATER	BOOK	06;29	cin-01	partial	VillageFields (paddy, not sheet-flood)	far fields as water	Boats are the only way out (06). Sharad in Vikrampur still flooded (29).
+WATER-10	গয়ালী মান্দ্রার খাল	Gayali Mandra hat canal	WATER	BOOK	21		no		mid water 0.5 + boats	Hat reached by nouka on a khal. Not drawn as its own set.
+WATER-11	গ্রামের খাল	village canal (generic)	WATER	BOOK	06;30	cin-01	partial	S01 khal	far/mid water	Bijoya boat in a khal (30). Same canal grammar as Athar-benki.
+WATER-12	পুকুরের সবুজ জলতল	emerald pond surface	WATER	EXISTING		ghi-04	yes	Ep04PondLife.PondWaterSurface	water-far 0.45	Ripples, glints, cats-paws, mist. The pond's own material.
+WATER-13	মাছের বলয়	fish rings	WATER	EXISTING		ghi-04	yes	Ep04PondLife.PondFishRings	water-life 0.72	Implies fish (CREATURE-18) without drawing them.
+WATER-14	বিড়াল-পা / ক্যাটস-পো	cat's-paws on water	WATER	EXISTING		ghi-04	yes	PondWaterSurface cats-paws	water-far 0.45	Wind patches. Weather on water.
+WATER-15	রৌদ্রের ঝিলমিল	sun glitter	WATER	EXISTING		ghi-04;ghi-05	yes	GhibliLifeKit.GhibliWaterLight; PondWaterSurface glints	water overlay	Restrained; not a disco pond.
+WATER-16	জলরেখার কুয়াশা	waterline mist	WATER	EXISTING		ghi-04;ghi-05	yes	PondWaterSurface mist; GhibliSunrise mist	water-far + sky join	Dawn on pond and river.
+WATER-17	প্রতিবিম্ব	water reflections	WATER	EXISTING		ghi-04	yes	Ep04PondLife.PondReflection	water-far 0.45	Characters and trees on the pond. One small filter.
+WATER-18	ঢেউ	waves	WATER	BOOK	23	cin-01;ghi-05	partial	PadmaDay rough; Ep05RiverLife flow (not big waves)	far water	Dream-river dheu and real Padma chop. Keep village-scale, not sea.
+WATER-19	নদীর স্রোত	river current	WATER	BOOK	07;14;27	cin-01;ghi-05	yes	Ep05RiverLife Padma plate flow; PadmaDay	far water 0.35-0.55	Living flow under geese and cormorant.
+CREATURE-01	গাভী / গোরু	zebu cow	CREATURE	BOOK	14;29	cin-02;cin-05;ghi-04;ghi-05	yes	cinematic/animals/GentleCow; UjancharHouse cow; Ep05Cow	life-overlay ground 1.0	Gavi of the grove; goyalghar herd. Shared GentleCow rig. No jewellery.
+CREATURE-02	বাছুর	calf	CREATURE	AMBIENT_REQUIRED	29		no		life-overlay goyalghar 1.0	Director-listed. Goyalghar (29) implies a calf beside the cow. Not a separate rig.
+CREATURE-03	ক্ষেপ শাঁড়	angry bull	CREATURE	BOOK	31		no		life-overlay field 1.0	Khepa shand of the play-power chapter. Not drawn. Distinct from GentleCow.
+CREATURE-04	ছাগল	Black Bengal goat	CREATURE	EXISTING		ghi-06	yes	cinematic/life/VillageLife.Goat	life-overlay yard/field 1.0	Not named except the kid. Adult goat is village life (STO-22b) already drawn.
+CREATURE-05	ছাগশিশু	baby goat	CREATURE	BOOK	07	cin-01	partial	Ep1 chag-shishu release (story beat; not VillageLife.Goat kid)	life-overlay courtyard 1.0	Released at Balak's birth. Need a kid pose on the Goat rig or a small SVG.
+CREATURE-06	বাঘা কুকুর	Bagha the dog	CREATURE	BOOK	09	cin-02	yes	episode02/rig/Animals.BaghaDog	life-overlay courtyard 1.0	Named house dog of the go-saap night.
+CREATURE-07	পাগলা কুকুর	mad / stray dog	CREATURE	BOOK	09	cin-02	yes	episode02 Animals (pagla kukur beat)	life-overlay lane 1.0	Director-listed. Distinct from Bagha: mangy, village-lane dog of row 09.
+CREATURE-08	শেয়াল	jackal	CREATURE	BOOK	09;11;25;28	cin-02	yes	episode02/rig/Animals.Fox (used as sheyal)	life-overlay field/jungle 0.85-1.0	Jungle list, ploughed field, Palpara night call, hide chapter. Bengal jackal, not a Himalayan fox.
+CREATURE-09	ফেউ	feu (jackal/fox of the jungle list)	CREATURE	BOOK	09	cin-02	partial	same Fox rig if reused; not a second design	life-overlay jungle night	Listed beside sheyal in the Ujanchar jungle. Treat as the same jackal family unless a colour variant is needed; do not invent a new animal.
+CREATURE-10	সজারু	porcupine	CREATURE	BOOK	09		no		life-overlay jungle night 0.85	Named in the Ujanchar jungle list with snake and go-saap. Not drawn.
+CREATURE-11	গোসাপ	go-saap / Bengal monitor	CREATURE	BOOK	09	cin-02	yes	episode02/rig/Animals.GoSaap	life-overlay courtyard/jungle 1.0	The Ep2 animal. Shared rig. Never redraw.
+CREATURE-12	সাপ	snake (generic)	CREATURE	BOOK	09;33		no		life-overlay ground/window	Jungle list (09) and snake through the window (33). Distinct from go-saap and cobra.
+CREATURE-13	কেউটে সাপ	cobra	CREATURE	BOOK	28		no		life-overlay ground/boat	Nasiruddin chapter. Hooded; village-path/boat, not a zoo.
+CREATURE-14	কচ্ছপ	tortoise	CREATURE	BOOK	13	cin-05;ghi-05	yes	cinematic/animals/Tortoise; Ghi5 yard tortoises	life-overlay courtyard 1.0	Play-with-tortoise chapter. Shared rig plus small yard extras in Ghi5.
+CREATURE-15	কাঠবিড়ালী	palm squirrel	CREATURE	AMBIENT_REQUIRED		ghi-04;ghi-05	partial	SFX squirrel_chirp only; GhibliLifeKit.GhibliSquirrel documented, not implemented	life-overlay branch/ledge 0.85	Director + STO-22b. Sound exists. No SVG. East-Bengal three-striped palm squirrel.
+CREATURE-16	টিকটিকি	house gecko	CREATURE	AMBIENT_REQUIRED		ghi-04	partial	SFX gecko_tiktiki only; GhibliGecko documented, not implemented	life-overlay wall 0.85-1.0	STO-22b night truth-call. Sound in Ghi4 confession. No SVG.
+CREATURE-17	ব্যাঙ	frog	CREATURE	AMBIENT_REQUIRED		ghi-04	partial	SFX frog_croak; GhibliFrog documented, not implemented	water-lip 1.0	Director + STO-22b pond. Sound after Mangla's sprint. No SVG.
+CREATURE-18	মাছ (সাধারণ)	fish (generic, unseen)	CREATURE	BOOK	28	ghi-04	partial	PondFishRings only (no fish body)	water-life 0.72	Matsya of the fishing boat. Rings stand in. Named species below if a body is ever drawn.
+CREATURE-19	কই	koi fish	CREATURE	BOOK	32		no		water-life / hat basket	Named with punti and tengra. Pond/hat fish of East Bengal.
+CREATURE-20	পুঁটি	punti fish	CREATURE	BOOK	32		no		water-life / hat basket	Small pond fish. Book-named.
+CREATURE-21	টেংরা	tengra fish	CREATURE	BOOK	32		no		water-life / hat basket	Catfish of pond/khal. Book-named.
+INSECT-01	পিঁপড়ে	ants	INSECT	BOOK	12	ghi-04	yes	images/ghibli_ep04 ants_cutaway_vignette_sketch	life-overlay ground insert	Coconut-water ants. Cutaway vignette. Do not invent a marching-line style beyond the plate.
+INSECT-02	মশা	mosquito	INSECT	BOOK	29		no		particle-overlay night/goyalghar	Mosa bites while collecting gomutra. Tiny; prefer sound + a few specks, not a swarm gag.
+INSECT-03	ফড়িং / ড্রাগনফ্লাই	dragonfly	INSECT	EXISTING		ghi-04	yes	Ep04PondLife.PondDragonflies	water-life 0.72	Director-listed. Pond ghat. SVG.
+INSECT-04	হলুদ প্রজাপতি	grass-yellow butterfly	INSECT	EXISTING		ghi-04;ghi-05;ghi-06	yes	Ep04PondLife.PondButterflies yellow; Ep05RiverLife RiverButterflies	life-overlay flowers 0.85-1.14	STO-22b. Kind cycle grass-yellow.
+INSECT-05	সাদা প্রজাপতি	white butterfly	INSECT	EXISTING		ghi-04;ghi-05	yes	PondButterflies white	life-overlay flowers	Same component, white kind.
+INSECT-06	বাঘিনী প্রজাপতি	plain tiger butterfly	INSECT	EXISTING		ghi-04	yes	PondButterflies tiger	life-overlay flowers	Same component, orange-brown kind. East-Bengal plain tiger, not a swallowtail of another region.
+INSECT-07	জোনাকি	firefly	INSECT	EXISTING		cin-02	partial	episode02 Scene02aUjanchar WideMotes (dusk motes); GhibliFireflies documented, not implemented	particle-overlay dusk/night	Director + STO-22b. Ep2 dusk motes stand in. Need a few blinking points on Ujanchar/Palpara night, not a storm.
+INSECT-08	মথ	moth	INSECT	AMBIENT_REQUIRED			no		particle-overlay lamp 1.0	STO-22b night at a lamp. Not drawn. One or two around the oil lamp.
+INSECT-09	জলপোকা / ওয়াটার স্ট্রাইডার	water strider	INSECT	EXISTING		ghi-04	yes	Ep04PondLife.PondWaterStriders	water-lip 1.0	Ghat meniscus. SVG.
+INSECT-10	ঝিঁঝি	cricket	INSECT	EXISTING		cin-02;ghi-04;ghi-07	partial	night SFX only (no body)	sound layer	Village night. Keep as sound unless a close lamp shot needs one body.
+BIRD-01	কাক	house crow	BIRD	BOOK	29	ghi-06	yes	cinematic/life/VillageLife.Crow	life-overlay roof/yard 0.85-1.14	Kak of the Vedic-house morning with kokil. Shared SVG.
+BIRD-02	কোকিল	koel / cuckoo	BIRD	BOOK	29		no		life-overlay canopy + sound	Named with crow at Durga-puja dawn. Prefer call + a dark bird in a tree; no peacock.
+BIRD-03	পাখির ডাক / দূরের ঝাঁক	generic village birds / flock	BIRD	BOOK	33	cin-01;cin-02;ghi-03;ghi-04;ghi-05;ghi-06	yes	S01_DaySets.Birds; GhibliLifeKit.GhibliBirdFlock; Ujanchar dusk flocks	sky-far	Pakhi dak (33) and every dawn/dusk. M-silhouette only; species live in other rows.
+BIRD-04	চড়ুই	sparrow	BIRD	EXISTING		ghi-05;ghi-06	yes	cinematic/life/VillageLife.Sparrow	life-overlay yard 1.0	Director-listed. STO-22b. Pecking grain. SVG.
+BIRD-05	শালিক / ময়না	common myna	BIRD	EXISTING		ghi-05	yes	Ghi5 Scene01/02/03 Myna (local SVG, not in VillageLife)	life-overlay yard 1.0	Director-listed. Walks and pecks. Lift into VillageLife so Ep6+ can reuse.
+BIRD-06	দোয়েল	oriental magpie-robin	BIRD	EXISTING		ghi-05	yes	Ghi5 Scene01/02 Doel on tulsi mancha / fence	life-overlay perch 0.85-1.0	Not named. Bengal courtyard singer. Already on the mancha rim.
+BIRD-07	মাছরাঙা	white-throated kingfisher	BIRD	EXISTING		ghi-04	yes	Ep04PondLife.PondKingfisher	water-lip perch 1.0	Director-listed. Ghat post/reed. Dive is a story-clock one-shot.
+BIRD-08	বক / গো-বক	cattle egret	BIRD	EXISTING		cin-02;ghi-05	yes	episode02 Scene02a0Journey.Egret; Ghi5 Scene03 Egret + EgretsFlying	life-overlay paddy 0.5-0.7 + sky	Director-listed. Wading in BOOK paddy, flying over. White, not a heron of another region.
+BIRD-09	পানকৌড়ি	little cormorant	BIRD	EXISTING		ghi-05	yes	Ep05RiverLife perched + diver	water-life river 0.5-0.7	Director-listed. Padma plate. Not named in the book.
+BIRD-10	রাজহাঁস	goose / bar-headed type on the river	BIRD	EXISTING		ghi-05	yes	Ep05RiverLife.RiverGeese	water-life river 0.5	Director-listed. Padma sunset. Village-scale geese, not a Himalayan lake flock (dream Himalaya is excluded).
+BIRD-11	গ্রামের হাঁস	village duck (white and brown)	BIRD	EXISTING		ghi-04	yes	Ep04PondLife.PondDucks white|brown	water-life 0.72	STO-22b pond. Not named. Homestead ducks on the BOOK pukur.
+BIRD-12	মুরগি	hen	BIRD	EXISTING		ghi-05;ghi-06	yes	cinematic/life/VillageLife.Hen; Ghi5 compound hens	life-overlay yard 1.0	STO-22b. Pecking in kachari and field yards.
+BIRD-13	মুরগির ছানা	chick	BIRD	EXISTING		ghi-06	yes	cinematic/life/VillageLife.Chick; HenFamily	life-overlay yard 1.0	With the hen. Tiny.
+BIRD-14	মোরগ	rooster	BIRD	AMBIENT_REQUIRED		ghi-04;ghi-05	partial	SFX village rooster (Episode04Ghibli AG1); no body	sound + roof 0.7	STO-22b dawn. Sound exists. No SVG body.
+BIRD-15	পায়রা	pigeon	BIRD	EXISTING		ghi-04;ghi-05	partial	Ghi5 uses GhibliBirdFlock as 'pigeons lift'; SFX pigeons_coo / pigeon_flutter; GhibliPigeons documented, not implemented	roof 0.65 + sound	STO-22b. Kachari roof. Need a bobbing pigeon, not only an M-flock.
+BIRD-16	চিল	pariah kite (bird)	BIRD	BOOK	32		no		sky-far	Named in the prophecy chapter. The soaring scavenger kite of a Bengal sky. VillageLife.Kite is a paper kite — do not reuse it.
+WEATHER-01	মুষলধারে বৃষ্টি	torrential rain	WEATHER	BOOK	07;08	cin-01	partial	Ep1 rain on Manasa/Sasthi (scene-local, not a shared rain kit)	weather overlay + sky-10	Sky breaking on Charu; Sasthi rain. Need reusable rain streaks + jal-kada.
+WEATHER-02	বাতাস / মৃদু হাওয়া	breeze / wind	WEATHER	BOOK	10;21;27	cin-01;ghi-03;ghi-04;ghi-05	yes	Palm/Banana/grass/kash sway on lifeF; Pond cats-paws	motion on plants, not a separate layer	Sharad breeze, hat wind, river wind. Drive sway from lifeF, never from breath.
+WEATHER-03	রৌদ্র / দুপুরের তাপ	harsh sun / heat	WEATHER	BOOK	21	cin-05;ghi-05	partial	afternoon gold grade + sweat on acting; no heat-haze kit	grade overlay	Hat raudra. Hard shadows, still air, optional faint haze. Not a desert.
+WEATHER-04	জোৎস্না	moonlight as weather	WEATHER	BOOK	23;30	ghi-04	yes	GhibliLifeKit.GhibliMoonbeam	light overlay	Same as SKY-11's light. Cool wash, not a second moon.
+WEATHER-05	ভোরের কুয়াশা	morning mist	WEATHER	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	GhibliLifeKit.GhibliSunrise mist; PondWaterSurface mist	sky/water overlay	Dawn on green and water. Soft, low.
+WEATHER-06	বর্ষার বন্যা	monsoon flood	WEATHER	BOOK	06;29	cin-01	partial	row-06 boats; no sheet-flood grade	far water over fields	The season that makes houses islands. Pairs with WATER-09.
+WEATHER-07	শুকনো শীত	dry winter	WEATHER	BOOK	06	cin-01	partial	walkers on dry roads; no winter grade	ground + grass-13	Roads and fields dry; shoes in hand. Ochre, not snow (no Himalaya).
+WEATHER-08	শরৎ	sharad / autumn	WEATHER	BOOK	10;29	ghi-03	yes	shiuli dawn skies; cloudless blue	sky + flowers + kash	Shiuli, sthalapadma, kash, clear blue. The season of Ep3 and mama's Durga puja.
+WEATHER-09	কার্তিক অমাবস্যার রাত	Kartik new-moon night	WEATHER	BOOK	07	cin-01	yes	AmavasyaSky + Kali puja lamps	sky-08 + lamps	Birth night. Lamps, not moonlight.
+WEATHER-10	তন্ময়তার ঘাম	still heat (sweat while gazing at sky)	WEATHER	BOOK	19	cin-04	partial	acting sweat; sky gaze	acting + SKY	Ananda Master chapter: child stares at the sky, sweat on the brow. Weather as acting, not a particle rain.
+PARTICLE-01	ধুলোর কণা / পরাগ	dust / pollen motes	PARTICLE	EXISTING		ghi-06	yes	Ghi6 Ep06OutroLife.PollenMotes; GhibliDustPuff	particle-overlay	Late light specks. Never a burst. Divine motes stay Balak-only (BAL).
+PARTICLE-02	ধুলোর ফুঁ	dust puff (feet/cow)	PARTICLE	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	GhibliLifeKit.GhibliDustPuff	ground particle	Steps and cow on dry earth. Tiny.
+PARTICLE-03	ঝরে-পড়া শিউলি	falling shiuli	PARTICLE	AMBIENT_REQUIRED	10;29		no		particle-overlay courtyard dawn	STO-22b GhibliFallingFlowers. Not implemented. White/orange tubes, slow, few.
+PARTICLE-04	মান্দার পাপড়ি জলে/মাটিতে	falling / floating mandar petals	PARTICLE	EXISTING		ghi-04	yes	Ep04PondLife.PondFloatingPetals; PondBankGroundCover petals	water-life + ground	Pond kit. Reuse for any mandar tree.
+PARTICLE-05	নদীর ভাসমান পাতা	floating leaves on the river	PARTICLE	EXISTING		ghi-05	yes	Ep05RiverLife.FloatingLeaves	water-life river	Padma current. Slow.
+PARTICLE-06	দপদপে আলো / ড্যাপল	dappled light	PARTICLE	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	GhibliLifeKit dapple	light overlay on grove/courtyard	Moving leaf-shade. Grove and mango shade.
+PARTICLE-07	সূর্যকিরণ	sun rays / god-rays	PARTICLE	EXISTING		ghi-03;ghi-04;ghi-05;ghi-06	yes	GhibliLifeKit.GhibliSunrise sun-rays	sky overlay	Dawn only, restrained. Not Balak's halo.
+PARTICLE-08	জলকণা / ছিটে	splash droplets	PARTICLE	EXISTING		ghi-06	yes	Ghi6 Scene04DhekiGhar stray droplets	particle-overlay water work	Dheki and ghat dips. Tiny dark spots + ripple.
+PARTICLE-09	জোনাকির বিন্দু	firefly points (particle form)	PARTICLE	EXISTING		cin-02	partial	Scene02aUjanchar WideMotes	particle-overlay dusk	Same as INSECT-07. Keep one implementation; do not double-draw.
+PARTICLE-10	ধোঁয়া / রান্নার ধোঁয়া	hearth / cooking smoke	PARTICLE	AMBIENT_REQUIRED	29		no		particle-overlay chimney/yard	Goyalghar and kitchen of a BOOK house. Soft column, not a factory.

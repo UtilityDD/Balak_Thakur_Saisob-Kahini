@@ -40,7 +40,9 @@
  * CAPTIONS (TTL-14: always one line, split at natural breaks)
  *   Each line's text is split at its `<short pause>` marks (real silences), then any piece longer than captions.maxChars
  *   (44) is split again at the best natural break: danda / ! / ? first, then a dash, then a comma, then a word boundary,
- *   the split closest to the middle. Split frames: the proportional position (characters plus a little weight for each
+ *   the split closest to the middle. A `<short pause>` hunts the longest quiet run after the previous piece (not a
+ *   12% window around the character-weighted target — that window missed 01a's pause and left the next captions late).
+ *   Other split frames: the proportional position (characters plus a little weight for each
  *   pause) is moved to the middle of the quietest run of the clip's RMS envelope nearby. Every piece lasts at least
  *   captions.minPieceFrames (18); a shorter piece is merged with a neighbour when the two fit on one line, else its
  *   boundary is moved. The intro and the source card have no captions (`caption: false`, the title page shows none).
@@ -269,6 +271,32 @@ const piecesOfLine = (text) => {
 
 const smoothEnv = (env) => env.map((v, i) => (v + (env[i - 1] ?? v) + (env[i + 1] ?? v)) / 3);
 
+/** Mid-frame of the longest run at or below `th` in [lo, hi], or null if shorter than 6 f. */
+const longestQuiet = (env, lo, hi, th = 0.08) => {
+  if (!env) return null;
+  const s = smoothEnv(env);
+  const start = Math.max(lo, 0);
+  const end = Math.min(hi, s.length - 1);
+  if (end <= start) return null;
+  let bestA = -1;
+  let bestB = -1;
+  let a = -1;
+  for (let i = start; i <= end; i++) {
+    const q = s[i] <= th;
+    if (q && a < 0) a = i;
+    if (a >= 0 && (!q || i === end)) {
+      const b = q && i === end ? i : i - 1;
+      if (bestA < 0 || b - a > bestB - bestA) {
+        bestA = a;
+        bestB = b;
+      }
+      a = -1;
+    }
+  }
+  if (bestA < 0 || bestB - bestA < 6) return null;
+  return Math.round((bestA + bestB) / 2);
+};
+
 /** Frame (clip-local) for a split: the middle of the quietest run near `target`. */
 const quietNear = (env, target, lo, hi) => {
   if (!env) return Math.round(target);
@@ -326,6 +354,14 @@ for (const a of audioOut) {
       cum += ps[i].gapUnits;
       const target = vs + (tgtUnits / total) * (ve - vs);
       const W = Math.max(8, Math.round(0.12 * (ve - vs)));
+      const remaining = ps.length - i;
+      if (ps[i].gapUnits >= PAUSE_UNITS) {
+        const lo = bounds[i - 1] + CAP.minPieceFrames;
+        const hi = Math.min(ve - 1 - remaining * CAP.minPieceFrames, Math.max(lo + 1, Math.round(target + W * 2)));
+        const run = longestQuiet(env, lo, hi);
+        bounds.push(run != null ? run : hi > lo ? quietNear(env, target, lo, hi) : Math.round(target));
+        continue;
+      }
       const lo = Math.max(bounds[i - 1] + 1, Math.round(target - W));
       const hi = Math.min(ve - 1, Math.round(target + W));
       bounds.push(hi > lo ? quietNear(env, target, lo, hi) : Math.round(target));

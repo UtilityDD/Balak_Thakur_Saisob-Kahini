@@ -1,6 +1,6 @@
 import React from "react";
-import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
-import { clamp, hash, lerp, noise1 } from "../../../cinematic/core/anim";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { clamp, lerp, noise1 } from "../../../cinematic/core/anim";
 import type { Cam } from "../../../cinematic/core/Stage";
 import {
   bambooThump,
@@ -16,10 +16,10 @@ import {
   walkTravel,
 } from "../../../cinematic/rig/Puppet";
 import { mouthFromRms } from "../../episode04/Ep04GhibliShared";
-import { GhibliBirdFlock, GhibliGroundCover } from "../../core/GhibliLifeKit";
 import { GhibliCharFilterDefs, GhibliCutout, GhibliGrade, GhibliLayer, GhibliPreload, GhibliStage } from "../../GhibliStage";
 import { GHIBLI_ANCHORS } from "../../episode05/plateAnchors";
 import { EP05R_CAST, EP05R_GESTURES, EP05R_LIGHT, Ep05Haricharan, Ep05Person, Ep05SeatedBalak } from "../Ep05RewriteCast";
+import { ep05RiverBankEdgeY, EP05_RIVER_FILES, RiverbankLiving } from "../Ep05RiverLife";
 import {
   Ep05ClerkDesk,
   Ep05Inkpot,
@@ -43,9 +43,8 @@ import { camAt, frameOn, PaintedPlate, PLATE_RECT, plateKeep, ramp, roleMouth, t
  * SETS (stand-ins, no new paintings yet): the veranda interior plate kachari_veranda_inside_sketch is not painted, so the
  * veranda is the kachari front cutout (ghibli_ep05/kachari_front_sketch.png) drawn large (its plinth is the office floor),
  * the clerk's desk cutout with an open Ep05Ledger and an Ep05Inkpot laid over its painted closed books. The riverbank
- * (riverbank_jam_back, tree_jamun_sketch) is the Padma outro card with a painted-earth near bank cut in an organic shape,
- * and the mango cutout darkened against the sunset as the stand-in jam tree. `Ep05RiverbankSunset` is exported so the
- * outro (Scene99RewriteOutro) continues the very same picture.
+ * (riverbank_jam_back) is Ep05RiverLife on the Padma plate at sunset: living water, পানকৌড়ি, রাজহাঁস, the jamun.
+ * `Ep05RiverbankSunset` wraps that same picture so AG14 and the outro share it.
  *
  * BLOCKING: the junior clerk (মুহুরিবাবু) cross-legged on the floor left of centre, turned right, fanning with the
  * talpakha in his near (left) hand; the senior clerk (বড়বাবু) cross-legged at the right behind the desk, turned left,
@@ -79,9 +78,7 @@ const PRELOAD = [
   "images/ghibli_ep05/kachari_front_sketch.png",
   "images/ghibli_ep05/prop_clerk_desk.png",
   "images/ghibli_ep05/sky_grove_afternoon.png",
-  "images/ghibli_ep05/card_outro_padma_sketch.png",
-  "images/ghibli_ep05/grove_floor_sketch.png",
-  "images/ghibli_ep05/tree_jamun_sketch.png",
+  ...EP05_RIVER_FILES,
 ] as const;
 
 /* =============================================================================================================== */
@@ -97,69 +94,10 @@ export const EP05R_RIVER_SEAT = { x: 1585, y: 914, s: 0.6 };
  */
 export const EP05R_RIVER_CAM_START: Cam = { ...frameOn(1120, 560, 1.0), focus: 1, dof: 0 };
 export const EP05R_RIVER_CAM_END: Cam = { ...frameOn(1160, 578, 1.045), focus: 1, dof: 0 };
-
-// the far edge of the near bank (the waterline), x -> y
-const BANK_EDGE: Array<[number, number]> = [
-  [-320, 846],
-  [120, 866],
-  [520, 880],
-  [900, 884],
-  [1180, 872],
-  [1480, 862],
-  [1800, 876],
-  [2280, 906],
-];
-const bankEdgeY = (x: number) => {
-  for (let i = 1; i < BANK_EDGE.length; i++) {
-    const [x0, y0] = BANK_EDGE[i - 1];
-    const [x1, y1] = BANK_EDGE[i];
-    if (x <= x1) return lerp(y0, y1, clamp((x - x0) / (x1 - x0)));
-  }
-  return BANK_EDGE[BANK_EDGE.length - 1][1];
-};
-const BANK_PATH = (() => {
-  let d = `M -340 1320 L ${BANK_EDGE[0][0]} ${BANK_EDGE[0][1]}`;
-  for (let i = 1; i < BANK_EDGE.length; i++) {
-    const [x0, y0] = BANK_EDGE[i - 1];
-    const [x1, y1] = BANK_EDGE[i];
-    d += ` Q ${x0 + (x1 - x0) * 0.5} ${(y0 + y1) / 2 + (i % 2 ? -7 : 6)} ${x1} ${y1}`;
-  }
-  return `${d} L 2300 1320 Z`;
-})();
-
-/** A small far boat with a standing boatman poling, crossing slowly (ink silhouette, no glow). */
-const FarBoat: React.FC<{ x: number; y: number; s: number; t: number }> = ({ x, y, s, t }) => {
-  const pole = Math.sin(t * 0.045) * 6;
-  return (
-    <g transform={`translate(${x.toFixed(1)} ${(y + Math.sin(t * 0.08) * 0.8).toFixed(1)}) scale(${s})`} opacity={0.82}>
-      <path d="M -34 0 Q 0 9 34 0 L 30 -4 Q 0 2 -30 -4 Z" fill="#4a3046" stroke="#2c1a24" strokeWidth={1} />
-      <path d="M -10 -4 Q -4 -12 4 -12 Q 10 -12 12 -4 Z" fill="#5e3e50" stroke="#2c1a24" strokeWidth={0.8} />
-      <g transform={`translate(22 -4)`}>
-        <path d="M 0 0 L -1 -16 M -1 -16 L -3 -26" stroke="#2c1a24" strokeWidth={2.2} strokeLinecap="round" />
-        <circle cx={-3} cy={-29} r={3} fill="#2c1a24" />
-        <path d={`M -3 -21 L ${10 + pole} 12`} stroke="#2c1a24" strokeWidth={1.1} />
-      </g>
-      <path d="M -40 3 Q 0 7 40 3" stroke="#ffe2b0" strokeWidth={1} opacity={0.5} fill="none" />
-    </g>
-  );
-};
-
-/** Sun glitter on the water under the low sun (flickering short strokes, ordinary light). */
-const SunGlitter: React.FC<{ t: number; x: number; y0: number; y1: number; dusk: number }> = ({ t, x, y0, y1, dusk }) => (
-  <g style={{ mixBlendMode: "screen" }}>
-    {Array.from({ length: 16 }, (_, i) => {
-      const u = i / 15;
-      const y = lerp(y0, y1, u);
-      const w = lerp(40, 190, u) * (0.75 + 0.5 * hash(i * 3.1));
-      const dx = noise1(t * 0.03 + i * 1.7, 5) * 22 * (0.4 + u);
-      const op = (0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 0.11 + i * 2.3))) * (1 - 0.55 * dusk);
-      return <rect key={i} x={x - w / 2 + dx} y={y} width={w} height={2.4 + u * 2.6} rx={1.6} fill="#fff0c2" opacity={op} />;
-    })}
-  </g>
-);
+const RIVER_TREE = { x: 1830, y: ep05RiverBankEdgeY(1830) + 18, h: 1060 };
 
 /**
- * The riverbank at sunset (stand-in for riverbank_jam_back + tree_jamun_sketch), drawn inside a <GhibliStage>.
+ * The riverbank at sunset (the same Ep05RiverLife picture as the outro), drawn inside a <GhibliStage>.
  * `t` = frames since AG14 began (the outro passes 96 + its own frame, so everything flows on across the cut);
  * `dusk` 0..1 deepens the light; Balak's face is driven by `smile` / `lookX`.
  */
@@ -172,62 +110,23 @@ export const Ep05RiverbankSunset: React.FC<{ t: number; zoom: number; dusk?: num
   eyesDown = 0.25,
 }) => {
   const seat = EP05R_RIVER_SEAT;
-  const boatX = 260 + t * 0.55;
   return (
-    <>
-      <PaintedPlate href="images/ghibli_ep05/card_outro_padma_sketch.png" />
-      <GhibliLayer depth={1}>
-        <defs>
-          <clipPath id="e5r-bank">
-            <path d={BANK_PATH} />
-          </clipPath>
-          <linearGradient id="e5r-bank-dusk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f2a774" stopOpacity={0.55} />
-            <stop offset="35%" stopColor="#8a5068" stopOpacity={0.55} />
-            <stop offset="100%" stopColor="#3c2236" stopOpacity={0.8} />
-          </linearGradient>
-          <filter id="e5r-tree-dusk" x="-5%" y="-5%" width="110%" height="110%">
-            <feColorMatrix type="matrix" values="0.24 0.05 0.03 0 0.08  0.04 0.17 0.04 0 0.045  0.06 0.06 0.21 0 0.085  0 0 0 1 0" />
-          </filter>
-        </defs>
-        {/* far life: the boat crossing, the sun glitter, birds flying home */}
-        <FarBoat x={boatX} y={706} s={0.7} t={t} />
-        <SunGlitter t={t} x={1560} y0={640} y1={830} dusk={dusk} />
-        <GhibliBirdFlock f={t} lifeF={t} start={0} dur={300} from={{ x: 2050, y: 250 }} to={{ x: 250, y: 120 }} count={7} formation="v" s={0.8} loop />
-        <GhibliBirdFlock f={t} lifeF={t} start={140} dur={340} from={{ x: 2100, y: 360 }} to={{ x: 500, y: 230 }} count={4} formation="loose" s={0.6} loop />
-        {/* the near bank: painted earth in an organic cut, washed with the sunset */}
-        <g clipPath="url(#e5r-bank)">
-          <image href={staticFile("images/ghibli_ep05/grove_floor_sketch.png")} x={-340} y={820} width={2640} height={500} preserveAspectRatio="none" />
-          <rect x={-340} y={820} width={2640} height={500} fill="url(#e5r-bank-dusk)" />
-          <rect x={-340} y={820} width={2640} height={500} fill="#2a1626" opacity={0.18 + 0.22 * dusk} />
-        </g>
-        <path d={BANK_PATH.split(" L 2300 1320 Z")[0].replace("M -340 1320 L", "M")} stroke="#ffd9a6" strokeWidth={2} fill="none" opacity={0.45} />
-        <path d={BANK_PATH.split(" L 2300 1320 Z")[0].replace("M -340 1320 L", "M")} stroke="#3A2618" strokeWidth={1.2} fill="none" opacity={0.55} />
-        {/* the stand-in jam tree, backlit by the sunset */}
-        <g filter="url(#e5r-tree-dusk)">
-          <GhibliCutout file="images/ghibli_ep05/tree_jamun_sketch.png" anchor={{ width: 934, height: 883, anchorX: 0.5, anchorY: 0.98 }} x={1830} y={bankEdgeY(1830) + 18} targetHeight={1060} />
-        </g>
-        <GhibliGroundCover x={1830} y={bankEdgeY(1830) + 18} w={240} s={0.9} lifeF={t} preset="grove" litter />
-      </GhibliLayer>
-      <GhibliLayer depth={1}>
-        <GhibliCharFilterDefs f={t} />
-        <Ep05SeatedBalak
-          x={seat.x}
-          y={seat.y}
-          s={seat.s}
-          f={t}
-          lifeF={t}
-          pose="sitCross"
-          expression="serene"
-          face={{ lookX, smile, eyesDown }}
-          mouth={0}
-          talk={0}
-          glowK={0}
-          zoom={zoom}
-        />
-        <GhibliGroundCover x={seat.x - 20} y={seat.y + 8} w={170} s={0.7} lifeF={t + 40} preset="grove" litter part="front" />
-      </GhibliLayer>
-    </>
+    <RiverbankLiving f={t} lifeF={t} light="sunset" dusk={dusk} balak={seat} tree={RIVER_TREE}>
+      <Ep05SeatedBalak
+        x={seat.x}
+        y={seat.y}
+        s={seat.s}
+        f={t}
+        lifeF={t}
+        pose="sitCross"
+        expression="serene"
+        face={{ lookX, smile, eyesDown }}
+        mouth={0}
+        talk={0}
+        glowK={0}
+        zoom={zoom}
+      />
+    </RiverbankLiving>
   );
 };
 

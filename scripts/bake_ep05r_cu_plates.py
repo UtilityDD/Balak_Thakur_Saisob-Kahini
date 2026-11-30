@@ -23,8 +23,9 @@ PLATE_RECT = {"x": -240, "y": -135, "w": 2400, "h": 1350}
 FRAME_W, FRAME_H = 1920, 1080
 
 
-def head_y(foot_y: float, zoom: float) -> float:
-    return foot_y - round(148 / max(1.0, zoom * 0.55))
+def head_y(foot_y: float, drop: float = 0) -> float:
+    # World-space sit→face (this afternoon Shot 2: porch 786, cam y 640). Not zoom-scaled.
+    return foot_y - 146 + drop
 
 
 def load_json(path: Path) -> dict:
@@ -43,12 +44,12 @@ def cu_shots() -> list[dict]:
     s3x = float(s03["suren"]["x"])
     s3y = float(s03["suren"]["y"])
     return [
-        {"id": "s01_shot2_charu", "wx": charu_x + 8, "wy": head_y(charu_y, 2.7), "zoom": 2.7},
-        {"id": "s01_shot3_suren", "wx": suren_x, "wy": head_y(suren_y, 2.6), "zoom": 2.6},
-        {"id": "s01_shot6_charu_cu", "wx": charu_x + 18, "wy": head_y(charu_y, 3.0), "zoom": 3.0},
-        {"id": "s01_shot7_suren", "wx": suren_x, "wy": head_y(suren_y, 2.55), "zoom": 2.55},
-        {"id": "s03_shot18_suren", "wx": s3x + 80, "wy": head_y(s3y, 2.6), "zoom": 2.6},
-        {"id": "s03_shot21_charu", "wx": c3x + 20, "wy": head_y(c3y, 2.6), "zoom": 2.6},
+        {"id": "s01_shot2_charu", "wx": charu_x + 8, "wy": head_y(charu_y), "zoom": 2.7},
+        {"id": "s01_shot3_suren", "wx": suren_x, "wy": head_y(suren_y, 4), "zoom": 2.6},
+        {"id": "s01_shot6_charu_cu", "wx": charu_x + 18, "wy": head_y(charu_y, 10), "zoom": 3.0},
+        {"id": "s01_shot7_suren", "wx": suren_x, "wy": head_y(suren_y, -20), "zoom": 2.55},
+        {"id": "s03_shot18_suren", "wx": s3x + 80, "wy": head_y(s3y), "zoom": 2.6},
+        {"id": "s03_shot21_charu", "wx": c3x + 20, "wy": head_y(c3y), "zoom": 2.6},
     ]
 
 

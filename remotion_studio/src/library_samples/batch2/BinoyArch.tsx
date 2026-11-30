@@ -78,10 +78,10 @@ function cornerBand(s: number) {
 const MAIN_CHALA = "M 120 -442 Q 820 -486 1490 -430 L 1368 -540 Q 820 -592 236 -552 Z";
 const MAIN_FAR = "M 236 -552 Q 820 -592 1368 -540 L 1324 -574 Q 820 -628 278 -580 Z";
 const CORNER_CHALA = "M 156 -366 Q 370 -404 568 -358 L 524 -488 Q 370 -530 198 -498 Z";
-/** Right gable wall. Stops short of the palm trunk at local x 1600. */
-const SIDE_WALL = "M 1434 -32 L 1426 -400 L 1532 -366 L 1550 -10 Z";
+/** Right gable wall. A deep return so the house is not a flat front; stops short of the palm at ~1680. */
+const SIDE_WALL = "M 1434 -32 L 1426 -400 L 1618 -340 L 1648 -4 Z";
 /** Side slope past the front gable: front eave, front ridge, back ridge, back eave. */
-const SIDE_ROOF = "M 1494 -430 L 1376 -544 L 1504 -508 L 1574 -398 Z";
+const SIDE_ROOF = "M 1494 -430 L 1376 -544 L 1570 -492 L 1668 -372 Z";
 
 const mainEaveX = (t: number) => qAt(t, 120, 820, 1490);
 const mainEaveY = (t: number) => qAt(t, -442, -486, -430);
@@ -284,28 +284,28 @@ export const BinoyHouseArch: React.FC<{ x?: number; y?: number; f?: number }> = 
       {/* right side wall: a lit return past the front, with its own thatch slope */}
       <path d={SIDE_WALL} fill="#d2ae78" />
       <g clipPath={`url(#${uid}-side)`}>
-        <MudMottle x={1426} y={-400} w={140} h={400} seed={41} />
-        <path d="M 1426 -400 L 1532 -366 L 1540 -328 L 1428 -360 Z" fill="#2a1608" opacity={0.32} />
-        <path d="M 1434 -214 L 1542 -192" stroke="#9c7c42" strokeWidth={7} opacity={0.85} strokeLinecap="round" />
-        <path d="M 1436 -118 L 1546 -100" stroke="#a88848" strokeWidth={5.5} opacity={0.6} strokeLinecap="round" />
+        <MudMottle x={1426} y={-400} w={240} h={410} seed={41} />
+        <path d="M 1426 -400 L 1618 -340 L 1626 -300 L 1428 -360 Z" fill="#2a1608" opacity={0.3} />
+        <path d="M 1440 -214 L 1600 -178" stroke="#9c7c42" strokeWidth={7} opacity={0.85} strokeLinecap="round" />
+        <path d="M 1442 -118 L 1608 -88" stroke="#a88848" strokeWidth={5.5} opacity={0.6} strokeLinecap="round" />
       </g>
-      <path d="M 1474 -286 L 1522 -276 L 1526 -230 L 1476 -240 Z" fill="#2c1c10" />
-      <path d="M 1470 -292 L 1526 -280 L 1526 -284 L 1470 -296 Z" fill="#6b4528" />
-      <path d="M 1474 -240 L 1526 -230 L 1526 -226 L 1474 -236 Z" fill="#6b4528" />
+      <path d="M 1500 -286 L 1578 -268 L 1584 -214 L 1504 -232 Z" fill="#2c1c10" />
+      <path d="M 1496 -292 L 1582 -272 L 1582 -276 L 1496 -296 Z" fill="#6b4528" />
+      <path d="M 1500 -232 L 1584 -214 L 1584 -210 L 1500 -228 Z" fill="#6b4528" />
       {[0, 1, 2].map((i) => (
         <line
           key={`sb${i}`}
-          x1={1484 + i * 14}
-          y1={-282 + i}
-          x2={1486 + i * 14}
-          y2={-236 + i}
+          x1={1512 + i * 18}
+          y1={-278 + i}
+          x2={1516 + i * 18}
+          y2={-226 + i * 2}
           stroke="#c6a056"
           strokeWidth={3.2}
           strokeLinecap="round"
         />
       ))}
-      <path d="M 1434 -32 L 1562 -8 L 1568 2 L 1446 6 Z" fill="#c4a06a" />
-      <path d="M 1434 -32 L 1562 -8 L 1554 -2 L 1438 -24 Z" fill="#8a6240" opacity={0.35} />
+      <path d="M 1434 -32 L 1656 -2 L 1664 8 L 1446 6 Z" fill="#c4a06a" />
+      <path d="M 1434 -32 L 1656 -2 L 1646 4 L 1438 -24 Z" fill="#8a6240" opacity={0.35} />
 
       {posts.slice(2).map((p) => (
         <path
@@ -559,7 +559,7 @@ export const BinoyHouseArch: React.FC<{ x?: number; y?: number; f?: number }> = 
         />
       ))}
       {/* side slope, drawn after the front gable so the return stays visible */}
-      <path d="M 1426 -400 L 1496 -434 L 1572 -400 L 1532 -366 Z" fill="#241408" opacity={0.42} />
+      <path d="M 1426 -400 L 1496 -434 L 1620 -382 L 1618 -340 Z" fill="#241408" opacity={0.42} />
       <path d={SIDE_ROOF} fill={`url(#${uid}-thatch)`} />
       <g clipPath={`url(#${uid}-side-roof)`}>
         <path d={SIDE_ROOF} fill={`url(#${uid}-khor)`} opacity={0.55} />
@@ -568,8 +568,8 @@ export const BinoyHouseArch: React.FC<{ x?: number; y?: number; f?: number }> = 
           const wob = noise2D("bn-side", c, 0.5) * 3;
           const x0 = lerp(1494, 1376, s);
           const y0 = lerp(-430, -544, s) + wob;
-          const x1 = lerp(1574, 1504, s);
-          const y1 = lerp(-398, -508, s) + wob * 0.6;
+          const x1 = lerp(1668, 1570, s);
+          const y1 = lerp(-372, -492, s) + wob * 0.6;
           return (
             <g key={`scourse${c}`}>
               <line x1={x0} y1={y0} x2={x1} y2={y1} stroke="#3f2810" strokeWidth={5} opacity={0.75} strokeLinecap="round" />
@@ -578,11 +578,11 @@ export const BinoyHouseArch: React.FC<{ x?: number; y?: number; f?: number }> = 
           );
         })}
       </g>
-      <path d="M 1494 -430 L 1574 -398" stroke="#e6c676" strokeWidth={3.2} opacity={0.75} strokeLinecap="round" />
+      <path d="M 1494 -430 L 1668 -372" stroke="#e6c676" strokeWidth={3.2} opacity={0.75} strokeLinecap="round" />
       {Array.from({ length: 9 }, (_, i) => {
         const t = (i + 0.35) / 9;
-        const px = lerp(1504, 1566, t) + noise2D("bn-sfringe", i, 0.2) * 2;
-        const py = lerp(-426, -400, t);
+        const px = lerp(1504, 1640, t) + noise2D("bn-sfringe", i, 0.2) * 2;
+        const py = lerp(-426, -380, t);
         return (
           <line
             key={`sfr${i}`}

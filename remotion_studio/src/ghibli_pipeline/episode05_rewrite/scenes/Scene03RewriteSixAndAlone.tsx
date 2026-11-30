@@ -1,28 +1,25 @@
 import React from "react";
 import { AbsoluteFill, staticFile, useCurrentFrame } from "remotion";
-import { clamp, EASE, lerp, noise1, track } from "../../../cinematic/core/anim";
+import { clamp, EASE, hash, lerp, noise1 } from "../../../cinematic/core/anim";
 import type { Cam } from "../../../cinematic/core/Stage";
+import type { HandShape } from "../../../cinematic/rig/Hand";
 import { GESTURES6, type Pose, headShake, throwUpPulse, walkPose, walkTravel, type WalkOpts } from "../../../cinematic/rig/Puppet";
-import { Hen, kolshiWalkPose, makeKolshiProp } from "../../../cinematic/life/VillageLife";
+import { Hen, kolshiWalkPose, makeKolshiProp, Sparrow } from "../../../cinematic/life/VillageLife";
 import { sighCurve } from "../../../episode03/rig/SeatedChild";
 import type { StandingChildProps } from "../../../episode05/rig/StandingChild";
-import { GhibliAtmosphericHaze, GhibliCharFilterDefs, GhibliCutout, GhibliGrade, GhibliLayer, GhibliPreload, GhibliStage } from "../../GhibliStage";
-import { GhibliBirdFlock, GhibliCloudShadows, GhibliDappledLight, GhibliGroundCover } from "../../core/GhibliLifeKit";
-import { zoomProportionalDof } from "../../core/ghibliMotion";
-import { PondKingfisher } from "../../episode04/Ep04PondLife";
+import { ContactShadow, GhibliAtmosphericHaze, GhibliCharFilterDefs, GhibliCutout, GhibliGrade, GhibliJabaBlossom, GhibliLayer, GhibliPreload, GhibliStage } from "../../GhibliStage";
+import { GhibliBirdFlock, GhibliCloudShadows, GhibliDappledLight, GhibliGroundCover, GhibliSunRays } from "../../core/GhibliLifeKit";
+import { PondBankGroundCover, type PondCoverPatch, PondButterflies, PondKingfisher } from "../../episode04/Ep04PondLife";
 import { mouthFromRms } from "../../episode04/Ep04GhibliShared";
-import {
-  GhibliKachariBackdrop,
-  GhibliKachariFloorLayer,
-  GhibliKachariForegroundAndGrade,
-  KACHARI,
-  KACHARI_BG,
-  kachariKeepInSet,
-} from "../../episode05/GhibliKachariSet";
+import { GHIBLI_ANCHORS as A3 } from "../../episode03/plateAnchors";
+import { GHIBLI_ANCHORS as A4 } from "../../episode04/plateAnchors";
+import { GHIBLI_ANCHORS as A5 } from "../../episode05/plateAnchors";
+import { GHIBLI_ANCHORS as A6 } from "../../episode06/plateAnchors";
 import { EP05R_CAST, EP05R_LIGHT, EP05R_SCALE, Ep05Person, Ep05SeatedBalak, Ep05StandingBalak } from "../Ep05RewriteCast";
 import { Ep05MangoLeaf } from "../Ep05RewriteProps";
 import { useS03YardMarks } from "../layoutMarks";
-import { ep05rPhraseLocal } from "../subtitles";
+import { EP05_RIVER_FILES, RiverbankLiving } from "../Ep05RiverLife";
+import { ep05rCueLocal, ep05rPhraseLocal } from "../subtitles";
 import { camAt, CuDetailScreen, cuDetailActive, frameOn, PaintedPlate, PLATE_RECT, plateKeep, ramp, roleMouth, type Shot, shotAt, SkeletonTag, span, WarmWash } from "./RewriteKit";
 
 /**
@@ -51,9 +48,8 @@ import { camAt, CuDetailScreen, cuDetailActive, frameOn, PaintedPlate, PLATE_REC
  *         (The blueprint's 30 f dissolve to the grove at the scene end belongs in Episode05Rewrite.tsx DISSOLVE_INTO.)
  *
  * STAND-INS (no new paintings yet): yard = ghibli_ep06/ujanchar_veranda_back; lane = ghibli_ep06/village_lane_back;
- * (a) the Ghibli kachari grove set; (b) ghibli_ep06/village_field_edge_back + the ep06 banyan cut-out standing in for the
- * debdaru; (c) ghibli_ep05/card_outro_padma_sketch re-graded from sunset to afternoon (colour matrix) + grove floor strip
- * + the ep05 mango cut-out standing in for the jam tree.
+ * (a) the Ghibli kachari grove set; (b) ghibli_ep06/village_field_edge_back + the debdaru on a paddy bund;
+ * (c) Ep05RiverLife on the Padma plate (afternoon), the jamun, পানকৌড়ি and রাজহাঁস.
  * CLOCKS: no pause falls inside a voice clip here (P5 and P6 follow their lines), so the story clock is the local frame
  * and life runs on the same frame.
  */
@@ -72,17 +68,42 @@ const BALAK_STAND_S = EP05R_SCALE.standingBalak.s * K_VER;
 // on the open lane floor right of the gate (the gate leaf and the near fence cover x < 1170 down to y 1125)
 const K_LANE = 0.7;
 const LANE = { x0: 1560, y: 1040 };
-const GROVE_SEAT = { x: 1240, y: 914, s: EP05R_SCALE.seatedBalak.s * 0.85 };
 
 /* ---------------- quiet places ---------------- */
+// (a) the grove: banana clumps in three depth rows on one receding grass floor (horizon about y 520, px per metre
+// grows about 0.5 per px of depth below it), Balak seated in the clearing between the rows
+const GROVE_SEAT = { x: 990, y: 900, s: EP05R_SCALE.seatedBalak.s * 1.0 };
+// (b) the field's end: a grass bund (আল) across the right of the paddy, the debdaru on it at the bund's scale
 const DEBDARU = { width: 321, height: 1014, anchorX: 0.5, anchorY: 0.99 };
-const JAMUN = { width: 934, height: 883, anchorX: 0.5, anchorY: 0.98 };
-const FIELD_TREE = { x: 1360, y: 900, h: 980 };
-const FIELD_SEAT = { x: 1236, y: 842, s: EP05R_SCALE.seatedBalak.s * 0.52 };
+const BUND = { x0: 860, x1: 2200, y: 848 };
+const FIELD_TREE = { x: 1590, y: 856, h: 1180 };
+const FIELD_SEAT = { x: 1430, y: 852, s: EP05R_SCALE.seatedBalak.s * 0.56 };
 const RIVER_TREE = { x: 1610, y: 912, h: 860 };
 const RIVER_SEAT = { x: 1400, y: 912, s: EP05R_SCALE.seatedBalak.s * 0.8 };
 const KF_PERCH = { x: 560, y: 792 };
 const KF_TARGET = { x: 470, y: 838 };
+
+const IMG = {
+  tulsi: "images/ghibli_ep04/tulsi_mancha_ep04_sketch.png",
+  jaba: "images/ghibli_ep03/tree_jaba_sketch.png",
+  jhumko: "images/ghibli_ep03/tree_jhumko_sketch.png",
+  banana: "images/ghibli_ep05/banana_clump_sketch.png",
+  bananaWide: "images/ghibli_ep04/banana_clump_pond_sketch.png",
+  kolshi: "images/ghibli_ep06/prop_clay_kolshi.png",
+  fence: "images/ghibli_ep05/prop_bamboo_fence.png",
+  sky: "images/ghibli_ep05/sky_grove_afternoon.png",
+  farTrees: "images/ghibli_ep05/far_trees_sketch.png",
+  groveFloor: "images/ghibli_ep05/grove_floor_sketch.png",
+} as const;
+const ANCH = {
+  tulsi: A4.tulsi_mancha_ep04_sketch,
+  jaba: A3.tree_jaba_sketch,
+  jhumko: A3.tree_jhumko_sketch,
+  banana: A5.banana_clump_sketch,
+  bananaWide: A4.banana_clump_pond_sketch,
+  kolshi: A6.prop_clay_kolshi,
+  fence: A5.prop_bamboo_fence,
+};
 
 const PRELOAD = [
   "images/ghibli_ep06/ujanchar_veranda_back.png",
@@ -91,10 +112,10 @@ const PRELOAD = [
   "images/ghibli_ep05/tree_debdaru_sketch.png",
   "images/ghibli_ep05/tree_jamun_sketch.png",
   "images/ghibli_ep06/prop_brass_thali.png",
-  "images/ghibli_ep05/card_outro_padma_sketch.png",
-  "images/ghibli_ep05/grove_floor_sketch.png",
+  ...EP05_RIVER_FILES,
   "images/ghibli_ep05r/cu/s03_shot18_suren.png",
   "images/ghibli_ep05r/cu/s03_shot21_charu.png",
+  ...Object.values(IMG),
 ] as const;
 
 const S03_CU_DETAILS: Array<{ match: (name: string) => boolean; href: string; zoom: number }> = [
@@ -181,11 +202,11 @@ const walkDrive = (w: ChildWalk, fr: number): StandingChildProps["legDrive"] => 
 /* Small life pieces drawn here (no shared file edited)                                                              */
 /* ================================================================================================================ */
 
-/** Washing on a line between the veranda's end post and off frame right: a gamchha and a dhoti that stir. */
+/** Washing on a line from the veranda's end post to a bamboo off frame right: a checked gamchha, a dhoti and a towel that stir. */
 const WashingLine: React.FC<{ lf: number }> = ({ lf }) => {
-  const a = { x: 1020, y: 530 };
-  const b = { x: 1320, y: 522 };
-  const sag = 34;
+  const a = { x: 1588, y: 596 };
+  const b = { x: 2140, y: 578 };
+  const sag = 30;
   const yAt = (x: number) => {
     const u = (x - a.x) / (b.x - a.x);
     return lerp(a.y, b.y, u) + sag * 4 * u * (1 - u);
@@ -250,35 +271,6 @@ const ChilBird: React.FC<{ lf: number; cx: number; cy: number; rx: number; ry: n
   );
 };
 
-/** A country boat with a patched sail, far off on the river, drifting. */
-const SailBoat: React.FC<{ x: number; y: number; s?: number; lf: number }> = ({ x, y, s = 1, lf }) => {
-  const bob = Math.sin(lf * 0.08) * 0.8;
-  return (
-    <g transform={`translate(${x.toFixed(1)} ${(y + bob).toFixed(2)}) scale(${s})`}>
-      <path d="M -30 0 Q 0 9 30 0 L 25 -4 L -25 -4 Z" fill="#4c3626" stroke="#2a1a10" strokeWidth={0.8} />
-      <path d="M -2 -4 L -2 -46" stroke="#3a2618" strokeWidth={1.4} />
-      <path d="M -1 -44 Q 18 -30 20 -6 L -1 -6 Z" fill="#efe1c2" stroke="#3a2618" strokeWidth={0.9} />
-      <path d="M 4 -32 L 14 -30 M 3 -20 L 18 -18" stroke="#c8a77a" strokeWidth={0.8} opacity={0.8} />
-      <path d="M -34 2 Q 0 7 34 2" stroke="#fff6e0" strokeWidth={1} opacity={0.5} fill="none" />
-    </g>
-  );
-};
-
-/** Short drifting sun glints on the water (cheap strokes, life clock). */
-const RiverGlints: React.FC<{ lf: number; x0: number; x1: number; y0: number; y1: number; n?: number }> = ({ lf, x0, x1, y0, y1, n = 26 }) => (
-  <g>
-    {Array.from({ length: n }, (_, i) => {
-      const h1 = (Math.sin(i * 91.7) + 1) / 2;
-      const h2 = (Math.sin(i * 37.3 + 2) + 1) / 2;
-      const y = lerp(y0, y1, h2 * h2);
-      const persp = lerp(0.5, 1.4, (y - y0) / Math.max(1, y1 - y0));
-      const x = x0 + ((h1 * (x1 - x0) + lf * 0.25 * persp) % (x1 - x0));
-      const tw = Math.max(0, Math.sin(lf * 0.09 + i * 1.7));
-      return <path key={i} d={`M ${x.toFixed(1)} ${y.toFixed(1)} l ${(14 * persp).toFixed(1)} 0`} stroke="#fff4d6" strokeWidth={1.6 * persp} strokeLinecap="round" opacity={0.55 * tw} />;
-    })}
-  </g>
-);
-
 /** A few fallen jamun (dark purple berries) on the bank. */
 const FallenJamun: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -303,6 +295,411 @@ const LongShadow: React.FC<{ x: number; y: number; h: number; step: number }> = 
       d={`M ${x - 10} ${y} Q ${x + h * 0.9} ${y + 4 + step} ${x + h * 1.9} ${y + 10} Q ${x + h * 2.05} ${y + 16} ${x + h * 1.85} ${y + 19} Q ${x + h * 0.9} ${y + 16} ${x + 6} ${y + 6} Z`}
       fill="#3b2a1c"
     />
+  </g>
+);
+
+/* ================================================================================================================ */
+/* Bengal homestead life (fine-tune pass): watercolour fills, thin warm ink, no hard black outlines                  */
+/* ================================================================================================================ */
+
+const INK = "#3A2618";
+const sstep = (t: number) => {
+  const u = clamp(t);
+  return u * u * (3 - 2 * u);
+};
+const r1 = (v: number) => Math.round(v * 10) / 10;
+
+/** Wind sway angle (deg) for a plant rooted at its base: slow gusts plus a light flutter, life clock. */
+const swayDeg = (lf: number, seed: number, amp: number) => amp * (0.7 * noise1(lf * 0.016, seed) + 0.3 * Math.sin(lf * 0.047 + seed * 1.7));
+
+/** A painted cut-out rooted at (x, y) that sways gently about its base. */
+const SwayCutout: React.FC<{
+  file: string;
+  anchor: { width: number; height: number; anchorX: number; anchorY: number };
+  x: number;
+  y: number;
+  h: number;
+  lf: number;
+  seed: number;
+  amp?: number;
+  filter?: string;
+  flip?: boolean;
+  opacity?: number;
+}> = ({ file, anchor, x, y, h, lf, seed, amp = 0.6, filter, flip, opacity }) => (
+  <g transform={`rotate(${r1(swayDeg(lf, seed, amp) * 10) / 10} ${x} ${y})${flip ? ` translate(${2 * x} 0) scale(-1 1)` : ""}`} filter={filter}>
+    <GhibliCutout file={file} anchor={anchor} x={x} y={y} targetHeight={h} opacity={opacity} />
+  </g>
+);
+
+/** Grass verge along a receding polyline: [x, y, scale] points, filled tufts, ferns and small weeds in flower. */
+const Verge: React.FC<{ pts: Array<[number, number, number]>; lf: number; seed: number; ferns?: number; flowers?: number; shadows?: boolean }> = ({
+  pts,
+  lf,
+  seed,
+  ferns = 1,
+  flowers = 2,
+  shadows = false,
+}) => {
+  const patches: PondCoverPatch[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [ax, ay, as] = pts[i];
+    const [bx, by, bs] = pts[i + 1];
+    const len = Math.hypot(bx - ax, by - ay);
+    const n = Math.max(1, Math.round(len / (78 * (as + bs) * 0.5)));
+    for (let k = 0; k < n; k++) {
+      const u = (k + 0.5) / n;
+      const s = lerp(as, bs, u);
+      patches.push({ x: lerp(ax, bx, u), y: lerp(ay, by, u), w: 96 * s, s, ferns: hash(seed + i * 9 + k) > 0.55 ? ferns : 0, flowers, seed: seed + i * 31 + k * 7 });
+    }
+  }
+  return <PondBankGroundCover patches={patches} lifeF={lf} shadows={shadows} />;
+};
+
+/** A soft green carpet (blurred watercolour wash) laid on bare earth under a verge, so dry ground greens over. */
+const GreenWash: React.FC<{ id: string; pts: Array<[number, number]>; color?: string; opacity?: number; blur?: number }> = ({ id, pts, color = "#7d9a46", opacity = 0.5, blur = 14 }) => (
+  <g>
+    <defs>
+      <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation={blur} />
+      </filter>
+    </defs>
+    <path d={`M ${pts.map(([x, y]) => `${x} ${y}`).join(" L ")} Z`} fill={color} opacity={opacity} filter={`url(#${id})`} />
+  </g>
+);
+
+/** Marigolds (গাঁদা): bushy feathery plants with orange and yellow pompoms, each plant swaying on its own. */
+const Marigolds: React.FC<{ x: number; y: number; w: number; s?: number; lf: number; seed?: number; n?: number }> = ({ x, y, w, s = 1, lf, seed = 3, n = 5 }) => (
+  <g>
+    {Array.from({ length: n }, (_, i) => {
+      const h1 = hash(seed * 3.1 + i * 7.7);
+      const h2 = hash(seed * 1.3 + i * 4.9);
+      const px = x - w / 2 + ((i + 0.5) / n) * w + (h1 - 0.5) * 14 * s;
+      const py = y + (h2 - 0.5) * 6 * s;
+      const H = (34 + h1 * 22) * s;
+      const rot = 2.2 * Math.sin(lf * 0.05 + i * 1.9 + seed) + 1.2 * noise1(lf * 0.02, seed + i);
+      const blooms = 2 + Math.round(h2 * 2);
+      return (
+        <g key={i} transform={`rotate(${r1(rot)} ${r1(px)} ${r1(py)})`}>
+          <ellipse cx={px} cy={py + 1} rx={16 * s} ry={3.5 * s} fill="#2f3a1c" opacity={0.22} />
+          {/* feathery leaves */}
+          {Array.from({ length: 9 }, (_, k) => {
+            const a = -Math.PI / 2 + (k - 4) * 0.33 + (hash(i * 3 + k) - 0.5) * 0.3;
+            const L = H * (0.45 + 0.35 * hash(k * 5.3 + i));
+            const ex = px + Math.cos(a) * L * 0.55;
+            const ey = py + Math.sin(a) * L * 0.75;
+            return (
+              <ellipse
+                key={k}
+                cx={r1(ex)}
+                cy={r1(ey)}
+                rx={r1(3.2 * s)}
+                ry={r1(L * 0.32)}
+                fill={["#3f6128", "#4d7230", "#5d833a"][k % 3]}
+                transform={`rotate(${r1((a * 180) / Math.PI + 90)} ${r1(ex)} ${r1(ey)})`}
+                opacity={0.95}
+              />
+            );
+          })}
+          {Array.from({ length: blooms }, (_, k) => {
+            const bx = px + (k - (blooms - 1) / 2) * 9 * s + (hash(i * 7 + k) - 0.5) * 4 * s;
+            const by = py - H * (0.82 + 0.18 * hash(k * 2.3 + i));
+            const r = (5.2 + 2 * hash(i + k * 11)) * s;
+            const orange = hash(seed + i * 2 + k) > 0.45;
+            const c1 = orange ? "#ec8418" : "#f4b41e";
+            const c2 = orange ? "#c95f12" : "#d98a14";
+            return (
+              <g key={`b${k}`}>
+                <path d={`M ${r1(px)} ${r1(py - H * 0.3)} Q ${r1((px + bx) / 2)} ${r1(by + H * 0.25)} ${r1(bx)} ${r1(by)}`} stroke="#4a6a2c" strokeWidth={1.1 * s} fill="none" />
+                {Array.from({ length: 9 }, (_, q) => {
+                  const a = (q / 9) * Math.PI * 2;
+                  return <circle key={q} cx={r1(bx + Math.cos(a) * r * 0.62)} cy={r1(by + Math.sin(a) * r * 0.5)} r={r1(r * 0.48)} fill={c1} stroke={INK} strokeWidth={0.35} strokeOpacity={0.45} />;
+                })}
+                <circle cx={bx} cy={by} r={r * 0.62} fill={c1} />
+                <circle cx={bx} cy={by - r * 0.1} r={r * 0.34} fill={c2} opacity={0.8} />
+              </g>
+            );
+          })}
+        </g>
+      );
+    })}
+  </g>
+);
+
+/** A flowering creeper along a fence rail: a vine through the points, heart leaves, flowers (blue অপরাজিতা or red জবা-buds). */
+const FlowerCreeper: React.FC<{ pts: Array<[number, number]>; s?: number; lf: number; seed?: number; kind?: "aparajita" | "jaba" }> = ({ pts, s = 1, lf, seed = 5, kind = "aparajita" }) => {
+  const d = pts.map(([x, y], i) => (i === 0 ? `M ${x} ${y}` : `Q ${(pts[i - 1][0] + x) / 2} ${(pts[i - 1][1] + y) / 2 + 7 * s * (i % 2 ? 1 : -1)} ${x} ${y}`)).join(" ");
+  const nodes: Array<{ x: number; y: number; k: number }> = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [ax, ay] = pts[i];
+    const [bx, by] = pts[i + 1];
+    const n = Math.max(2, Math.round(Math.hypot(bx - ax, by - ay) / (13 * s)));
+    for (let k = 0; k < n; k++) nodes.push({ x: lerp(ax, bx, k / n), y: lerp(ay, by, k / n), k: nodes.length });
+  }
+  return (
+    <g>
+      <path d={d} stroke="#4c6a2e" strokeWidth={1.6 * s} fill="none" strokeLinecap="round" />
+      {nodes.map(({ x, y, k }) => {
+        const h = hash(seed * 2.7 + k * 3.3);
+        const side = k % 2 ? 1 : -1;
+        const sw = 6 * Math.sin(lf * 0.05 + k * 0.7) * s;
+        const hang = h > 0.78;
+        const lx = x + (hang ? sw * 0.5 : 0);
+        const ly = y + side * 6 * s + (hang ? 16 * s : 0);
+        const rot = side * 35 + sw * 2;
+        return (
+          <g key={k}>
+            {hang && <path d={`M ${r1(x)} ${r1(y)} Q ${r1(x + sw)} ${r1(y + 9 * s)} ${r1(lx)} ${r1(ly)}`} stroke="#557532" strokeWidth={1 * s} fill="none" />}
+            <path
+              d={`M 0 0 C ${-5 * s} ${-4 * s} ${-7 * s} ${4 * s} 0 ${9 * s} C ${7 * s} ${4 * s} ${5 * s} ${-4 * s} 0 0 Z`}
+              transform={`translate(${r1(lx)} ${r1(ly)}) rotate(${r1(rot)})`}
+              fill={["#4f7a32", "#5e8a3a", "#6c9744"][k % 3]}
+              stroke={INK}
+              strokeWidth={0.3}
+              strokeOpacity={0.4}
+            />
+            {h > 0.6 &&
+              (kind === "aparajita" ? (
+                <g transform={`translate(${r1(lx + 4 * s)} ${r1(ly - 3 * s)}) rotate(${r1(h * 60 - 30)})`}>
+                  <path d={`M 0 0 C ${-6 * s} ${-2 * s} ${-6 * s} ${-9 * s} 0 ${-9 * s} C ${6 * s} ${-9 * s} ${6 * s} ${-2 * s} 0 0 Z`} fill="#2d3f9a" stroke={INK} strokeWidth={0.35} strokeOpacity={0.5} />
+                  <ellipse cx={0} cy={-3.2 * s} rx={2 * s} ry={2.6 * s} fill="#f4f1e6" />
+                  <circle cx={0} cy={-2.6 * s} r={0.9 * s} fill="#e9c24a" />
+                </g>
+              ) : (
+                <GhibliJabaBlossom x={lx + 4 * s} y={ly - 2 * s} r={5.5 * s} rot={h * 90} />
+              ))}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Common myna (শালিক): walks a little, stops, pecks; brown body, black head, yellow bill and eye patch, white wing flash. */
+const Myna: React.FC<{ x: number; y: number; s?: number; lf: number; seed?: number; range?: number }> = ({ x, y, s = 1, lf, seed = 1, range = 40 }) => {
+  const P = 120 + seed * 9;
+  const T = lf + seed * 37;
+  const cyc = Math.floor(T / P);
+  const t = T - cyc * P;
+  const walkU = clamp(t / 46);
+  const off = cyc % 2 === 0 ? range * sstep(walkU) : range * (1 - sstep(walkU));
+  const face = cyc % 2 === 0 ? 1 : -1;
+  const walking = t < 46;
+  const bob = walking ? Math.abs(Math.sin(t * 0.55)) * 1.6 : 0;
+  const peck = t > 58 && t < 100 ? Math.pow(Math.max(0, Math.sin((t - 58) * 0.36)), 3) : 0;
+  const legA = walking ? Math.sin(t * 0.55) * 3 : 0;
+  const k = s;
+  return (
+    <g transform={`translate(${r1(x + off * k)} ${r1(y)}) scale(${r1(face * k * 100) / 100} ${k})`}>
+      <ellipse cx={0} cy={0.5} rx={13} ry={2.6} fill="#2a2016" opacity={0.25} />
+      <path d={`M -2 -10 L ${-3 + legA} 0 M 3 -10 L ${4 - legA} 0`} stroke="#d9a93a" strokeWidth={1.6} strokeLinecap="round" />
+      <g transform={`translate(0 ${-bob}) rotate(${12 * peck} 4 -14)`}>
+        <path d="M -12 -16 L -25 -12 L -24 -18 Z" fill="#3a2a1e" />
+        <ellipse cx={0} cy={-17} rx={14} ry={9} fill="#7b5336" stroke={INK} strokeWidth={0.5} strokeOpacity={0.5} />
+        <path d="M -10 -19 Q 0 -25 9 -18 Q 1 -14 -10 -15 Z" fill="#5a3b26" />
+        <ellipse cx={-5} cy={-16.5} rx={3.4} ry={1.5} fill="#f2ede0" />
+        <g transform={`rotate(${38 * peck} 9 -21)`}>
+          <circle cx={11} cy={-25} r={6.4} fill="#1f1812" />
+          <ellipse cx={13.2} cy={-25} rx={2.8} ry={2.1} fill="#e8b93a" />
+          <circle cx={13.6} cy={-25.2} r={0.9} fill="#1a120c" />
+          <path d="M 16.5 -26 L 23 -24 L 16.5 -22.6 Z" fill="#efc23c" stroke={INK} strokeWidth={0.3} />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+/** Oriental magpie-robin (দোয়েল) on a perch: the cocked tail flicks up and sinks back, the head turns, now and then a song. */
+const Doel: React.FC<{ x: number; y: number; s?: number; lf: number; seed?: number }> = ({ x, y, s = 1, lf, seed = 2 }) => {
+  const T = lf + seed * 53;
+  const pf = 64 + seed * 5;
+  const tf = (T % pf) / pf;
+  const cock = tf < 0.08 ? sstep(tf / 0.08) : 1 - sstep((tf - 0.08) / 0.5);
+  const turnSeg = Math.floor(T / 150);
+  const face = hash(turnSeg + seed) > 0.5 ? 1 : -1;
+  const turnU = clamp(((T % 150) - 0) / 6);
+  const prevFace = hash(turnSeg - 1 + seed) > 0.5 ? 1 : -1;
+  const fx = prevFace === face ? face : lerp(prevFace, face, sstep(turnU));
+  const sing = Math.max(0, Math.sin(T * 0.05)) > 0.93 ? Math.abs(Math.sin(T * 0.9)) : 0;
+  const tailA = 30 + 38 * cock;
+  const bob = 1.2 * cock;
+  return (
+    <g transform={`translate(${r1(x)} ${r1(y)}) scale(${r1(Math.max(0.15, Math.abs(fx)) * Math.sign(fx || 1) * s * 100) / 100} ${s})`}>
+      <path d="M -2 -6 L -2 0 M 2 -6 L 3 0" stroke="#4a4038" strokeWidth={1.2} />
+      <g transform={`translate(0 ${-bob})`}>
+        <g transform={`rotate(${r1(tailA)} -6 -10.5)`}>
+          <path d="M -6 -12.2 L -26 -13.6 Q -27.5 -11.5 -26 -9.4 L -6 -8.8 Z" fill="#191717" />
+          <path d="M -26 -9.6 L -9 -8.9" stroke="#f1efe8" strokeWidth={1.1} opacity={0.9} />
+        </g>
+        <ellipse cx={0} cy={-11} rx={10} ry={6.5} fill="#1d1b1b" transform="rotate(-18 0 -11)" />
+        <path d="M -6 -9 Q 1 -3 9 -9 Q 4 -6 -6 -8 Z" fill="#f4f2ec" />
+        <path d="M -7 -13 L 4 -12.5" stroke="#f1efe8" strokeWidth={1.6} strokeLinecap="round" />
+        <circle cx={8} cy={-17.5} r={4.8} fill="#1d1b1b" />
+        <circle cx={9.6} cy={-18.4} r={0.8} fill="#eae4d4" opacity={0.8} />
+        <path d={`M 12 -18.5 L 17 ${-18 - sing * 1.2} M 12 -17.4 L 16.6 ${-16.8 + sing * 1.4}`} stroke="#141212" strokeWidth={1.1} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+
+/** A white egret (বক) standing in the paddy: slow steps, a long still watch, a quick neck strike now and then. */
+const Egret: React.FC<{ x: number; y: number; s?: number; lf: number; seed?: number; flip?: boolean }> = ({ x, y, s = 1, lf, seed = 1, flip }) => {
+  const T = lf + seed * 71;
+  const P = 170 + seed * 23;
+  const cyc = Math.floor(T / P);
+  const t = T - cyc * P;
+  const stepU = clamp((t - 20) / 26);
+  const walkX = (cyc + sstep(stepU)) * 12;
+  const legLift = Math.sin(Math.PI * stepU) * 9;
+  const strike = t > 110 && t < 132 ? Math.sin(Math.PI * ((t - 110) / 22)) : 0;
+  const look = 0.3 * noise1(T * 0.01, seed);
+  const hx = lerp(20 + look * 6, 46, strike);
+  const hy = lerp(-124, -60, strike);
+  // slow forward wade (about 12 px a step every 7 s): over a whole scene it stays within a few steps of (x, y)
+  const face = flip ? -1 : 1;
+  const xx = x + face * (walkX - 60) * s;
+  return (
+    <g transform={`translate(${r1(xx)} ${r1(y)}) scale(${face * s} ${s})`}>
+      <path d={`M -3 -56 L -4 0 M 4 -56 L ${6 + legLift * 0.4} ${-legLift}`} stroke="#2a2420" strokeWidth={2.4} strokeLinecap="round" />
+      <ellipse cx={0} cy={-68} rx={23} ry={13} fill="#f6f4ec" stroke="#6a6458" strokeWidth={0.7} strokeOpacity={0.6} transform="rotate(-14 0 -68)" />
+      <path d="M -20 -62 Q -6 -56 14 -64" stroke="#cfcabc" strokeWidth={2} fill="none" opacity={0.7} />
+      <path d={`M 14 -76 C ${lerp(32, 40, strike)} ${lerp(-92, -70, strike)} ${lerp(2, 30, strike)} ${lerp(-106, -64, strike)} ${hx - 2} ${hy + 2}`} stroke="#f6f4ec" strokeWidth={7} fill="none" strokeLinecap="round" />
+      <path d={`M 14 -76 C ${lerp(32, 40, strike)} ${lerp(-92, -70, strike)} ${lerp(2, 30, strike)} ${lerp(-106, -64, strike)} ${hx - 2} ${hy + 2}`} stroke="#8a8478" strokeWidth={0.6} fill="none" opacity={0.5} transform="translate(3 1)" />
+      <ellipse cx={hx} cy={hy} rx={7.5} ry={5.2} fill="#f8f6ee" transform={`rotate(${r1(60 * strike)} ${r1(hx)} ${r1(hy)})`} />
+      <circle cx={hx + 2} cy={hy - 1} r={1} fill="#2a1a10" />
+      <path d={`M ${hx + 5} ${hy} L ${hx + 5 + lerp(18, 6, strike)} ${hy + lerp(3, 17, strike)}`} stroke="#e7b737" strokeWidth={3} strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** Egrets flying in a loose line, slow deep wing beats, neck tucked, legs trailing (crosses `from` to `to`, looped). */
+const EgretsFlying: React.FC<{ lf: number; from: { x: number; y: number }; to: { x: number; y: number }; period: number; phase?: number; count?: number; s?: number }> = ({
+  lf,
+  from,
+  to,
+  period,
+  phase = 0,
+  count = 3,
+  s = 1,
+}) => {
+  const u = (((lf + phase) % period) + period) % period / period;
+  const fade = sstep(u / 0.08) * (1 - sstep((u - 0.92) / 0.08));
+  const dir = to.x < from.x ? -1 : 1;
+  return (
+    <g opacity={fade}>
+      {Array.from({ length: count }, (_, i) => {
+        const lag = i * 0.035;
+        const v = clamp(u - lag);
+        const px = lerp(from.x, to.x, v) + i * 34 * s * -dir;
+        const py = lerp(from.y, to.y, v) + i * 16 * s + 6 * Math.sin(lf * 0.03 + i);
+        const flap = Math.sin(lf * 0.21 + i * 1.3);
+        const k = s * (1 - i * 0.08);
+        return (
+          <g key={i} transform={`translate(${r1(px)} ${r1(py)}) scale(${r1(dir * k * 100) / 100} ${r1(k * 100) / 100})`}>
+            <path d={`M -4 0 Q -26 ${-14 * flap - 4} -44 ${-20 * flap} Q -24 ${-4 * flap + 4} -2 5 Z`} fill="#f6f4ec" stroke="#8a8478" strokeWidth={0.6} />
+            <path d={`M 4 0 Q 22 ${-12 * flap - 3} 38 ${-18 * flap} Q 20 ${-3 * flap + 4} 2 5 Z`} fill="#ebe7dc" stroke="#8a8478" strokeWidth={0.6} />
+            <ellipse cx={0} cy={2} rx={14} ry={5} fill="#f8f6ee" />
+            <path d="M 12 1 Q 18 -4 22 1" stroke="#f8f6ee" strokeWidth={4} fill="none" strokeLinecap="round" />
+            <path d="M 23 1 L 31 2" stroke="#e7b737" strokeWidth={2} strokeLinecap="round" />
+            <path d="M -13 3 L -30 6" stroke="#2a2420" strokeWidth={1.4} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Paddy / tall grass along a ground line, blades leaning with travelling gusts (the wind wave reads across the field). */
+const PaddyBand: React.FC<{ x0: number; x1: number; y: number; lf: number; s?: number; seed?: number; density?: number; colors?: string[] }> = ({
+  x0,
+  x1,
+  y,
+  lf,
+  s = 1,
+  seed = 7,
+  density = 7,
+  colors = ["#5d7d30", "#73933c", "#8eaa4c", "#a9bd5e", "#4f6e2a"],
+}) => {
+  const n = Math.round((x1 - x0) / (density * s));
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => {
+        const h1 = hash(seed * 1.7 + i * 3.1);
+        const h2 = hash(seed * 2.9 + i * 5.3);
+        const px = x0 + ((i + h1) / n) * (x1 - x0);
+        const py = y + (h2 - 0.5) * 10 * s;
+        const H = (44 + h1 * 46) * s;
+        const wind = 0.62 * Math.sin(px * 0.0055 - lf * 0.065) + 0.38 * noise1(lf * 0.02 + px * 0.004, seed);
+        const lean = (h2 - 0.45) * H * 0.35 + (0.25 + wind * 0.3) * H * 0.4;
+        const w = (1.8 + h2 * 1.3) * s;
+        return (
+          <path
+            key={i}
+            d={`M ${r1(px - w)} ${r1(py)} Q ${r1(px + lean * 0.3)} ${r1(py - H * 0.6)} ${r1(px + lean)} ${r1(py - H)} Q ${r1(px + lean * 0.3 + w * 0.5)} ${r1(py - H * 0.55)} ${r1(px + w)} ${r1(py)} Z`}
+            fill={colors[i % colors.length]}
+            opacity={0.95}
+          />
+        );
+      })}
+    </g>
+  );
+};
+
+/** The brass thali's rice bed: grains spread by the far hand, a few dark stones, specks that shift as she works. */
+const RiceBed: React.FC<{ x: number; y: number; spread: number; picked: number }> = ({ x, y, spread, picked }) => (
+  <g>
+    <ellipse cx={x + 2} cy={y - 4} rx={27} ry={6.6} fill="#efe5c8" stroke="#b49a62" strokeWidth={0.5} strokeOpacity={0.6} />
+    <ellipse cx={x + 6 + spread * 0.4} cy={y - 5} rx={18} ry={4} fill="#f8f2df" opacity={0.85} />
+    {Array.from({ length: 34 }, (_, i) => {
+      const a = hash(i * 3.7) * Math.PI * 2;
+      const r = Math.sqrt(hash(i * 5.1 + 2));
+      const gx = x + 2 + Math.cos(a) * 25 * r + spread * 0.35 * (1 - r);
+      const gy = y - 4 + Math.sin(a) * 5.6 * r;
+      return <ellipse key={i} cx={r1(gx)} cy={r1(gy)} rx={1.3} ry={0.7} fill="#fffaf0" stroke="#9a8a60" strokeWidth={0.25} transform={`rotate(${r1(a * 57)} ${r1(gx)} ${r1(gy)})`} />;
+    })}
+    {/* the stones and husks still to pick: one fewer each time she flicks one out */}
+    {Array.from({ length: 5 }, (_, i) => (i < 5 - (picked % 5) ? <circle key={i} cx={x - 8 + i * 6 + hash(i) * 3} cy={y - 4 + (hash(i * 2) - 0.5) * 4} r={0.9} fill="#6a5a48" /> : null))}
+  </g>
+);
+
+/*
+ * Yard dressing (veranda plate world px). The two baked close-up plates frame x 411-1149 / y 688-1104 (Shot 18,
+ * Surendra) and x 751-1489 / y 594-1010 (Shot 21, Charu): everything here sits outside those windows, so the CU plates
+ * still cut cleanly against the wides (and the yard props are skipped while a CU plate is on screen).
+ */
+const YardBack: React.FC<{ lf: number }> = ({ lf }) => (
+  <g>
+    {/* a flowering jaba by the plinth's left corner, marigolds in a bed along its foot */}
+    <SwayCutout file={IMG.jaba} anchor={ANCH.jaba} x={118} y={1012} h={410} lf={lf} seed={11} amp={0.5} />
+    <PondBankGroundCover lifeF={lf} patches={[{ x: 120, y: 1014, w: 190, s: 1, ferns: 1, flowers: 2, seed: 121 }]} />
+    <Marigolds x={300} y={978} w={150} s={1} lf={lf} seed={13} n={4} />
+    {/* earthen pots stacked by the veranda's end post */}
+    <ContactShadow x={1526} y={880} rx={40} ry={6} opacity={0.3} />
+    <GhibliCutout file={IMG.kolshi} anchor={ANCH.kolshi} x={1508} y={880} targetHeight={56} />
+    <GhibliCutout file={IMG.kolshi} anchor={ANCH.kolshi} x={1546} y={877} targetHeight={44} />
+    {/* a bamboo fence segment at the yard's right edge with a doel on its top */}
+    <GhibliCutout file={IMG.fence} anchor={ANCH.fence} x={1890} y={1002} targetHeight={168} />
+    <PondBankGroundCover lifeF={lf} patches={[{ x: 1890, y: 1004, w: 230, s: 1, ferns: 1, flowers: 1, seed: 131 }]} />
+    <Doel x={1832} y={846} s={0.95} lf={lf} seed={3} />
+  </g>
+);
+
+const YardFront: React.FC<{ lf: number }> = ({ lf }) => (
+  <g>
+    {/* the tulsi mancha in the yard, marigolds round its foot */}
+    <ContactShadow x={1650} y={1024} rx={96} ry={14} opacity={0.32} castStretch={1.3} />
+    <GhibliCutout file={IMG.tulsi} anchor={ANCH.tulsi} x={1640} y={1024} targetHeight={300} />
+    <Marigolds x={1640} y={1034} w={220} s={0.9} lf={lf} seed={17} n={6} />
+    <PondBankGroundCover lifeF={lf} patches={[{ x: 1640, y: 1038, w: 240, s: 0.9, ferns: 0, flowers: 2, seed: 141 }]} />
+    {/* grass along the plinth's foot, outside the close-up windows */}
+    <Verge pts={[[200, 968, 0.9], [400, 968, 0.9]]} lf={lf} seed={151} />
+    <Verge pts={[[1500, 960, 0.85], [1580, 962, 0.85]]} lf={lf} seed={157} />
+    {/* sparrows pecking in the near yard, a myna strolling on the left */}
+    <Sparrow x={1330} y={1062} s={0.9} lifeF={lf} seed={4} />
+    <Sparrow x={1388} y={1071} s={0.9} lifeF={lf} seed={9} flip />
+    <Sparrow x={1262} y={1078} s={0.85} lifeF={lf} seed={15} />
+    <Myna x={290} y={1074} s={0.9} lf={lf} seed={2} range={46} />
+    {/* butterflies working the jaba, the marigold bed and the tulsi's marigolds */}
+    <PondButterflies flowers={[{ x: 150, y: 770 }, { x: 310, y: 935 }, { x: 1610, y: 1000 }]} lifeF={lf} s={0.9} />
   </g>
 );
 
@@ -342,9 +739,10 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
   const maro = ep05rPhraseLocal(SCENE_ID, "কখনো কখনো মারও", l3c.from + 58);
   const arEka = ep05rPhraseLocal(SCENE_ID, "আরও চুপচাপ", l3c.from + 140);
   const ekaBose = ep05rPhraseLocal(SCENE_ID, "একা, চুপটি", l3d.to - 90);
-  const kola = ep05rPhraseLocal(SCENE_ID, "কলাবাগিচায়", l3d.from + 70);
-  const debdaru = ep05rPhraseLocal(SCENE_ID, "দেবদারু", l3d.from + Math.round(l3d.frames * 0.4));
-  const jam = ep05rPhraseLocal(SCENE_ID, "জামগাছতলায়", l3d.from + Math.round(l3d.frames * 0.68));
+  // The three place pictures start DIS frames before their captions, so the dissolve is done when the line is on screen.
+  const kola = ep05rCueLocal(SCENE_ID, "কলাবাগিচায়")?.from ?? l3d.from;
+  const debdaru = ep05rCueLocal(SCENE_ID, "মাঠের শেষে")?.from ?? l3d.from + Math.round(l3d.frames * 0.29);
+  const jam = ep05rCueLocal(SCENE_ID, "নদীর ধারে")?.from ?? l3d.from + Math.round(l3d.frames * 0.59);
   const notun = ep05rPhraseLocal(SCENE_ID, "নতুন কোনো", l3e.from + 70);
   const rokkhe = ep05rPhraseLocal(SCENE_ID, "তাতেই রক্ষে", l3e.to - 40);
   const DIS = 30;
@@ -355,7 +753,7 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
   const exitWalk: ChildWalk = { start: turnA + 16, steps: 14, stepF: 12, stepLen: 74, swing: 7, lift: 8 };
   const laneWalk: ChildWalk = { start: maro - 6, steps: 40, stepF: 13, stepLen: 80, swing: 8, lift: 9 };
 
-  const porchHead = (footY: number, zoom: number) => footY - Math.round(148 / Math.max(1, zoom * 0.55));
+  const porchHead = (footY: number, drop = 0) => footY - 146 + drop;
   const SHOTS: Shot3[] = [
     { name: "AG8", from: ag8.from, view: "yard", cam: frameOn(960, 620, 1.0), note: "held wide, the yard in afternoon light" },
     {
@@ -363,13 +761,13 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
       from: l3a.from,
       view: "yard",
       cam: frameOn(960, 620, 1.0),
-      push: { to: frameOn(STEP.x - 30, porchHead(STEP.y, 2.15), 2.15), a: chupchap - 8, b: chupchap + 70 },
+      push: { to: frameOn(STEP.x - 30, porchHead(STEP.y), 2.15), a: chupchap - 8, b: chupchap + 70 },
       note: "one slow push to Balak on 'চুপচাপ ভাব'",
     },
-    { name: "Shot 18", from: l3b.from - 6, view: "yard", cam: frameOn(SUREN.x + 80, porchHead(SUREN.y, 2.6), 2.6), note: "close on Surendra calling across the yard" },
-    { name: "Shot 18 · reaction", from: khali - 2, view: "yard", cam: frameOn(STEP.x - 10, porchHead(STEP.y, 2.3), 2.3), note: "Balak's eyes lower" },
+    { name: "Shot 18", from: l3b.from - 6, view: "yard", cam: frameOn(SUREN.x + 80, porchHead(SUREN.y), 2.6), note: "close on Surendra calling across the yard" },
+    { name: "Shot 18 · reaction", from: khali - 2, view: "yard", cam: frameOn(STEP.x - 10, porchHead(STEP.y), 2.3), note: "Balak's eyes lower" },
     { name: "Shot 18 · he goes", from: standCut, view: "yard", cam: frameOn(980, 640, 1.08), note: "he turns and walks off along the veranda" },
-    { name: "Shot 18 · the scolding", from: Math.max(l3c.from - 7, standCut + 12), view: "yard", cam: frameOn(STEP.x - 20, porchHead(STEP.y, 2.35), 2.35), note: "close on Biru as the scolding is named" },
+    { name: "Shot 18 · the scolding", from: Math.max(l3c.from - 7, standCut + 12), view: "yard", cam: frameOn(STEP.x - 20, porchHead(STEP.y), 2.35), note: "close on Biru as the scolding is named" },
     {
       name: "Shot 19",
       from: maro - 8,
@@ -381,32 +779,32 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
     { name: "Shot 19 · alone", from: arEka - 7, view: "path", cam: frameOn(1680, 800, 1.7), note: "closer as the line says he grew quieter" },
     {
       name: "Shot 20a",
-      from: kola - DIS / 2,
+      from: kola - DIS,
       view: "grove",
       dissolve: DIS,
-      cam: { ...KACHARI.grove.cam, x: 120, y: 20, zoom: 1.0 },
-      push: { to: { ...KACHARI.grove.cam, x: 170, y: 30, zoom: 1.06 }, a: kola - DIS / 2, b: debdaru + DIS },
+      cam: frameOn(GROVE_SEAT.x + 20, 650, 1.12),
+      push: { to: frameOn(GROVE_SEAT.x + 10, 690, 1.2), a: kola - DIS, b: debdaru - DIS },
       note: "(a) the banana grove",
     },
     {
       name: "Shot 20b",
-      from: debdaru - DIS / 2,
+      from: debdaru - DIS,
       view: "field",
       dissolve: DIS,
       cam: frameOn(1130, 640, 1.1),
-      push: { to: frameOn(1170, 646, 1.16), a: debdaru - DIS / 2, b: jam + DIS },
+      push: { to: frameOn(1170, 646, 1.16), a: debdaru - DIS, b: jam - DIS },
       note: "(b) the field's end under the big tree",
     },
     {
       name: "Shot 20c · P5",
-      from: jam - DIS / 2,
+      from: jam - DIS,
       view: "river",
       dissolve: DIS,
       cam: frameOn(1000, 640, 1.06),
-      push: { to: frameOn(RIVER_SEAT.x - 30, 760, 1.75), a: Math.max(ekaBose - 8, jam + 12), b: p5.to },
+      push: { to: frameOn(RIVER_SEAT.x - 30, 760, 1.75), a: Math.max(ekaBose - 8, jam), b: p5.to },
       note: "(c) the jam tree by the river; P5 holds",
     },
-    { name: "Shot 21 · P6", from: l3e.from - 6, view: "yard", cam: frameOn(CHARU_VER.x + 20, porchHead(CHARU_VER.y, 2.6), 2.6), note: "close on Charu over the thali" },
+    { name: "Shot 21 · P6", from: l3e.from - 6, view: "yard", cam: frameOn(CHARU_VER.x + 20, porchHead(CHARU_VER.y), 2.6), note: "close on Charu over the thali" },
   ];
 
   /* ---------------------------------------------------------------- characters ---------------------------------------------------------------- */
@@ -469,28 +867,119 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
   };
   const surReach = (fr: number) => ({ x: SUREN.x + 66, y: SUREN.y - 252 - 7 * Math.max(0, Math.sin((fr - l3b.from) * 0.42)) });
 
-  // Charu kneeling at the thali (03e + P6)
-  const working = 1 - smooth((f - (l3e.from - 2)) / 10) * (1 - smooth((f - (notun - 8)) / 14));
+  // Charu kneeling at the thali (03e + P6): picking stones out of rice. The far hand spreads the grains in slow strokes;
+  // the near hand hovers over them, dips, pinches a stone, carries it to the rim and flicks it aside onto a little heap
+  // by her knee. Picks vary in length; every fourth beat she stops, rests the near hand on the rim and glances up. On her
+  // line she stops, looks toward the grove (screen right), a relieved half-sigh and a half smile, then back to the rice.
+  // All positions are continuous eased curves (no snaps); the work rhythm runs on the scene frame (life goes on in P6).
+  const lineLook = (fr: number) => sstep((fr - (l3e.from - 2)) / 10) * (1 - sstep((fr - (notun - 8)) / 14));
   const charuSigh = sighCurve(l3e.from + 2, 22, 52, 4);
+  const PICK_T0 = l3e.from - 120;
+  const RIM = { x: THALI.x - 27, y: THALI.y - 6 };
+  const FLICK = { x: THALI.x - 33, y: THALI.y - 11 };
+  const HEAP = { x: THALI.x - 50, y: THALI.y + 8 };
+  const hoverAt = (k: number) => ({ x: THALI.x - 6 + (hash(k * 5.17 + 2) - 0.5) * 20, y: THALI.y - 8 + (hash(k * 3.3 + 9) - 0.5) * 3 });
+  type PickState = { near: { x: number; y: number }; hand: HandShape; rest: number; k: number; pebble: { x: number; y: number } | null };
+  const pickAt = (fr: number): PickState => {
+    const u0 = Math.max(fr, PICK_T0);
+    let t = PICK_T0;
+    for (let k = 0; k < 200; k++) {
+      const rest = k % 4 === 2;
+      const dur = rest ? 30 + Math.round(hash(k * 7.7) * 18) : 30 + Math.round(hash(k * 9.1 + 1) * 16);
+      if (u0 >= t + dur) {
+        t += dur;
+        continue;
+      }
+      const u = u0 - t;
+      const A = hoverAt(k);
+      const B = hoverAt(k + 1);
+      if (rest) {
+        const inU = sstep(u / 8);
+        const outU = sstep((u - (dur - 9)) / 9);
+        const p = outU > 0 ? { x: lerp(RIM.x, B.x, outU), y: lerp(RIM.y, B.y, outU) } : { x: lerp(A.x, RIM.x, inU), y: lerp(A.y, RIM.y, inU) };
+        return { near: p, hand: "relaxed", rest: inU * (1 - outU), k, pebble: null };
+      }
+      const t1 = dur * 0.34;
+      const t2 = dur * 0.48;
+      const t3 = dur * 0.72;
+      const t4 = dur * 0.8;
+      if (u < t1) {
+        // fingers searching through the grains: small loops that start and end on the hover point
+        const e = Math.sin((Math.PI * u) / t1);
+        return { near: { x: A.x + 6 * Math.sin(u * 0.42) * e, y: A.y + 1.4 * Math.sin(u * 0.84) * e }, hand: "relaxed", rest: 0, k, pebble: null };
+      }
+      if (u < t2) {
+        const v = (u - t1) / (t2 - t1);
+        return { near: { x: A.x, y: A.y + 4.5 * Math.sin(Math.PI * v) }, hand: v > 0.5 ? "hold" : "relaxed", rest: 0, k, pebble: null };
+      }
+      if (u < t3) {
+        const v = sstep((u - t2) / (t3 - t2));
+        const p = { x: lerp(A.x, FLICK.x, v), y: lerp(A.y, FLICK.y, v) - 9 * Math.sin(Math.PI * v) };
+        return { near: p, hand: "hold", rest: 0, k, pebble: { x: p.x + 3, y: p.y + 4 } };
+      }
+      if (u < t4) {
+        const v = (u - t3) / (t4 - t3);
+        const p = { x: FLICK.x - 8 * EASE.out(v), y: FLICK.y + 2 * v };
+        const rel = clamp((v - 0.3) / 0.7);
+        const pb = rel <= 0 ? { x: p.x + 3, y: p.y + 4 } : null;
+        return { near: p, hand: v > 0.25 ? "open" : "hold", rest: 0, k, pebble: pb };
+      }
+      const v = sstep((u - t4) / (dur - t4));
+      return { near: { x: lerp(FLICK.x - 8, B.x, v), y: lerp(FLICK.y + 2, B.y, v) - 4 * Math.sin(Math.PI * v) }, hand: "relaxed", rest: 0, k, pebble: null };
+    }
+    return { near: hoverAt(0), hand: "relaxed", rest: 0, k: 0, pebble: null };
+  };
+  /** The stone in flight after the flick (released at 30 % of the flick), arcing onto the heap. */
+  const flyingStone = (fr: number): { x: number; y: number } | null => {
+    for (let back = 0; back <= 10; back++) {
+      const st = pickAt(fr - back);
+      const st0 = pickAt(fr - back - 1);
+      if (st0.pebble && !st.pebble && st.hand !== "relaxed" && st.k === st0.k) {
+        const v = back / 9;
+        if (v > 1) return null;
+        const from = { x: st0.pebble.x, y: st0.pebble.y };
+        const to = { x: HEAP.x + (hash(st.k) - 0.5) * 10, y: HEAP.y + (hash(st.k * 3) - 0.5) * 3 };
+        return { x: lerp(from.x, to.x, v), y: lerp(from.y, to.y, v) - 10 * Math.sin(Math.PI * v) };
+      }
+    }
+    return null;
+  };
+  const charuWork = (fr: number) => {
+    const lk = lineLook(fr);
+    const pk = pickAt(fr);
+    const glance = Math.max(lk, pk.rest);
+    return { lk, pk, glance, work: (1 - lk) * (1 - 0.85 * pk.rest) };
+  };
   const charuActing = (fr: number): Partial<Pose> => {
-    const lk = smooth((fr - (l3e.from - 2)) / 10) * (1 - smooth((fr - (notun - 8)) / 14));
+    const { lk, pk, glance } = charuWork(fr);
+    // the small glance in a rest beat: up and a little toward the yard, eyes first, the head following
+    const g = pk.rest * (1 - lk);
     return {
       kneel: 1,
       bodyTurn: 0.3,
-      lean: 9 - 5 * lk,
-      headNod: 6 - 7 * lk,
-      headTurn: 0.06 + 0.26 * lk + headShake(fr, rokkhe, 30, 0.1),
-      eyeX: 0.55 * lk,
-      eyeY: 0.45 * (1 - lk),
-      cupHands: 1 - 0.25 * lk,
-      smile: 0.08 + 0.3 * smooth((fr - (l3e.from + 20)) / 20),
+      lean: lerp(16, 7, glance) + 1.2 * Math.sin(fr * 0.11) * (1 - glance),
+      headNod: lerp(9, -1, lk) - 5 * g,
+      headTurn: 0.04 + 0.28 * lk + 0.08 * g + headShake(fr, rokkhe, 30, 0.1),
+      eyeX: 0.55 * lk + 0.25 * g,
+      eyeY: 0.55 * (1 - glance) - 0.1 * g,
+      hold: 1,
+      reach: -1,
+      reachUp: 0,
+      lHand: pk.hand,
+      rHand: "open",
+      smile: 0.08 + 0.3 * sstep((fr - (l3e.from + 20)) / 20) + 0.06 * g,
       brow: 0.25,
       browTilt: 0.35 * lk,
     };
   };
-  const sift = (fr: number) => {
-    const lk = smooth((fr - (l3e.from - 2)) / 10) * (1 - smooth((fr - (notun - 8)) / 14));
-    return { x: THALI.x - 2 + 5 * Math.sin(fr * 0.32) * (1 - lk), y: THALI.y - 14 + 2.5 * Math.abs(Math.sin(fr * 0.32)) * (1 - lk) - 6 * lk };
+  // the far hand spreads the grains in slow strokes (stills in a rest or on the line)
+  const spreadAt = (fr: number) => {
+    const { work } = charuWork(fr);
+    return { x: THALI.x + 12 + 8 * Math.sin(fr * 0.07) * work, y: THALI.y - 8 + 1.5 * Math.cos(fr * 0.14) * work };
+  };
+  const pickReach = (fr: number) => {
+    const { lk, pk } = charuWork(fr);
+    return { x: lerp(pk.near.x, RIM.x, lk), y: lerp(pk.near.y, RIM.y, lk) };
   };
 
   /* ---------------------------------------------------------------- views ---------------------------------------------------------------- */
@@ -518,6 +1007,7 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
         <GhibliLayer depth={1}>
           <GhibliCharFilterDefs f={fr} />
           {!cuOn && <GhibliCloudShadows region={{ x: -240, y: marks.porch - 10, w: 2400, h: 340 }} lifeF={lf} speed={0.35} count={2} opacity={0.1} />}
+          {!cuOn && <YardBack lf={lf} />}
           {!cuOn && <WashingLine lf={lf} />}
           {/* Charu on the veranda with the kolshi, going in at the door */}
           {showCharuWalk && (
@@ -536,35 +1026,42 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
               mouth={() => mouthFromRms(charuMouth, fr)}
             />
           )}
-          {/* Charu kneeling at the thali (03e) */}
-          {showCharuThali && (
-            <>
-              <Ep05Person
-                cast={EP05R_CAST.charu}
-                f={fr}
-                lifeF={lf}
-                x={CHARU_VER.x}
-                y={CHARU_VER.y}
-                scale={K_VER}
-                light={LIGHT}
-                sitStyle="kneel"
-                acting={charuActing}
-                reachAt={sift}
-                sigh={charuSigh}
-                mouth={() => mouthFromRms(charuMouth, fr)}
-                talk={() => charuMouth}
-              />
-              {/* the thali lying on the floor in front of her knees (the top-down plate squashed into perspective) */}
-              <ellipse cx={THALI.x + 2} cy={THALI.y + 3} rx={40} ry={9} fill="#3b2a1c" opacity={0.22} />
-              <image href={staticFile("images/ghibli_ep06/prop_brass_thali.png")} x={THALI.x - 37} y={THALI.y - 13} width={74} height={26} preserveAspectRatio="none" />
-              {/* rice grains hopping in the thali while she sifts */}
-              {Array.from({ length: 14 }, (_, i) => {
-                const gx = THALI.x - 20 + ((i * 37) % 40);
-                const hop = working * Math.max(0, Math.sin(fr * 0.32 + i * 0.9)) * 3;
-                return <ellipse key={i} cx={gx} cy={THALI.y - 4 - ((i * 13) % 6) - hop} rx={1.3} ry={0.8} fill="#fbf6e6" stroke="#8a7a5a" strokeWidth={0.3} />;
-              })}
-            </>
-          )}
+          {/* Charu kneeling at the thali (03e): the thali and its rice first, so her hands work over the grains */}
+          {showCharuThali && (() => {
+            const pk = pickAt(fr);
+            const stone = flyingStone(fr);
+            const sp = spreadAt(fr).x - (THALI.x + 12);
+            return (
+              <>
+                <ellipse cx={THALI.x + 2} cy={THALI.y + 3} rx={40} ry={9} fill="#3b2a1c" opacity={0.22} />
+                <image href={staticFile("images/ghibli_ep06/prop_brass_thali.png")} x={THALI.x - 37} y={THALI.y - 13} width={74} height={26} preserveAspectRatio="none" />
+                <RiceBed x={THALI.x} y={THALI.y} spread={sp} picked={pk.k} />
+                {/* the little heap of stones and husks she has flicked out, by her knee */}
+                {Array.from({ length: 7 }, (_, i) => (
+                  <ellipse key={i} cx={HEAP.x + (hash(i * 4.1) - 0.5) * 12} cy={HEAP.y + (hash(i * 2.3) - 0.5) * 3} rx={1.4} ry={1} fill={i % 3 ? "#6a5a48" : "#b39a62"} />
+                ))}
+                <Ep05Person
+                  cast={EP05R_CAST.charu}
+                  f={fr}
+                  lifeF={lf}
+                  x={CHARU_VER.x}
+                  y={CHARU_VER.y}
+                  scale={K_VER}
+                  light={LIGHT}
+                  sitStyle="kneel"
+                  acting={charuActing}
+                  holdAt={spreadAt}
+                  reachAt={pickReach}
+                  reachExact
+                  sigh={charuSigh}
+                  mouth={() => mouthFromRms(charuMouth, fr)}
+                  talk={() => charuMouth}
+                />
+                {pk.pebble && <circle cx={pk.pebble.x} cy={pk.pebble.y} r={1.3} fill="#5a4a3a" />}
+                {stone && <circle cx={stone.x} cy={stone.y} r={1.3} fill="#5a4a3a" />}
+              </>
+            );
+          })()}
           {/* Balak */}
           {balakSeated ? (
             <Ep05SeatedBalak
@@ -634,9 +1131,23 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
               { f: 1600, x: 1080, y: 1010 },
             ]}
           />}
-          <GhibliGroundCover x={1540} y={marks.porch + 18} w={140} lifeF={lf} s={0.8} preset="courtyard" part="all" />
-          <GhibliGroundCover x={120} y={marks.porch + 30} w={260} lifeF={lf} s={1} preset="garden" part="all" />
+          {!cuOn && <YardFront lf={lf} />}
         </GhibliLayer>
+        {/* foreground marigolds and grass at the frame corners: they slide off as the camera pushes in (push-through) */}
+        {!cuOn && cam.zoom < 1.7 && (
+          <GhibliLayer depth={1.22} opacity={1 - sstep((cam.zoom - 1.25) / 0.4)}>
+            <PondBankGroundCover
+              lifeF={lf}
+              shadows={false}
+              patches={[
+                { x: 70, y: 1205, w: 300, s: 2.2, ferns: 2, flowers: 3, seed: 401 },
+                { x: 1880, y: 1210, w: 320, s: 2.3, ferns: 2, flowers: 2, seed: 409 },
+              ]}
+            />
+            <Marigolds x={150} y={1212} w={170} s={1.9} lf={lf} seed={41} n={3} />
+            <Marigolds x={1790} y={1215} w={150} s={2} lf={lf} seed={47} n={3} />
+          </GhibliLayer>
+        )}
         <GhibliLayer depth={1}>
           <GhibliBirdFlock f={fr} start={ag8.from + 4} dur={190} from={{ x: 2050, y: 150 }} to={{ x: 700, y: 70 }} count={5} s={0.55} lifeF={lf} />
           <GhibliAtmosphericHaze f={lf} intensity={0.55} seed={71} />
@@ -661,7 +1172,26 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
         <PaintedPlate href="images/ghibli_ep06/village_lane_back.png" />
         <GhibliLayer depth={1}>
           <GhibliCharFilterDefs f={fr} />
+          {/* the bare earth beside the lane greens over: soft grass washes under the verges (the lane itself stays earth) */}
+          <GreenWash id="s03-lane-wash-l" pts={[[480, 1215], [480, 1100], [673, 1142], [1000, 1020], [1203, 942], [1300, 912], [1262, 985], [1015, 1132], [880, 1215]]} opacity={0.55} />
+          <GreenWash id="s03-lane-wash-r" pts={[[1612, 952], [1998, 944], [2160, 962], [2160, 1006], [1950, 1010], [1700, 1000], [1630, 984]]} opacity={0.5} blur={10} />
+          <GhibliDappledLight region={{ x: 980, y: 930, w: 980, h: 170 }} lifeF={lf} intensity={0.38} squash={0.34} />
           <GhibliCloudShadows region={{ x: -240, y: 840, w: 2400, h: 380 }} lifeF={lf} speed={0.4} count={2} opacity={0.12} />
+          {/* flowering shrubs at the fences: a jaba at the right fence's corner, a jhumko at the left fence's far end */}
+          <SwayCutout file={IMG.jhumko} anchor={ANCH.jhumko} x={1170} y={952} h={236} lf={lf} seed={21} amp={0.6} />
+          <SwayCutout file={IMG.jaba} anchor={ANCH.jaba} x={2066} y={978} h={330} lf={lf} seed={23} amp={0.5} />
+          {/* creepers in flower along the fences' top rails */}
+          <FlowerCreeper pts={[[1664, 694], [1720, 680], [1790, 688], [1860, 674], [1930, 682], [2000, 676]]} lf={lf} s={1.05} seed={5} kind="aparajita" />
+          <FlowerCreeper pts={[[1270, 796], [1330, 780], [1400, 770]]} lf={lf} s={0.7} seed={9} kind="jaba" />
+          {/* grass verges along both edges of the lane, scale falling off toward its far end */}
+          <Verge pts={[[560, 1188, 1.5], [800, 1096, 1.25], [1050, 1004, 0.9], [1240, 938, 0.6], [1320, 902, 0.48], [1440, 856, 0.36], [1520, 822, 0.28]]} lf={lf} seed={201} ferns={1} flowers={3} />
+          <Verge pts={[[1650, 816, 0.3], [1630, 870, 0.4], [1628, 935, 0.52], [1760, 968, 0.68], [1960, 980, 0.84], [2150, 992, 0.95]]} lf={lf} seed={211} ferns={1} flowers={3} />
+          {/* birds: a doel on the right fence, sparrows on the lane behind him, a myna further along */}
+          <Doel x={1832} y={669} s={0.7} lf={lf} seed={5} />
+          <Sparrow x={1352} y={1004} s={0.72} lifeF={lf} seed={6} />
+          <Sparrow x={1398} y={1012} s={0.72} lifeF={lf} seed={12} flip />
+          <Myna x={1468} y={934} s={0.58} lf={lf} seed={4} range={30} />
+          <PondButterflies flowers={[{ x: 2010, y: 850 }, { x: 1215, y: 840 }]} lifeF={lf} s={0.8} />
           <LongShadow x={x} y={LANE.y} h={h} step={2 * stepPh} />
           <Ep05StandingBalak
             x={x}
@@ -676,137 +1206,286 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
             zoom={cam.zoom}
           />
           {leafU > 0 && leafU < 1 && <Ep05MangoLeaf x={leafX} y={leafY} s={0.9} rot={leafU * 900} twirl={leafU * 5} />}
-          <GhibliGroundCover x={1250} y={1060} w={260} lifeF={lf} s={1.1} preset="garden" part="all" />
-          <GhibliGroundCover x={1960} y={1004} w={220} lifeF={lf} s={1} preset="garden" part="all" />
+          {/* near grass over the bottom corners (never over the lane where he walks) */}
+          <Verge pts={[[480, 1214, 1.7], [760, 1206, 1.7]]} lf={lf} seed={221} ferns={2} flowers={2} />
+          <Verge pts={[[1990, 1186, 1.5], [2160, 1180, 1.6]]} lf={lf} seed={227} ferns={1} flowers={2} />
         </GhibliLayer>
         <GhibliLayer depth={1}>
-          <GhibliAtmosphericHaze f={lf} intensity={0.7} seed={73} />
+          <GhibliBirdFlock f={fr} start={maro + 30} dur={240} from={{ x: 2000, y: 400 }} to={{ x: 1000, y: 300 }} count={4} s={0.5} lifeF={lf} />
+          <GhibliAtmosphericHaze f={lf} intensity={0.62} seed={73} />
         </GhibliLayer>
-        <GhibliGrade warmth={0.34} vignette={0.36} paperOpacity={0.2} bloomAt={[18, 12]} />
+        <GhibliGrade warmth={0.3} vignette={0.34} paperOpacity={0.2} bloomAt={[18, 12]} />
       </>
     );
   };
 
-  const drawGrove = (fr: number, rawCam: Cam) => {
-    const cam = kachariKeepInSet("grove", { ...rawCam, focus: 1, dof: zoomProportionalDof(rawCam.zoom) });
+  /*
+   * (a) The banana grove: sky, a far tree line, then banana clumps in three depth rows (far ~300 px tall and hazed,
+   * mid ~470, near ~860 framing the edges), scale falling off with distance, each swaying about its own base. One
+   * continuous floor: three bands of the grove grass painting, foreshortened more with distance, feathered into each
+   * other and hidden at the top behind the far row, so there is no hard top edge. Balak sits in the clearing between
+   * the rows with grass over his base; shafts of light fall through the leaves.
+   */
+  const drawGrove = (fr: number, cam: Cam) => {
     const B = GROVE_SEAT;
+    const FAR_Y = 655;
+    const MID_Y = 778;
+    const NEAR_Y = 990;
+    const far = [-140, 90, 310, 540, 760, 980, 1200, 1430, 1650, 1880, 2110];
+    const mid = [70, 420, 1560, 1910];
+    // scattered tufts: depth y from just in front of the far row to the near floor, scale growing with depth
+    const groveTufts: PondCoverPatch[] = Array.from({ length: 30 }, (_, i) => {
+      const y = lerp(672, 960, Math.pow(hash(i * 4.7 + 1), 1.4));
+      const sc = clamp((y - 520) / 440, 0.3, 1.1);
+      const x = lerp(-200, 2140, (i + hash(i * 2.9)) / 30);
+      return { x, y, w: 110 * sc, s: sc * 0.9, ferns: hash(i * 6.1) > 0.7 ? 1 : 0, flowers: hash(i * 8.3) > 0.5 ? 2 : 0, seed: 300 + i * 3 };
+    }).filter((q) => Math.abs(q.x - GROVE_SEAT.x) > 140 || q.y < GROVE_SEAT.y - 60);
+    // the leaf-free middle of the grove floor painting (its ends carry two big banana leaves)
+    const floorBand = (key: string, x: number, y: number, w: number, h: number, maskId?: string) => {
+      const sliceW = w / 0.36;
+      return (
+        <g key={key} mask={maskId ? `url(#${maskId})` : undefined}>
+          <svg x={x} y={y} width={w} height={h} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" overflow="hidden">
+            <image href={staticFile(IMG.groveFloor)} x={-sliceW * 0.31} y={0} width={sliceW} height={h} preserveAspectRatio="none" />
+          </svg>
+        </g>
+      );
+    };
     return (
-      <div style={{ position: "absolute", inset: 0, background: KACHARI_BG.grove, overflow: "hidden" }}>
-        <GhibliStage cam={cam} background={KACHARI_BG.grove}>
-          <GhibliKachariBackdrop view="grove" f={lf} cam={cam} doorOpen={0} />
-          <GhibliKachariFloorLayer view="grove" f={lf} />
-          <GhibliLayer depth={1}>
-            <GhibliCharFilterDefs f={fr} dapple />
-            <GhibliDappledLight region={{ x: B.x - 260, y: B.y - 40, w: 520, h: 90 }} lifeF={lf} intensity={0.4} squash={0.4} />
-            <Ep05SeatedBalak
-              x={B.x}
-              y={B.y}
-              s={B.s}
-              f={fr}
-              lifeF={lf}
-              flip
-              pose="sitCross"
-              expression="serene"
-              face={{ eyesDown: 0.35, smile: 0.1 }}
-              zoom={cam.zoom}
-            />
-            <GhibliGroundCover x={B.x} y={B.y + 4} w={300} lifeF={lf} s={1} preset="grove" part="front" />
-          </GhibliLayer>
-          <GhibliKachariForegroundAndGrade view="grove" f={lf} zoom={cam.zoom} />
-        </GhibliStage>
-      </div>
+      <>
+        <PaintedPlate href={IMG.sky} />
+        <GhibliLayer depth={1}>
+          <defs>
+            <filter id="s03-haze-far" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="0.6 0 0 0 0.33  0 0.62 0 0 0.32  0 0 0.58 0 0.26  0 0 0 1 0" />
+            </filter>
+            <filter id="s03-haze-mid" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="0.84 0 0 0 0.13  0 0.85 0 0 0.13  0 0 0.82 0 0.1  0 0 0 1 0" />
+            </filter>
+            <linearGradient id="s03-floor-fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fff" stopOpacity={0} />
+              <stop offset="0.3" stopColor="#fff" stopOpacity={1} />
+              <stop offset="1" stopColor="#fff" stopOpacity={1} />
+            </linearGradient>
+            <mask id="s03-floor-mid" maskContentUnits="userSpaceOnUse">
+              <rect x={-240} y={640} width={2400} height={360} fill="url(#s03-floor-fade)" />
+            </mask>
+            <mask id="s03-floor-near" maskContentUnits="userSpaceOnUse">
+              <rect x={-240} y={770} width={2400} height={460} fill="url(#s03-floor-fade)" />
+            </mask>
+            <linearGradient id="s03-floor-air" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#f3e2b4" stopOpacity={0.55} />
+              <stop offset="0.35" stopColor="#f3e2b4" stopOpacity={0.12} />
+              <stop offset="1" stopColor="#2c3a1a" stopOpacity={0.22} />
+            </linearGradient>
+          </defs>
+          {/* the far tree line and the floor under everything */}
+          <image href={staticFile(IMG.farTrees)} x={-440} y={330} width={2800} height={315} preserveAspectRatio="none" filter="url(#s03-haze-far)" />
+          <rect x={-240} y={560} width={2400} height={660} fill="#8fa458" />
+          {floorBand("far1", -240, 585, 1200, 150)}
+          {floorBand("far2", 960, 585, 1200, 150)}
+          {floorBand("mid", -240, 640, 2400, 360, "s03-floor-mid")}
+          {floorBand("near", -240, 770, 2400, 460, "s03-floor-near")}
+          <rect x={-240} y={560} width={2400} height={660} fill="url(#s03-floor-air)" />
+          {/* receding tufts and weeds scattered over the floor, smaller toward the far row */}
+          <PondBankGroundCover lifeF={lf} shadows={false} patches={groveTufts.filter((q) => q.y < MID_Y)} />
+          {/* far row (hazed), then the mid row; every clump rooted with its own contact shadow and grass */}
+          {far.map((x, i) => (
+            <g key={`f${i}`}>
+              <ellipse cx={x} cy={FAR_Y + 2 + (i % 3) * 4} rx={110} ry={9} fill="#3a4a22" opacity={0.18} />
+              <SwayCutout
+                file={i % 2 ? IMG.bananaWide : IMG.banana}
+                anchor={i % 2 ? ANCH.bananaWide : ANCH.banana}
+                x={x}
+                y={FAR_Y + (i % 3) * 4}
+                h={(i % 2 ? 250 : 300) + hash(i * 3.3) * 40}
+                lf={lf}
+                seed={40 + i}
+                amp={0.45}
+                filter="url(#s03-haze-far)"
+                flip={i % 3 === 1}
+              />
+            </g>
+          ))}
+          <PondBankGroundCover lifeF={lf} shadows={false} patches={far.map((x, i) => ({ x: x + 10, y: FAR_Y + 6 + (i % 3) * 4, w: 150, s: 0.42, ferns: 0, flowers: 1, seed: 311 + i }))} />
+          <GhibliDappledLight region={{ x: -100, y: 700, w: 2100, h: 160 }} lifeF={lf} intensity={0.32} squash={0.3} />
+          {mid.map((x, i) => (
+            <g key={`m${i}`}>
+              <ContactShadow x={x} y={MID_Y + i * 6} rx={130} ry={13} opacity={0.26} castStretch={1.3} />
+              <SwayCutout
+                file={i % 2 ? IMG.banana : IMG.bananaWide}
+                anchor={i % 2 ? ANCH.banana : ANCH.bananaWide}
+                x={x}
+                y={MID_Y + i * 6}
+                h={i % 2 ? 480 : 430}
+                lf={lf}
+                seed={60 + i}
+                amp={0.6}
+                filter="url(#s03-haze-mid)"
+                flip={i === 2}
+              />
+              <PondBankGroundCover lifeF={lf} shadows={false} patches={[{ x, y: MID_Y + i * 6 + 4, w: 230, s: 0.7, ferns: 1, flowers: 2, seed: 320 + i }]} />
+            </g>
+          ))}
+          <PondBankGroundCover lifeF={lf} shadows={false} patches={groveTufts.filter((q) => q.y >= MID_Y)} />
+        </GhibliLayer>
+        <GhibliLayer depth={1}>
+          <GhibliCharFilterDefs f={fr} dapple />
+          <GhibliDappledLight region={{ x: B.x - 300, y: B.y - 46, w: 600, h: 100 }} lifeF={lf} intensity={0.42} squash={0.38} />
+          <Ep05SeatedBalak x={B.x} y={B.y} s={B.s} f={fr} lifeF={lf} flip pose="sitCross" expression="serene" face={{ eyesDown: 0.35, smile: 0.1 }} zoom={cam.zoom} />
+          {/* grass over his base, small flowers on either side for the two butterflies */}
+          <PondBankGroundCover
+            lifeF={lf}
+            shadows={false}
+            patches={[
+              { x: B.x - 70, y: B.y + 8, w: 120, s: 0.8, ferns: 0, flowers: 2, seed: 341 },
+              { x: B.x + 80, y: B.y + 10, w: 130, s: 0.8, ferns: 1, flowers: 2, seed: 347 },
+            ]}
+          />
+          <GhibliGroundCover x={B.x} y={B.y + 6} w={260} lifeF={lf} s={0.9} preset="grove" part="front" />
+          <PondButterflies flowers={[{ x: B.x - 150, y: B.y - 6 }, { x: B.x + 165, y: B.y - 2 }]} lifeF={lf} s={1.25} />
+          {/* the near row framing the edges */}
+          <ContactShadow x={90} y={NEAR_Y} rx={200} ry={20} opacity={0.3} castStretch={1.3} />
+          <SwayCutout file={IMG.banana} anchor={ANCH.banana} x={90} y={NEAR_Y} h={860} lf={lf} seed={81} amp={0.8} />
+          <ContactShadow x={1880} y={NEAR_Y + 10} rx={200} ry={20} opacity={0.3} castStretch={1.3} />
+          <SwayCutout file={IMG.banana} anchor={ANCH.banana} x={1880} y={NEAR_Y + 10} h={880} lf={lf} seed={83} amp={0.8} flip />
+          <PondBankGroundCover
+            lifeF={lf}
+            shadows={false}
+            patches={[
+              { x: 100, y: NEAR_Y + 6, w: 360, s: 1.3, ferns: 2, flowers: 3, seed: 351 },
+              { x: 1870, y: NEAR_Y + 14, w: 360, s: 1.3, ferns: 2, flowers: 3, seed: 357 },
+            ]}
+          />
+          {/* shafts of afternoon light through gaps in the leaves (sun upper left) */}
+          <GhibliSunRays
+            lifeF={lf}
+            openings={[
+              { x: 540, y: 300, w: 120, h: 50 },
+              { x: 800, y: 250, w: 90, h: 40 },
+              { x: 1270, y: 320, w: 100, h: 44 },
+            ]}
+            angle={74}
+            length={820}
+            intensity={0.75}
+            motes={8}
+            seed={7}
+          />
+        </GhibliLayer>
+        <GhibliLayer depth={1.18}>
+          <PondBankGroundCover
+            lifeF={lf}
+            shadows={false}
+            patches={[
+              { x: 160, y: 1235, w: 380, s: 2.3, ferns: 2, flowers: 3, seed: 361 },
+              { x: 1800, y: 1240, w: 400, s: 2.4, ferns: 2, flowers: 2, seed: 367 },
+            ]}
+          />
+        </GhibliLayer>
+        <GhibliLayer depth={1}>
+          <GhibliAtmosphericHaze f={lf} intensity={0.6} seed={67} />
+        </GhibliLayer>
+        <GhibliGrade warmth={0.24} vignette={0.34} paperOpacity={0.2} bloomAt={[30, 18]} />
+      </>
     );
   };
 
-  const drawField = (fr: number, cam: Cam) => (
-    <>
-      <PaintedPlate href="images/ghibli_ep06/village_field_edge_back.png" />
-      <GhibliLayer depth={1}>
-        <ChilBird lf={lf} cx={760} cy={250} rx={170} ry={46} s={0.75} />
-        <GhibliCloudShadows region={{ x: -240, y: 700, w: 2400, h: 520 }} lifeF={lf} speed={0.55} count={3} opacity={0.14} />
-      </GhibliLayer>
-      <GhibliLayer depth={1}>
-        <GhibliCharFilterDefs f={fr} dapple />
-        <GhibliCutout file="images/ghibli_ep05/tree_debdaru_sketch.png" anchor={DEBDARU} x={FIELD_TREE.x} y={FIELD_TREE.y} targetHeight={FIELD_TREE.h} />
-        <GhibliDappledLight region={{ x: FIELD_TREE.x - 330, y: FIELD_TREE.y - 26, w: 640, h: 70 }} lifeF={lf} intensity={0.45} squash={0.35} />
-        <GhibliGroundCover x={FIELD_TREE.x + 30} y={FIELD_TREE.y + 2} w={420} lifeF={lf} s={0.7} preset="garden" part="back" />
-        <Ep05SeatedBalak x={FIELD_SEAT.x} y={FIELD_SEAT.y} s={FIELD_SEAT.s} f={fr} lifeF={lf} flip pose="sitCross" expression="serene" face={{ eyesDown: 0.25, smile: 0.08 }} zoom={cam.zoom} />
-        <GhibliGroundCover x={FIELD_SEAT.x} y={FIELD_SEAT.y + 4} w={180} lifeF={lf} s={0.6} preset="garden" part="front" />
-        {/* the field's grass in the near ground, waving */}
-        <GhibliGroundCover x={300} y={1010} w={700} lifeF={lf} s={1.5} preset="garden" litter={false} />
-        <GhibliGroundCover x={1560} y={1040} w={800} lifeF={lf} s={1.6} preset="garden" litter={false} />
-      </GhibliLayer>
-      <GhibliLayer depth={1}>
-        <GhibliAtmosphericHaze f={lf} intensity={0.75} seed={79} />
-      </GhibliLayer>
-      <GhibliGrade warmth={0.3} vignette={0.34} paperOpacity={0.2} bloomAt={[20, 14]} />
-    </>
-  );
+  /*
+   * (b) The field's end: the paddy runs up to a grass bund (আল) across the right of the frame; the debdaru stands on it
+   * at the bund's own scale (Balak seated at K 0.56 there: a ~10 m tree, the top out of frame), its foot hidden in grass
+   * and shrubs with a contact shadow and a cast shadow on the bund. Egrets in the paddy, egrets flying over, cloud
+   * shadows, the near paddy leaning with travelling gusts.
+   */
+  const drawField = (fr: number, cam: Cam) => {
+    const bundTop = (x: number) => BUND.y - 3 * Math.sin(x * 0.011) - 2 * Math.sin(x * 0.027 + 1);
+    const bx = Array.from({ length: 28 }, (_, i) => lerp(BUND.x0, BUND.x1, i / 27));
+    const topD = bx.map((x, i) => `${i ? "L" : "M"} ${r1(x)} ${r1(bundTop(x))}`).join(" ");
+    const botD = [...bx].reverse().map((x) => `L ${r1(x)} ${r1(bundTop(x) + 22)}`).join(" ");
+    return (
+      <>
+        <PaintedPlate href="images/ghibli_ep06/village_field_edge_back.png" />
+        <GhibliLayer depth={1}>
+          <ChilBird lf={lf} cx={760} cy={250} rx={170} ry={46} s={0.75} />
+          <EgretsFlying lf={lf} from={{ x: 2150, y: 300 }} to={{ x: 200, y: 200 }} period={420} phase={-(debdaru - 40)} count={3} s={0.62} />
+          <GhibliCloudShadows region={{ x: -240, y: 700, w: 2400, h: 520 }} lifeF={lf} speed={0.55} count={3} opacity={0.14} />
+        </GhibliLayer>
+        <GhibliLayer depth={1}>
+          <GhibliCharFilterDefs f={fr} dapple />
+          <defs>
+            <linearGradient id="s03-bund" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#8a9a4c" />
+              <stop offset="0.45" stopColor="#7d8442" />
+              <stop offset="1" stopColor="#6b5a34" />
+            </linearGradient>
+            <linearGradient id="s03-bund-fade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity={0} />
+              <stop offset="0.12" stopColor="#fff" stopOpacity={1} />
+              <stop offset="1" stopColor="#fff" stopOpacity={1} />
+            </linearGradient>
+            <mask id="s03-bund-mask" maskContentUnits="userSpaceOnUse">
+              <rect x={BUND.x0} y={BUND.y - 40} width={BUND.x1 - BUND.x0} height={90} fill="url(#s03-bund-fade)" />
+            </mask>
+          </defs>
+          {/* egrets wading in the paddy (their feet in the rice) */}
+          <Egret x={430} y={826} s={0.42} lf={lf} seed={1} />
+          <PaddyBand x0={380} x1={480} y={830} lf={lf} s={0.5} seed={11} density={5} />
+          <Egret x={610} y={792} s={0.36} lf={lf} seed={2} flip />
+          <PaddyBand x0={570} x1={650} y={796} lf={lf} s={0.42} seed={13} density={5} />
+          <Egret x={1215} y={800} s={0.36} lf={lf} seed={3} />
+          <PaddyBand x0={1180} x1={1250} y={804} lf={lf} s={0.42} seed={17} density={5} />
+          {/* the bund: earth face, grassy top, feathered where it meets the path */}
+          <g mask="url(#s03-bund-mask)">
+            <path d={`${topD} ${botD} Z`} fill="url(#s03-bund)" />
+            <path d={topD} stroke="#a7b468" strokeWidth={3} fill="none" opacity={0.6} />
+          </g>
+          <Verge pts={[[BUND.x0 + 60, BUND.y - 2, 0.42], [1300, BUND.y - 2, 0.5], [1700, BUND.y, 0.55], [2200, BUND.y - 2, 0.6]]} lf={lf} seed={401} ferns={0} flowers={2} />
+          {/* the debdaru on the bund: contact shadow, cast shadow to the right (sun upper left), shrubs round its foot */}
+          <ellipse cx={FIELD_TREE.x + 150} cy={FIELD_TREE.y + 4} rx={230} ry={14} fill="#2f3a1c" opacity={0.2} />
+          <ContactShadow x={FIELD_TREE.x} y={FIELD_TREE.y} rx={70} ry={9} opacity={0.4} castStretch={1.4} />
+          <SwayCutout file="images/ghibli_ep05/tree_debdaru_sketch.png" anchor={DEBDARU} x={FIELD_TREE.x} y={FIELD_TREE.y} h={FIELD_TREE.h} lf={lf} seed={91} amp={0.25} />
+          <GhibliDappledLight region={{ x: FIELD_TREE.x - 330, y: FIELD_TREE.y - 26, w: 640, h: 60 }} lifeF={lf} intensity={0.42} squash={0.35} />
+          <SwayCutout file={IMG.jhumko} anchor={ANCH.jhumko} x={FIELD_TREE.x + 92} y={FIELD_TREE.y + 4} h={150} lf={lf} seed={93} amp={0.7} />
+          <SwayCutout file={IMG.jaba} anchor={ANCH.jaba} x={FIELD_TREE.x + 200} y={FIELD_TREE.y + 2} h={140} lf={lf} seed={95} amp={0.7} />
+          <PondBankGroundCover
+            lifeF={lf}
+            patches={[
+              { x: FIELD_TREE.x + 10, y: FIELD_TREE.y + 4, w: 200, s: 0.62, ferns: 2, flowers: 2, seed: 411 },
+              { x: FIELD_TREE.x + 170, y: FIELD_TREE.y + 6, w: 180, s: 0.6, ferns: 1, flowers: 2, seed: 413 },
+              { x: 1240, y: BUND.y + 2, w: 220, s: 0.55, ferns: 1, flowers: 2, seed: 417 },
+              { x: 1960, y: BUND.y + 6, w: 260, s: 0.62, ferns: 1, flowers: 2, seed: 419 },
+            ]}
+          />
+          <Ep05SeatedBalak x={FIELD_SEAT.x} y={FIELD_SEAT.y} s={FIELD_SEAT.s} f={fr} lifeF={lf} flip pose="sitCross" expression="serene" face={{ eyesDown: 0.25, smile: 0.08 }} zoom={cam.zoom} />
+          <PondBankGroundCover lifeF={lf} shadows={false} patches={[{ x: FIELD_SEAT.x, y: FIELD_SEAT.y + 6, w: 120, s: 0.5, ferns: 0, flowers: 2, seed: 421 }]} />
+          {/* the bund's front face half-hidden in paddy */}
+          <PaddyBand x0={BUND.x0 + 40} x1={BUND.x1} y={BUND.y + 30} lf={lf} s={0.5} seed={23} density={6} />
+          {/* the near paddy leaning in the gusts */}
+          <PaddyBand x0={240} x1={2020} y={1070} lf={lf} s={1.1} seed={29} />
+          <PaddyBand x0={240} x1={2020} y={1128} lf={lf} s={1.45} seed={31} density={6} />
+        </GhibliLayer>
+        <GhibliLayer depth={1}>
+          <GhibliAtmosphericHaze f={lf} intensity={0.7} seed={79} />
+        </GhibliLayer>
+        <GhibliGrade warmth={0.3} vignette={0.34} paperOpacity={0.2} bloomAt={[20, 14]} />
+      </>
+    );
+  };
 
   const drawRiver = (fr: number, cam: Cam) => (
     <>
-      {/* the Padma card re-graded from sunset to afternoon gold: magenta pulled toward amber, a little desaturated */}
-      <GhibliLayer depth={1}>
-        <defs>
-          <filter id="s03-afternoon" colorInterpolationFilters="sRGB">
-            <feColorMatrix type="hueRotate" values="10" />
-            <feColorMatrix type="saturate" values="0.55" />
-            <feComponentTransfer>
-              <feFuncR type="linear" slope="1.0" intercept="0.03" />
-              <feFuncG type="linear" slope="1.0" intercept="0.02" />
-              <feFuncB type="linear" slope="0.94" intercept="0.0" />
-            </feComponentTransfer>
-          </filter>
-          <linearGradient id="s03-bank-fade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity={0} />
-            <stop offset="0.16" stopColor="#fff" stopOpacity={1} />
-            <stop offset="1" stopColor="#fff" stopOpacity={1} />
-          </linearGradient>
-          <mask id="s03-bank-mask" maskContentUnits="userSpaceOnUse">
-            <rect x={-240} y={826} width={2400} height={440} fill="url(#s03-bank-fade)" />
-          </mask>
-        </defs>
-        <image
-          href={staticFile("images/ghibli_ep05/card_outro_padma_sketch.png")}
-          x={PLATE_RECT.x}
-          y={PLATE_RECT.y}
-          width={PLATE_RECT.w}
-          height={PLATE_RECT.h}
-          preserveAspectRatio="xMidYMid slice"
-          filter="url(#s03-afternoon)"
-        />
-        <RiverGlints lf={lf} x0={-100} x1={2000} y0={640} y1={840} />
-        <SailBoat x={760 - lf * 0.12} y={668} s={0.62} lf={lf} />
-        <ChilBird lf={lf} cx={540} cy={200} rx={120} ry={30} s={0.5} period={380} phase={1.4} />
-      </GhibliLayer>
-      <GhibliLayer depth={1}>
-        <GhibliCharFilterDefs f={fr} dapple />
-        {/* the near bank, feathered into the water (no hard seam), a damp edge and reeds along it */}
-        <path d="M -240 842 Q 400 836 960 846 T 2160 840 L 2160 862 L -240 862 Z" fill="#8a7650" opacity={0.28} />
-        <image href={staticFile("images/ghibli_ep05/grove_floor_sketch.png")} x={-240} y={826} width={2400} height={440} preserveAspectRatio="none" mask="url(#s03-bank-mask)" />
-        {/* the kingfisher's stake at the water's edge */}
+      <RiverbankLiving f={fr} lifeF={lf} light="day" balak={RIVER_SEAT} tree={RIVER_TREE}>
         <path d={`M ${KF_PERCH.x + 2} ${KF_PERCH.y + 2} L ${KF_PERCH.x + 6} ${KF_PERCH.y + 92}`} stroke="#5a4028" strokeWidth={4} strokeLinecap="round" />
         <PondKingfisher f={fr} lifeF={lf} perch={KF_PERCH} target={KF_TARGET} diveAt={p5.from + 2} s={0.9} />
-        <GhibliCutout file="images/ghibli_ep05/tree_jamun_sketch.png" anchor={JAMUN} x={RIVER_TREE.x} y={RIVER_TREE.y} targetHeight={RIVER_TREE.h} />
-        <GhibliDappledLight region={{ x: RIVER_SEAT.x - 260, y: RIVER_SEAT.y - 30, w: 620, h: 80 }} lifeF={lf} intensity={0.5} squash={0.38} />
         <FallenJamun x={RIVER_SEAT.x - 92} y={RIVER_SEAT.y + 10} />
         <FallenJamun x={RIVER_SEAT.x + 120} y={RIVER_SEAT.y + 18} s={0.9} />
         <Ep05SeatedBalak x={RIVER_SEAT.x} y={RIVER_SEAT.y} s={RIVER_SEAT.s} f={fr} lifeF={lf} flip pose="sitCross" expression="serene" face={{ eyesDown: 0.15, smile: 0.12 }} zoom={cam.zoom} />
-        <GhibliGroundCover x={RIVER_SEAT.x + 40} y={RIVER_SEAT.y + 6} w={360} lifeF={lf} s={0.9} preset="pond" part="front" />
-        <GhibliGroundCover x={200} y={852} w={760} lifeF={lf} s={0.9} preset="pond" litter={false} />
-        <GhibliGroundCover x={980} y={856} w={420} lifeF={lf} s={0.8} preset="pond" litter={false} />
-        <GhibliGroundCover x={1900} y={852} w={420} lifeF={lf} s={0.9} preset="pond" litter={false} />
-      </GhibliLayer>
-      <GhibliLayer depth={1}>
-        <GhibliAtmosphericHaze f={lf} intensity={0.6} seed={83} />
-      </GhibliLayer>
+      </RiverbankLiving>
       <GhibliGrade warmth={0.36} vignette={0.36} paperOpacity={0.2} bloomAt={[30, 30]} />
     </>
   );
 
   const drawShot = (shot: Shot3, fr: number) => {
     const raw = camAt(fr, shot);
-    if (shot.view === "grove") return drawGrove(fr, raw);
     const cam = plateKeep({ ...raw, focus: 1, dof: 0 }, PLATE_RECT);
     const cu = shot.view === "yard" ? S03_CU_DETAILS.find((d) => d.match(shot.name) && cuDetailActive(cam.zoom, d.zoom)) : undefined;
     const body =
@@ -814,9 +1493,11 @@ export const Scene03RewriteSixAndAlone: React.FC = () => {
         ? drawYard(fr, cam, shot.name)
         : shot.view === "path"
           ? drawPath(fr, cam)
-          : shot.view === "field"
-            ? drawField(fr, cam)
-            : drawRiver(fr, cam);
+          : shot.view === "grove"
+            ? drawGrove(fr, cam)
+            : shot.view === "field"
+              ? drawField(fr, cam)
+              : drawRiver(fr, cam);
     return (
       <AbsoluteFill style={{ background: "#e6cfa4", overflow: "hidden" }}>
         <GhibliStage cam={cam} background="#e6cfa4" stable={Boolean(cu)}>

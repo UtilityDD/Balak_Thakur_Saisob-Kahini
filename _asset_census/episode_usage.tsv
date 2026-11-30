@@ -1,0 +1,71 @@
+episode	scene	place_id	place_bn	set_component_or_plate	asset_kind	status	problem
+1	00_intro	padma_night	পদ্মা রাত (মেদিনীমণ্ডল)	AmavasyaSky+PadmaNight+FarBank+NearVillage (Exteriors.tsx)	set_svg	BUILT_SVG	
+1	01_village	baidik_bari_exterior	বৈদিক বাড়ি বাইরে (মেদিনীমণ্ডল)	BaidikBariDay+VillageFields (S01_DaySets.tsx)	set_svg	BUILT_SVG	shared STO-02
+1	02_diwali	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন	CourtyardBack+CourtyardFloor (Interiors.tsx)	set_svg	BUILT_SVG	shared STO-03; Kali Puja night
+1	02_diwali	kali_mandap	কালী মণ্ডপ	KaliMandap (Sacred.tsx)	prop_set_svg	BUILT_SVG	
+1	03_arrival	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন	CourtyardBack+CourtyardFloor+KaliMandap+TulsiMancha	set_svg	BUILT_SVG	
+1	04_ulu	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন	CourtyardBack+CourtyardFloor+KaliMandap+Dhak	set_svg	BUILT_SVG	ulu / dhak
+1	05_rain	sutika_room	সুতিকা ঘর	SutikaRoom+Rain (S05_Sets.tsx); CourtyardBack/Floor inserts	set_svg	BUILT_SVG	
+1	05_rain	baidik_bari_lane	বৈদিক বাড়ির গলি	LaneBackdrop+LaneWall (Exteriors.tsx)	set_svg	BUILT_SVG	
+1	06_thakurma	thakurma_room	ঠাকুরমার ঘর	RoomWall+RoomFloor+Khat+ElevenLights (S06_Room.tsx)+KaliMandap	set_svg	BUILT_SVG	
+1	07_flowers	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (ভোর)	CourtyardBack+CourtyardFloor+TulsiMancha	set_svg	BUILT_SVG	dawn courtyard
+1	08_closing	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (ভোর)	CourtyardBack+CourtyardFloor+TulsiMancha	set_svg	BUILT_SVG	
+1	08_closing	padma_night	পদ্মা রাত	AmavasyaSky+PadmaNight (outro)	set_svg	BUILT_SVG	
+2	01_shashthi_mystery	baidik_bari_exterior	বৈদিক বাড়ি (ষষ্ঠী)	BaidikBariDay+VillageFields	set_svg	BUILT_SVG	opens on Medinimandal line
+2	01c_mother_lap	sutika_room	মায়ের কোল / ঘর	Madur (S05); interior staging	set_svg	BUILT_SVG	reuses Ep1 room pieces
+2	01d_shashthi_rain	baidik_bari_exterior	বৈদিক বাড়ি বৃষ্টি	BaidikBariDay+Rain+fields path+Shashthi altar props	set_svg	BUILT_SVG	flooded path; guests cannot come
+2	01d2_hands_miracle	vedic_shashthi_room	ষষ্ঠী পূজার ঘর	inline room SVG (asans/plates/ghot)	set_svg	BUILT_SVG	not a shared set file
+2	01e_father_letter	baidik_bari_exterior	বৈদিক বাড়ি বৃষ্টির দিন	BaidikBariDay+WetCourtyard+CourtyardBack/Floor through door	set_svg	BUILT_SVG	dak-peon; farewell
+2	02a0_journey	journey_riverside	উজানচর যাত্রা (নদীর ধার)	Scene02a0Journey custom SVG (cart/paddy/boats)	set_svg	BUILT_SVG	music-led; no ferry
+2	02a_ujanchar	ujanchar_aerial	উজানচর কৃষ্ণনগর (আকাশদৃশ্য)	Scene02aUjanchar custom jungle-ring aerial	set_svg	BUILT_SVG	
+2	02_fox_and_bagha	ujanchar_night_kitchen	উজানচর রান্নাঘর/শিশুঘর (রাত)	Scene02Fox inline kitchen+khat (TulsiMancha/Khat borrowed)	set_svg	BUILT_SVG	not UjancharHouse shared set
+2	03_lemon_tree_goshaap	ujanchar_house_courtyard	উজানচর বাড়ি উঠোন (গো-সাপ)	UjancharHouse pieces + Scene03Goshaap courtyard SVG	set_svg	BUILT_SVG	shared STO-10/11; lemon tree corner
+2	04_rice_pot	ujanchar_house_courtyard	উজানচর বাড়ি (ভাতের হাঁড়ি)	UjancharHouse / courtyard staging	set_svg	BUILT_SVG	
+3	01_sharad_flower	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (শরৎ ভোর)	CourtyardBack+CourtyardFloor+TulsiMancha (SVG)	set_svg	BUILT_SVG	STO-18; not Ujanchar
+3	01_sharad_flower_ghibli	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (ভোর বাগান)	ghibli_ep03 courtyard_back/floor + tulsi + jaba/jhumko/shiuli	plate_set	BUILT_PLATE	dawn garden rewrite
+3	02_flowers_on_own_feet	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (তুলসীতলা)	CourtyardBack+CourtyardFloor+TulsiMancha	set_svg	BUILT_SVG	five-year-old plate Balak
+3	02_tulsi_courtyard_ghibli	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (তুলসি)	ghibli_ep03 courtyard + tulsi_mancha_sketch	plate_set	BUILT_PLATE	
+4	01_clay_shiva	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (মাটির শিব)	VedicCourtyardDay (VedicHouseDay.tsx)	set_svg	BUILT_SVG	clay Shiva+doll SVG props
+4	01_clay_shiva_ghibli	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন	ghibli_ep04 courtyard_back/floor + tulsi + pillars	plate_set	BUILT_PLATE	
+4	02_gobinda_pond	vedic_pond	বৈদিক পুকুর (গোবিন্দ)	VedicPondDay (VedicHouseDay.tsx)	set_svg	BUILT_SVG	mandar tree; Gobinda prop
+4	02_gobinda_pond_ghibli	vedic_pond	বৈদিক পুকুর	ghibli_ep04 pond_water + far_bank + mandar + ghat + banana	plate_set	BUILT_PLATE	
+4	02b_thakurma	vedic_inner_courtyard	বৈদিক বাড়ির উঠোন (বিকেল)	VedicCourtyardDay afternoon	set_svg	BUILT_SVG	
+4	03_coconut_abhishek	vedic_shrine	ঠাকুরঘর / বারান্দা	VedicShrineVeranda+ThakurGhar (VedicHouseDay.tsx)	set_svg	BUILT_SVG	priest Bhagabati; coconut
+4	03_05_06_shrine_ghibli	vedic_shrine	ঠাকুরঘর	ghibli_ep04 thakur_ghar_interior + deity_khat + shrine_arch	plate_set	BUILT_PLATE	
+5	01_tortoise_play	krishnanagar_kachari	কৃষ্ণনগর কাছারি (কম্পাউন্ড/কোণ)	KrishnanagarKachari compound+corner (SVG)	set_svg	BUILT_SVG	STO-20; Tortoise SVG
+5	01_tortoise_ghibli	krishnanagar_kachari	কৃষ্ণনগর কাছারি	GhibliKachariSet + ghibli_ep05 kachari_front/mud_house plates	plate_set	BUILT_PLATE	
+5	02_banana_grove_cow	kachari_banana_grove	কাছারির কলাবাগান	KrishnanagarKachari view=grove + GentleCow	set_svg	BUILT_SVG	
+5	02_banana_grove_ghibli	kachari_banana_grove	কাছারির কলাবাগান	GhibliKachariSet grove + banana_clump_sketch	plate_set	BUILT_PLATE	
+5	99_outro_svg	ujanchar_house_courtyard	উজানচর বাড়ি বারান্দা (এপ৬ ঝলক)	UjancharHouse dawn light	set_svg	BUILT_SVG	
+5r	01_kachari_chat	krishnanagar_kachari	কৃষ্ণনগর কাছারি কম্পাউন্ড	GhibliKachariSet compound	plate_set	BUILT_PLATE	kept-house rebuild 2026-11-28
+5r	01_kachari_chat	ujanchar_family_veranda	উজানচর পরিবারের বারান্দা	ghibli_ep06/ujanchar_veranda_back.png + madur	plate	BUILT_PLATE	layout marks ep05r_layout
+5r	02_tortoise_binoy	binoy_corner_room	বিনয়ের কোণঘর	GhibliKachariSet corner + mud_house_corner/main	plate_set	BUILT_PLATE	
+5r	03_six_and_alone	ujanchar_family_veranda	উজানচর উঠোন/বারান্দা	ujanchar_veranda_back.png	plate	BUILT_PLATE	stand-in noted in scene header
+5r	03_six_and_alone	ujanchar_village_lane	উজানচর গলি	ghibli_ep06/village_lane_back.png	plate	BUILT_PLATE	
+5r	03_six_and_alone	kachari_banana_grove	কলাবাগান (শান্ত স্থান)	Ghibli grove floor+banana clumps	plate_set	BUILT_PLATE	
+5r	03_six_and_alone	field_end_debdaru	মাঠের শেষ দেবদারু	village_field_edge_back + tree_debdaru_sketch	plate+cutout	BUILT_PLATE	cutout exists; composed on field plate
+5r	03_six_and_alone	riverbank_jamun	নদীর ধার জামগাছতলা	Ep05RiverLife on Padma plate + tree_jamun_sketch	stand_in_set	STAND_IN	riverbank_jam_back.png MISSING; Padma reused
+5r	04_cucumber_bamboo	kachari_banana_grove	কলাবাগান (শসা/বাঁশ)	GhibliKachariSet grove + CucumberTrellis SVG	plate_set	BUILT_PLATE	
+5r	05_sereshta_gossip	kachari_veranda_office	কাছারি বারান্দা অফিস	kachari_front_sketch drawn as office floor	stand_in_set	STAND_IN	kachari_veranda_inside_sketch.png MISSING
+5r	05_sereshta_gossip	riverbank_jamun	নদীর ধার (সূর্যাস্ত)	Ep05RiverLife sunset + jamun	stand_in_set	STAND_IN	same missing riverbank plate
+5r	99_outro	riverbank_jamun	নদীর ধার (এপ৬ ঝলক)	Ep05RiverLife / glimpse plates	stand_in_set	STAND_IN	
+6	01_saving_brother	ujanchar_village_lane	উজানচর গলি	UjancharVillageField view=lane	set_svg	BUILT_SVG	
+6	01_saving_brother	ujanchar_house_courtyard	উজানচর বাড়ি উঠোন	UjancharHouse dawn-as-afternoon	set_svg	BUILT_SVG	empty brass plates; khadam
+6	02_treasurer	ujanchar_playing_field	উজানচর খেলার মাঠ	UjancharVillageField field/house/lane	set_svg	BUILT_SVG	treasurer; friend's house; sweet stall
+6	99_outro	lababu_pathshala	লববাবুর পাঠশালা (ঝলক)	LababuPathshala.tsx (tin chouchala SVG)	set_svg	BUILT_SVG	book-correct tin in SVG glimpse
+6r	01_two_brothers	ujanchar_village_lane	উজানচর গলি	ghibli_ep06/village_lane_back.png	plate	BUILT_PLATE	
+6r	01_two_brothers	ujanchar_family_veranda	উজানচর উঠোন	ghibli_ep06/ujanchar_veranda_back.png	plate	BUILT_PLATE	
+6r	02_saving_brother	ujanchar_family_veranda	উজানচর বাড়ি	ujanchar_veranda_back.png	plate	BUILT_PLATE	
+6r	03_detached_boy	ujanchar_playing_field	খেলার মাঠ	village_field_edge_back + field life	plate	BUILT_PLATE	
+6r	04_dheki_ghar	dheki_ghar_mango	ঢেকীঘর + আমগাছ	ujanchar_veranda_back + tree_mango + SVG thatch shed	stand_in_set	WRONG_PLACE	needs dheki_ghar_mango_courtyard.png; family veranda is wrong place
+6r	05_field_treasurer	ujanchar_playing_field	খেলার মাঠ / বন্ধুর বাড়ি	village_field_edge_back + haystacks; lane + friend_house_front	plate+cutout	BUILT_PLATE	
+6r	06_fitting_lesson	ujanchar_playing_field	মাঠের আমগাছতলা	village_field_edge_back + tree_mango_sketch	plate+cutout	STAND_IN	mango-tree playground is cutout on field plate; ok for now
+6r	99_outro	lababu_pathshala	লববাবুর পাঠশালা ঝলক	ghibli_ep06/glimpse_ep07_pathshala.png	plate	STAND_IN	thatch shed plate; book wants tin chouchala
+7r	01_pathshala_rules	lababu_pathshala	লববাবুর পাঠশালা	glimpse_ep07_pathshala + SVG TinRoof/PaintedBackWall overlay	stand_in_set	STAND_IN	plate is thatch; tin drawn over; missing pathshala_chouchala_exterior + interior_3tiers
+7r	01_pathshala_rules	ujanchar_village_lane	দান/চ্যারিটি ভিগনেট	village_lane_back.png	plate	BUILT_PLATE	
+7r	01_pathshala_rules	ujanchar_playing_field	মাঠ (দূর শবযাত্রা)	village_field_edge_back.png	plate	BUILT_PLATE	
+7r	02_ma_chhute	lababu_pathshala	পাঠশালা ভিতর	glimpse_ep07_pathshala.png	plate	STAND_IN	thatch not tin
+7r	02_ma_chhute	ujanchar_kitchen	উজানচর রান্নাঘর (চুলা)	ujanchar_veranda_back + ink-SVG chulha	stand_in_set	STAND_IN	ujanchar_kitchen_hearth_interior.png MISSING
+7r	03_inspector	lababu_pathshala	পাঠশালা (ইন্সপেক্টর)	glimpse_ep07_pathshala.png	plate	STAND_IN	thatch not tin; debdaru garlands prop later
+7r	99_outro	ujanchar_village_lane	পাঠশালা উঠোন স্ট্যান্ড-ইন	village_lane_back.png	plate	STAND_IN	pathshala yard plate not painted
+7r	99_outro	ujanchar_family_veranda	এপ৮ ঝলক (আনন্দ মাস্টার)	ujanchar_veranda_back.png	plate	STAND_IN	glimpse_ep08_ananda_master.png MISSING

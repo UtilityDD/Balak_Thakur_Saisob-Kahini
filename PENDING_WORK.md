@@ -1,20 +1,23 @@
 # Pending work — live handoff (read this first when resuming)
 
 Any agent (Claude, Cursor, another machine) picking this project up: start here. Keep this file current.
-Last updated: **2026-11-30 17:50** (stopped so the director can resume from another machine).
+Last updated: **2026-11-30 20:45** (started the 39 missing nature SVGs).
 
 ## Resume here (2026-11-30 evening)
 
+- **Nature kit (census MISSING × 39):** SVG props in `nature/SvgNatureMissing.tsx`. Review as **animated scenes**: `Nature-trees`, `Nature-plants`, `Nature-water`, `Nature-creatures`, `Nature-particles` on localhost:3100. Shiuli rebuilt to series craft (`ShiuliPlant` = VillageYardLife shrub + denser `GhibliInkBloom`; falling/carpet use the same ink bloom). Stills `plants_v4_f48.png`, `particles_v4_f48.png`. Not approved; not wired into places yet.
+
+
 Code is on branch `feat/ep01-polish-and-rules`. This laptop's checkout is `E:\Codes\Balak_Thakur_Production`. Pull that branch. Do not use `feat/cinematic-animation` for this library work. Bundles (`bundle_*`) and review stills (`check_lib/`) were not pushed; they are local only. Render stills with `bash lib_one.sh <NN> <tag> <frames...>` from the production root. Studio for the library is `npx remotion studio src/library_samples/entry.tsx --port 3100` from `remotion_studio`. The list uses scene names (`Ujanchar-house`, `Krishnanagar-kachari`, `Lababus-pathshala`, `Binoys-house`, `Friends-house`, `Birth-room`, and the rest). The picture title is the Bengali scene name. Do not start a second studio. Do not commit unless the director asks.
 
-Frame 48 has been looked at. None of these is approved. Frames 0 and 95 are not rendered.
+Frame 48 looked at for the Cursor places below; not approved. Frames 0/95 rendered for 14/10/15 polish tags.
 
 - Kachari (`s02_clerk_f48.png`): side wall and separated figures are in. The clerk is still in the air above the chair. `CHAIR_SEAT_Y` is still `VERANDA_Y - 92`. Lower him onto the seat board, then look again.
-- Birth room (`s15_w20_f48.png`): bed has legs and a lamp. A grass strip is still along the bottom, and the water pot does not read.
+- Birth room (2026-11-30 night): SampleShell mid grass no longer shows (earth apron under the standing line). Kolshi on the packed floor at the charpai foot. Stills `check_lib/redo/s15_polish3_f0.png`, `s15_polish3_f48.png`, `s15_polish3_f95.png`. Not approved — check kolshi reads clear of the bed leg.
 - Pathshala (`s03_w20_f48.png`): tin roof, three tiers, side end, path, school things. Still mostly a front. Corner trees sit behind the roof.
-- Binoy (`s10_w20_f48.png`): thatch courses, short path, the two boys are apart. The side is only a short return.
-- Friend's house (`s14_w20_f48.png`): narrower than Binoy, steep roof, boy clear of the post. Waiting for a look, not a redraw.
-- Titash (`s05_prem4_f0/f48/f95.png`): waiting for review. The boat is on the grass, the water is calmer than the pond, and the steps are a small stair.
+- Binoy (2026-11-30 night): side wall/roof return deepened. Stills `check_lib/redo/s10_polish2_f0.png`, `s10_polish2_f48.png`, `s10_polish2_f95.png`. Not approved.
+- Friend's house (2026-11-30 night): worn path to the door. Stills `check_lib/redo/s14_polish_f0.png`, `s14_polish_f48.png`, `s14_polish_f95.png`. Not approved.
+- Titash (2026-11-30 night): director dropped the river steps (not needed for the story). Landing is a worn earth path into the পঙ্করি; gayali ferry, পানকৌড়ি, mud apron stay. Stills `check_lib/redo/s05_path3_f0.png`, `s05_path3_f48.png`, `s05_path3_f95.png`. Not approved.
 - Do not redraw Claude's places unless the director says so: 04 pond, 06 Vedic house, 07 shrine, 08 lemon court, 09 kitchen, 11 banana grove, 13 dheki shed, 16 Medini lane, 17 Ujanchar lane, 18 Gayali haat. The dheki fault is Charu's foot not reading on the beam.
 
 Everything below "Older notes" is the 2026-11-24 handoff and is kept for history only.

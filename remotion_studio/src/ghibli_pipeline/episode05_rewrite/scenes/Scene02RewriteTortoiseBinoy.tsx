@@ -1,20 +1,31 @@
-import React from "react";
-import { useCurrentFrame } from "remotion";
-import { clamp, EASE, lerp, makeActing, noise1, track, type EaseName } from "../../../cinematic/core/anim";
+import React, { useId } from "react";
+import { staticFile, useCurrentFrame } from "remotion";
+import { clamp, EASE, hash, lerp, makeActing, noise1, safeId, track, type EaseName } from "../../../cinematic/core/anim";
 import type { Cam } from "../../../cinematic/core/Stage";
+import { Sparrow } from "../../../cinematic/life/VillageLife";
+import { ujancharBgBlur } from "../../../cinematic/sets/UjancharHouse";
+import { GhibliDappledLight, GhibliDustPuff, GhibliGroundCover } from "../../core/GhibliLifeKit";
+import { PondBankGroundCover, PondButterflies } from "../../episode04/Ep04PondLife";
+import { GHIBLI_ANCHORS as EP03_ANCHORS } from "../../episode03/plateAnchors";
+import { GHIBLI_ANCHORS as EP04_ANCHORS } from "../../episode04/plateAnchors";
+import { GHIBLI_ANCHORS as EP05_ANCHORS } from "../../episode05/plateAnchors";
 import { tortoiseAt as tortoisePlace, tortoiseBiteKeys, tortoiseGrips, tortoiseHead, type TortoiseProps } from "../../../cinematic/animals/Tortoise";
 import { MOUTH_REST } from "../../../cinematic/rig/lipsync";
 import { BASE_POSE, GESTURES5, GESTURES6, headShake, jabPulse, shoutMouth, walkPose, walkTravel, type Pose, type PuppetAnchors, type WalkOpts } from "../../../cinematic/rig/Puppet";
 import { sighCurve, type SeatedChildProps, type SeatedExpression, type SeatedPose, seatedChildHands } from "../../../episode03/rig/SeatedChild";
-import { GhibliCharFilterDefs, GhibliLayer, GhibliStage } from "../../GhibliStage";
+import { ContactShadow, GhibliAtmosphericHaze, GhibliCharFilterDefs, GhibliCutout, GhibliLayer, GhibliPreload, GhibliStage } from "../../GhibliStage";
 import { GhibliFootstepDust } from "../../core/GhibliAtmosphere";
-import { GhibliDustPuff } from "../../core/GhibliLifeKit";
 import { ghibliStrideOf, ghibliWalkSpot, zoomProportionalDof } from "../../core/ghibliMotion";
 import { mouthFromRms } from "../../episode04/Ep04GhibliShared";
 import {
-  GhibliKachariBackdrop,
-  GhibliKachariFloorLayer,
+  EP05_GHIBLI_PRELOAD,
+  GhibliKachariBackLayer,
   GhibliKachariForegroundAndGrade,
+  GhibliKachariJungleLayer,
+  GhibliKachariMidLayer,
+  GhibliKachariSkyLayer,
+  GhibliKachariTreesLayer,
+  GhibliTippedBasket,
   KACHARI,
   KACHARI_BG,
   kachariKeepInSet,
@@ -591,6 +602,584 @@ const FB_SHOTS: Shot[] = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* The green homestead (fine-tune pass 2026-11-28)                     */
+/* ------------------------------------------------------------------ */
+/*
+ * Bengal village nature over the stand-in corner set, so the poor household reads lush and alive (director's note):
+ * areca palms and banana clumps behind the houses (0.56 / 0.6), a tulsi mancha with marigolds by the house, a blue
+ * aparajita creeper on the fence, a doel on the mancha rim and a myna pair on the house ground (0.65), hibiscus
+ * (jaba) bushes and marigold clumps along the far edge of the yard (floor, depth 1), sparrows pecking, butterflies on
+ * the flowers, dappled leaf light, and a few blurred grass and flower sprigs at the bottom frame corners. The floor is
+ * redrawn as one receding plane: a finer, foreshortened band of the same grass painting at the far edge, feathered
+ * into the house ground (no flat band with a hard top edge) and into the near grass. Everything alive runs on lifeF.
+ * Nothing is placed across the tortoise action (x 560..1000 on the floor) or behind a speaking face.
+ */
+
+const INK = "#3A2618";
+const n1 = (v: number) => v.toFixed(1);
+const FLOOR_IMG = "images/ghibli_ep05/yard_earth_floor_sketch.png";
+const NATURE_PRELOAD = [
+  FLOOR_IMG,
+  "images/ghibli_ep05/banana_clump_sketch.png",
+  "images/ghibli_ep03/tree_jaba_sketch.png",
+  "images/ghibli_ep04/tulsi_mancha_ep04_sketch.png",
+] as const;
+
+/** Tulsi mancha (0.65, by the right end of the house) and its rim corner, where the doel perches. */
+const TULSI = { x: 1470, y: 884, h: 236 };
+const TULSI_W = TULSI.h * (EP04_ANCHORS.tulsi_mancha_ep04_sketch.width / EP04_ANCHORS.tulsi_mancha_ep04_sketch.height);
+const TULSI_RIM = { x: TULSI.x + TULSI_W * 0.29, y: TULSI.y - TULSI.h * 0.63 };
+/** Hibiscus bushes on the floor's far edge (clear of Binoy's entrance in the flashback and of the tortoise action). */
+const JABA_BUSHES = [
+  { x: 60, y: 894, h: 262, flip: false },
+  { x: 1700, y: 896, h: 250, flip: true },
+];
+
+/** An areca (supari) palm: a slim ringed trunk and a crown of arching feathery fronds that sways slowly. */
+const ArecaPalm: React.FC<{ x: number; y: number; h: number; lifeF: number; seed: number; lean?: number }> = ({ x, y, h, lifeF, seed, lean = 0 }) => {
+  const sway = Math.sin(lifeF * 0.019 + seed) * 1.1 + noise1(lifeF * 0.011, seed) * 0.9;
+  const top = { x: x + lean * h, y: y - h };
+  const c = { x: x + lean * h * 0.25 + h * 0.02, y: y - h * 0.55 };
+  const w0 = h * 0.017;
+  const w1 = h * 0.009;
+  const at = (u: number) => {
+    const m = 1 - u;
+    return { x: m * m * x + 2 * m * u * c.x + u * u * top.x, y: m * m * y + 2 * m * u * c.y + u * u * top.y };
+  };
+  const trunk = `M ${n1(x - w0)} ${n1(y)} Q ${n1(c.x - (w0 + w1) / 2)} ${n1(c.y)} ${n1(top.x - w1)} ${n1(top.y)} L ${n1(top.x + w1)} ${n1(top.y)} Q ${n1(c.x + (w0 + w1) / 2)} ${n1(c.y)} ${n1(x + w0)} ${n1(y)} Z`;
+  const fronds = Array.from({ length: 9 }, (_, i) => {
+    const a = (-168 + i * 19.5 + (hash(seed + i) - 0.5) * 10) * (Math.PI / 180);
+    const L = h * (0.25 + hash(seed * 2 + i) * 0.07);
+    const flap = Math.sin(lifeF * 0.05 + i * 1.3 + seed) * 2.2;
+    const tip = { x: top.x + Math.cos(a) * L, y: top.y + Math.sin(a) * L * 0.75 + L * 0.42 + flap };
+    const mid = { x: top.x + Math.cos(a) * L * 0.55, y: top.y + Math.sin(a) * L * 0.55 - L * 0.06 };
+    return { i, tip, mid, L };
+  });
+  return (
+    <g pointerEvents="none">
+      <path d={trunk} fill="#b9ad92" stroke={INK} strokeWidth={0.9} strokeOpacity={0.55} />
+      <path d={trunk} fill="#7c6a50" opacity={0.18} transform={`translate(${n1(w0 * 0.5)} 0)`} />
+      {Array.from({ length: 20 }, (_, k) => {
+        const p = at((k + 0.6) / 21);
+        const w = lerp(w0, w1, (k + 0.6) / 21);
+        return <path key={k} d={`M ${n1(p.x - w)} ${n1(p.y)} q ${n1(w)} ${n1(1.6)} ${n1(w * 2)} 0`} stroke={INK} strokeWidth={0.6} strokeOpacity={0.35} fill="none" />;
+      })}
+      {/* the green crown shaft and the nut bunch */}
+      <path d={`M ${n1(top.x - w1 * 1.3)} ${n1(top.y + h * 0.06)} L ${n1(top.x - w1)} ${n1(top.y)} L ${n1(top.x + w1)} ${n1(top.y)} L ${n1(top.x + w1 * 1.3)} ${n1(top.y + h * 0.06)} Z`} fill="#6f8a45" />
+      {Array.from({ length: 7 }, (_, k) => (
+        <circle key={k} cx={n1(top.x + w1 * 1.6 + (k % 3) * 2.6)} cy={n1(top.y + h * 0.075 + Math.floor(k / 3) * 2.8)} r={1.9} fill={k % 2 ? "#d9902e" : "#a8a43c"} stroke={INK} strokeWidth={0.35} strokeOpacity={0.5} />
+      ))}
+      <g transform={`rotate(${sway.toFixed(2)} ${n1(top.x)} ${n1(top.y)})`}>
+        {fronds.map(({ i, tip, mid, L }) => {
+          const n = 15;
+          const leaflets = Array.from({ length: n }, (_, k) => {
+            const u = (k + 1) / (n + 1);
+            const m = 1 - u;
+            const px = m * m * top.x + 2 * m * u * mid.x + u * u * tip.x;
+            const py = m * m * top.y + 2 * m * u * mid.y + u * u * tip.y;
+            const ll = L * 0.17 * (1 - u * 0.55);
+            return (
+              <g key={k}>
+                <path d={`M ${n1(px)} ${n1(py)} q ${n1(-ll * 0.35)} ${n1(ll * 0.4)} ${n1(-ll * 0.2)} ${n1(ll)}`} stroke={k % 2 ? "#5b7a38" : "#6e8f45"} strokeWidth={1.3} fill="none" strokeLinecap="round" />
+                <path d={`M ${n1(px)} ${n1(py)} q ${n1(ll * 0.35)} ${n1(ll * 0.4)} ${n1(ll * 0.22)} ${n1(ll)}`} stroke={k % 2 ? "#4f6e32" : "#7a9a4c"} strokeWidth={1.3} fill="none" strokeLinecap="round" />
+              </g>
+            );
+          });
+          return (
+            <g key={i}>
+              {leaflets}
+              <path d={`M ${n1(top.x)} ${n1(top.y)} Q ${n1(mid.x)} ${n1(mid.y)} ${n1(tip.x)} ${n1(tip.y)}`} stroke="#58703a" strokeWidth={1.4} fill="none" />
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  );
+};
+
+/** A painted banana clump cut-out with a slow sway, grounded. */
+const BananaCutout: React.FC<{ x: number; y: number; h: number; lifeF: number; seed: number; flip?: boolean }> = ({ x, y, h, lifeF, seed, flip = false }) => {
+  const sway = 1.0 * Math.sin(lifeF * 0.024 + seed) + 0.45 * noise1(lifeF * 0.018, 100 + seed);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1) rotate(${sway.toFixed(2)} 0 ${-h * 0.3}) translate(${-x} ${-y})`}>
+      <ContactShadow x={x} y={y} rx={h * 0.13} ry={h * 0.02} opacity={0.22} sunDir={-1} />
+      <GhibliCutout file="images/ghibli_ep05/banana_clump_sketch.png" anchor={EP05_ANCHORS.banana_clump_sketch} x={x} y={y} targetHeight={h} />
+    </g>
+  );
+};
+
+/** A marigold (gãda) clump: ferny dark leaves, stems and orange and yellow pom-pom flowers that nod in the breeze. */
+const MarigoldClump: React.FC<{ x: number; y: number; s?: number; lifeF: number; seed: number; n?: number }> = ({ x, y, s = 1, lifeF, seed, n = 6 }) => (
+  <g pointerEvents="none">
+    <ellipse cx={x} cy={y + 1.5 * s} rx={26 * s} ry={4 * s} fill="#2a3418" opacity={0.2} />
+    {Array.from({ length: 14 }, (_, k) => {
+      const h1 = hash(seed + k * 3.7);
+      const lx = x + (h1 - 0.5) * 44 * s;
+      const ly = y - (4 + hash(seed * 2 + k) * 22) * s;
+      return (
+        <ellipse key={`l${k}`} cx={n1(lx)} cy={n1(ly)} rx={n1(7 * s)} ry={n1(2.6 * s)} fill={["#3f5a2a", "#4d6a30", "#5a7a38"][k % 3]} transform={`rotate(${n1((h1 - 0.5) * 120)} ${n1(lx)} ${n1(ly)})`} />
+      );
+    })}
+    {Array.from({ length: n }, (_, k) => {
+      const h1 = hash(seed * 1.3 + k * 5.1);
+      const h2 = hash(seed * 0.7 + k * 2.3);
+      const bx = x + (k / Math.max(1, n - 1) - 0.5) * 40 * s + (h1 - 0.5) * 8 * s;
+      const nod = Math.sin(lifeF * 0.045 + k * 1.7 + seed) * 2 * s;
+      const fy = y - (22 + h2 * 20) * s;
+      const fx = bx + nod;
+      const r = (5.2 + h1 * 2.2) * s;
+      const col = h2 > 0.45 ? "#f08a1e" : "#f5b622";
+      const dark = h2 > 0.45 ? "#c0601a" : "#c88a18";
+      return (
+        <g key={`f${k}`}>
+          <path d={`M ${n1(bx)} ${n1(y)} Q ${n1(bx + nod * 0.3)} ${n1((y + fy) / 2)} ${n1(fx)} ${n1(fy + r * 0.6)}`} stroke="#4a6a2e" strokeWidth={n1(1.1 * s)} fill="none" />
+          {Array.from({ length: 9 }, (_, q) => {
+            const a = (q / 9) * Math.PI * 2;
+            return <circle key={q} cx={n1(fx + Math.cos(a) * r * 0.62)} cy={n1(fy + Math.sin(a) * r * 0.5)} r={n1(r * 0.42)} fill={col} />;
+          })}
+          <circle cx={n1(fx)} cy={n1(fy)} r={n1(r * 0.62)} fill={col} stroke={INK} strokeWidth={0.45} strokeOpacity={0.45} />
+          <circle cx={n1(fx - r * 0.12)} cy={n1(fy - r * 0.1)} r={n1(r * 0.32)} fill={dark} opacity={0.55} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+/** A blue aparajita creeper along a fence top: a wavy vine, heart leaves and a few deep blue flowers. */
+const AparajitaCreeper: React.FC<{ x0: number; x1: number; y: number; lifeF: number; seed: number }> = ({ x0, x1, y, lifeF, seed }) => {
+  const N = Math.max(6, Math.round((x1 - x0) / 16));
+  const pt = (k: number) => {
+    const u = k / N;
+    return { x: lerp(x0, x1, u), y: y + Math.sin(u * 9 + seed) * 7 + Math.sin(u * 23 + seed * 2) * 2.5 + Math.sin(lifeF * 0.03 + k * 0.4) * 0.8 };
+  };
+  const pts = Array.from({ length: N + 1 }, (_, k) => pt(k));
+  return (
+    <g pointerEvents="none">
+      <path d={`M ${pts.map((p) => `${n1(p.x)} ${n1(p.y)}`).join(" L ")}`} stroke="#4f6a30" strokeWidth={1.3} fill="none" strokeLinejoin="round" />
+      {/* a few tendrils hanging down the lattice */}
+      {[0.18, 0.47, 0.8].map((u, i) => {
+        const p = pt(Math.round(u * N));
+        const sw = Math.sin(lifeF * 0.04 + i + seed) * 3;
+        return <path key={`t${i}`} d={`M ${n1(p.x)} ${n1(p.y)} q ${n1(sw)} 22 ${n1(-3 + sw)} 46`} stroke="#5a7838" strokeWidth={1} fill="none" />;
+      })}
+      {pts.map((p, k) => {
+        const h1 = hash(seed + k * 2.9);
+        if (k % 2 === 1) {
+          const up = h1 > 0.5 ? -1 : 1;
+          const lx = p.x + (h1 - 0.5) * 6;
+          const ly = p.y + up * 6;
+          const rot = (h1 - 0.5) * 70 + Math.sin(lifeF * 0.05 + k) * 4;
+          return (
+            <path
+              key={k}
+              d={`M ${n1(lx)} ${n1(ly + 5)} C ${n1(lx - 7)} ${n1(ly + 1)} ${n1(lx - 6)} ${n1(ly - 6)} ${n1(lx)} ${n1(ly - 3)} C ${n1(lx + 6)} ${n1(ly - 6)} ${n1(lx + 7)} ${n1(ly + 1)} ${n1(lx)} ${n1(ly + 5)} Z`}
+              fill={h1 > 0.6 ? "#5f8a3e" : "#4e7634"}
+              stroke={INK}
+              strokeWidth={0.35}
+              strokeOpacity={0.4}
+              transform={`rotate(${n1(rot)} ${n1(lx)} ${n1(ly)})`}
+            />
+          );
+        }
+        if (h1 > 0.62) {
+          const fx = p.x;
+          const fy = p.y - 5;
+          return (
+            <g key={k} transform={`translate(${n1(fx)} ${n1(fy)}) rotate(${n1((h1 - 0.8) * 60)})`}>
+              <path d="M 0 0 C -6 -2 -6 -9 0 -9 C 6 -9 6 -2 0 0 Z" fill="#2c44a8" stroke="#1a2462" strokeWidth={0.4} />
+              <path d="M 0 0 C -3 -1 -3 -5 0 -5 C 3 -5 3 -1 0 0 Z" fill="#6b84d8" opacity={0.8} />
+              <ellipse cx={0} cy={-2.4} rx={1.2} ry={1.8} fill="#f2ede0" />
+              <circle cx={0} cy={-1.6} r={0.6} fill="#f2c240" />
+            </g>
+          );
+        }
+        return null;
+      })}
+    </g>
+  );
+};
+
+/** A doel (oriental magpie robin) perched: black and white, tail cocked and flicked now and then, quick head turns. */
+const Doel: React.FC<{ x: number; y: number; s: number; lifeF: number; seed: number; flip?: boolean }> = ({ x, y, s, lifeF, seed, flip = false }) => {
+  const P = 64 + Math.floor(hash(seed) * 30);
+  const t = (lifeF + seed * 17) % P;
+  const flick = t < 10 ? Math.sin((t / 10) * Math.PI) : 0;
+  const tail = -58 - 22 * flick;
+  const bucket = Math.floor((lifeF + seed * 5) / 37);
+  const look = hash(bucket + seed) > 0.55 ? -1 : 1;
+  const bob = Math.abs(Math.sin(lifeF * 0.09 + seed)) * 0.4 + flick * 0.8;
+  return (
+    <g transform={`translate(${n1(x)} ${n1(y - bob * s)}) scale(${(flip ? -1 : 1) * s} ${s})`} pointerEvents="none">
+      <ellipse cx={0} cy={0.4} rx={5} ry={0.8} fill="#1d140c" opacity={0.18} />
+      <path d="M -1 -2.4 L -1.4 0 M 1.2 -2.4 L 1.3 0" stroke="#4a4644" strokeWidth={0.7} />
+      <g transform={`rotate(${tail} -4.5 -6)`}>
+        <path d="M -4.5 -7 L -15 -8 C -15.6 -7 -15.6 -5.6 -15 -4.8 L -4.5 -4.8 Z" fill="#1c1f26" stroke={INK} strokeWidth={0.35} />
+        <path d="M -15 -4.9 L -6 -4.9" stroke="#f3f1ea" strokeWidth={0.9} />
+      </g>
+      <ellipse cx={0} cy={-6.2} rx={6.4} ry={4.2} transform="rotate(-14 0 -6.2)" fill="#1e2129" stroke={INK} strokeWidth={0.4} />
+      <path d="M -3.8 -4.2 C -1 -2.2 3.6 -2.4 5.6 -5.4 C 4 -3.6 0 -3 -3.8 -4.2 Z" fill="#f2f0e8" />
+      <path d="M -3.4 -6.4 C -1.2 -7.4 1.6 -7.2 3 -6.4" stroke="#f2f0e8" strokeWidth={1.1} fill="none" strokeLinecap="round" />
+      <g transform={`translate(5.2 -10) scale(${look} 1)`}>
+        <circle cx={0} cy={0} r={3} fill="#1b1e25" stroke={INK} strokeWidth={0.35} />
+        <path d="M 2.6 -0.4 L 5.4 0.3 L 2.6 1 Z" fill="#141210" />
+        <circle cx={1.1} cy={-0.5} r={0.55} fill="#0c0806" />
+        <circle cx={1.25} cy={-0.65} r={0.18} fill="#fff" opacity={0.8} />
+      </g>
+    </g>
+  );
+};
+
+/** A myna (bhat shalik) walking and pecking: brown body, black head, yellow eye skin, beak and legs, white wing flash. */
+const Myna: React.FC<{ x: number; y: number; s: number; lifeF: number; seed: number; flip?: boolean; range?: number }> = ({ x, y, s, lifeF, seed, flip = false, range = 10 }) => {
+  const step = (lifeF + seed * 11) * 0.045;
+  const walkU = noise1(lifeF * 0.006, seed) * range;
+  const peckP = 52 + Math.floor(hash(seed * 3) * 20);
+  const pt = (lifeF + seed * 7) % peckP;
+  const peck = pt < 12 ? Math.sin((pt / 12) * Math.PI) : 0;
+  const facing = noise1(lifeF * 0.006 + 0.05, seed) - noise1(lifeF * 0.006, seed) >= 0 ? 1 : -1;
+  const dir = (flip ? -1 : 1) * facing;
+  const hop = peck > 0 ? 0 : Math.abs(Math.sin(step * 6)) * 0.6;
+  return (
+    <g transform={`translate(${n1(x + walkU)} ${n1(y)}) scale(${dir * s} ${s})`} pointerEvents="none">
+      <ellipse cx={0} cy={0.4} rx={5.5} ry={0.9} fill="#1d140c" opacity={0.2} />
+      <path d={`M -1 -3 L ${n1(-1.6 + hop)} 0 M 1.2 -3 L ${n1(1.6 - hop)} 0`} stroke="#e8b830" strokeWidth={0.8} />
+      <g transform={`rotate(${n1(peck * 22)} 2 -6)`}>
+        <path d="M -5 -7.4 L -11.5 -6.4 C -11.8 -5.6 -11.6 -4.8 -11 -4.4 L -5 -4.8 Z" fill="#2a2420" />
+        <path d="M -11.3 -4.6 L -9 -4.7" stroke="#f2efe6" strokeWidth={0.9} />
+        <ellipse cx={-0.4} cy={-6.4} rx={6.6} ry={4.3} transform="rotate(-10 -0.4 -6.4)" fill="#6e4a2c" stroke={INK} strokeWidth={0.4} />
+        <path d="M -4.6 -7.2 C -2 -8.6 1.6 -8.2 3 -7" stroke="#4a301c" strokeWidth={1.6} fill="none" />
+        <path d="M -2.6 -5.2 L -0.4 -5.4" stroke="#f4f1e8" strokeWidth={1.2} strokeLinecap="round" />
+        <g transform="translate(5.4 -10.4)">
+          <circle cx={0} cy={0} r={3.1} fill="#1e1a18" stroke={INK} strokeWidth={0.35} />
+          <path d="M 0.2 -0.6 C 1.6 -1.6 2.8 -0.4 2 0.8 C 1.2 1.2 0.4 0.6 0.2 -0.6 Z" fill="#f2c434" />
+          <path d="M 2.6 -0.2 L 5.6 0.6 L 2.6 1.4 Z" fill="#f0bc2c" stroke="#9a7414" strokeWidth={0.3} />
+          <circle cx={1.2} cy={-0.1} r={0.55} fill="#3a1e10" />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+/** Screen-space foreground: blurred grass blades with a marigold and a jaba sprig at the bottom frame corners. */
+const FgSprigs: React.FC<{ lifeF: number; left: boolean; right: boolean; camX: number }> = ({ lifeF, left, right, camX }) => {
+  const drift = clamp(-camX * 0.02, -14, 14);
+  const blades = (side: -1 | 1, seed: number) =>
+    Array.from({ length: 16 }, (_, k) => {
+      const h1 = hash(seed + k * 3.1);
+      const h2 = hash(seed * 2 + k * 5.7);
+      const bx = side < 0 ? -10 + k * 13 + h1 * 8 : 1930 - k * 13 - h1 * 8;
+      const hgt = 110 + h2 * 150 * (1 - k / 20);
+      const sway = Math.sin(lifeF * 0.04 + k * 0.9 + seed) * 5 + side * (8 + h1 * 22);
+      const w = 4 + h1 * 4;
+      return (
+        <path
+          key={k}
+          d={`M ${n1(bx - w)} 1090 Q ${n1(bx + sway * 0.35)} ${n1(1090 - hgt * 0.6)} ${n1(bx + sway)} ${n1(1090 - hgt)} Q ${n1(bx + sway * 0.35 + w * 0.6)} ${n1(1090 - hgt * 0.5)} ${n1(bx + w)} 1090 Z`}
+          fill={["#4a6428", "#5a7630", "#6b8a38", "#3e5622"][k % 4]}
+          opacity={0.95}
+        />
+      );
+    });
+  return (
+    <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      <defs>
+        <filter id="s02-fg-blur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation={2.4} />
+        </filter>
+      </defs>
+      <g filter="url(#s02-fg-blur)">
+        {left && (
+          <g transform={`translate(${n1(drift)} 0)`}>
+            <g transform={`rotate(${n1(Math.sin(lifeF * 0.028 + 1) * 1.6)} 60 1080)`}>
+              <path d="M 40 1090 C 70 1010 130 960 214 948 C 150 980 100 1030 76 1090 Z" fill="#35501f" />
+              <path d="M 40 1090 C 70 1010 130 960 214 948" stroke="#5f7e38" strokeWidth={2} fill="none" opacity={0.6} />
+              <path d="M -10 1090 C 10 1020 40 990 92 968 C 56 1000 34 1040 24 1090 Z" fill="#40602a" />
+              <path d="M 150 1090 Q 156 1020 178 972" stroke="#4a6a2e" strokeWidth={4} fill="none" />
+              <ellipse cx={168} cy={1016} rx={20} ry={7} fill="#3f5a28" transform="rotate(-50 168 1016)" />
+              <g transform={`translate(180 964) scale(3.4)`}>
+                {Array.from({ length: 9 }, (_, q) => {
+                  const a = (q / 9) * Math.PI * 2;
+                  return <circle key={q} cx={n1(Math.cos(a) * 4)} cy={n1(Math.sin(a) * 3.2)} r={2.7} fill="#ef8a1e" />;
+                })}
+                <circle r={4} fill="#f0901e" />
+                <circle cx={-0.8} cy={-0.6} r={2} fill="#c0601a" opacity={0.5} />
+              </g>
+            </g>
+            {blades(-1, 11)}
+          </g>
+        )}
+        {right && (
+          <g transform={`translate(${n1(drift)} 0)`}>
+            {blades(1, 23)}
+            <g transform={`rotate(${n1(Math.sin(lifeF * 0.03) * 1.5)} 1840 1080)`}>
+              <path d="M 1840 1085 Q 1800 1010 1772 960" stroke="#3a5124" strokeWidth={5} fill="none" />
+              <ellipse cx={1786} cy={990} rx={26} ry={10} fill="#3f5a28" transform="rotate(-40 1786 990)" />
+              <ellipse cx={1812} cy={1022} rx={24} ry={9} fill="#4a6a2e" transform="rotate(30 1812 1022)" />
+              <g transform="translate(1768 952) rotate(-20) scale(2.1)">
+                {Array.from({ length: 5 }, (_, q) => (
+                  <ellipse key={q} cx={0} cy={-6} rx={4.4} ry={6.4} fill="#c8262e" transform={`rotate(${q * 72})`} />
+                ))}
+                <circle r={2.4} fill="#6b1218" />
+                <path d="M 0 0 L 9 5" stroke="#f0be4a" strokeWidth={1.2} />
+              </g>
+            </g>
+          </g>
+        )}
+      </g>
+    </svg>
+  );
+};
+
+/** Which bottom corners get the foreground sprigs in each shot (never over a face at the frame edge). */
+const FG_SIDES: Record<string, { l: boolean; r: boolean }> = {
+  "Shot 10 (insert)": { l: false, r: false },
+  "Shot 12": { l: true, r: false },
+  "Shot 16 · P4": { l: true, r: false },
+  "Shot 14 · hard cut (fb)": { l: false, r: false },
+  "AG7 (fb)": { l: true, r: false },
+};
+
+/** Far edge of the yard (floor y 852): a lumpy grass mass and clustered tufts in light, hazed greens (far = lighter). */
+const FarVerge: React.FC<{ lifeF: number }> = ({ lifeF }) => {
+  const id = safeId(useId());
+  const X0 = -1700;
+  const X1 = 3700;
+  const N = 216;
+  const top = (x: number) => {
+    const u = x * 0.012;
+    const lump = Math.max(0, noise1(x * 0.004, 5)) * 16;
+    return 851 - 5 - Math.abs(noise1(u, 3)) * 9 - lump - Math.max(0, Math.sin(x * 0.07 + noise1(x * 0.01, 9) * 3)) * 4;
+  };
+  let d = `M ${X0} 884`;
+  for (let k = 0; k <= N; k++) {
+    const x = lerp(X0, X1, k / N);
+    d += ` L ${n1(x)} ${n1(top(x))}`;
+  }
+  d += ` L ${X1} 884 Z`;
+  const clusters = Array.from({ length: 150 }, (_, i) => {
+    const h1 = hash(i * 2.3 + 1);
+    const h2 = hash(i * 5.1 + 7);
+    const x = X0 + ((i + h1 * 0.9) / 150) * (X1 - X0);
+    return { i, x, y: 856 + h2 * 16, n: 3 + Math.floor(h2 * 5), hgt: 9 + h1 * 22 * (0.6 + 0.6 * Math.max(0, noise1(x * 0.005, 2))) };
+  });
+  return (
+    <g pointerEvents="none">
+      <defs>
+        <linearGradient id={`${id}-m`} x1="0" y1="830" x2="0" y2="884" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#7d9a46" />
+          <stop offset="0.55" stopColor="#6e8e3c" />
+          <stop offset="1" stopColor="#7f9f44" stopOpacity={0} />
+        </linearGradient>
+        <filter id={`${id}-soft`} x="-2%" y="-50%" width="104%" height="200%">
+          <feGaussianBlur stdDeviation={1.4} />
+        </filter>
+      </defs>
+      <path d={d} fill={`url(#${id}-m)`} filter={`url(#${id}-soft)`} />
+      {clusters.map(({ i, x, y, n, hgt }) => (
+        <g key={i}>
+          {Array.from({ length: n }, (_, b) => {
+            const r1 = hash(i * 7.7 + b * 3.1);
+            const r2 = hash(i * 3.9 + b * 8.3);
+            const hh = hgt * (0.55 + r1 * 0.6);
+            const sway = Math.sin(lifeF * 0.045 + i * 0.7 + b) * 1.4;
+            const lean = (r2 - 0.5) * hh * 0.9 + sway;
+            const x0 = x + (b - n / 2) * 2.4 + (r1 - 0.5) * 3;
+            const w = 1.1 + r1 * 1.1;
+            return (
+              <path
+                key={b}
+                d={`M ${n1(x0 - w)} ${n1(y)} Q ${n1(x0 + lean * 0.3)} ${n1(y - hh * 0.6)} ${n1(x0 + lean)} ${n1(y - hh)} Q ${n1(x0 + lean * 0.3 + w * 0.5)} ${n1(y - hh * 0.5)} ${n1(x0 + w)} ${n1(y)} Z`}
+                fill={["#6a8a3a", "#82a04a", "#94b05a", "#5f7e36"][(b + i) % 4]}
+                opacity={0.85}
+              />
+            );
+          })}
+          {hash(i * 9.1) > 0.8 && (
+            <g>
+              <path d={`M ${n1(x + 2)} ${n1(y)} L ${n1(x + 3)} ${n1(y - hgt * 0.9)}`} stroke="#5f7b3a" strokeWidth={0.8} />
+              {[0, 1, 2, 3, 4].map((q) => (
+                <ellipse key={q} cx={n1(x + 3 + Math.cos(q * 1.257) * 2)} cy={n1(y - hgt * 0.9 + Math.sin(q * 1.257) * 1.3)} rx={1.6} ry={1.05} fill={hash(i * 4.4) > 0.5 ? "#f2cc48" : "#f6f1e4"} />
+              ))}
+            </g>
+          )}
+        </g>
+      ))}
+    </g>
+  );
+};
+
+/** The receding yard floor: the grass painting foreshortened at the far edge, larger toward the camera. */
+const HomesteadFloor: React.FC<{ f: number; lifeF: number; flashback: boolean }> = ({ f, lifeF, flashback }) => {
+  const id = safeId(useId());
+  const TW = 2450;
+  return (
+    <GhibliLayer depth={1}>
+      <GhibliCharFilterDefs f={f} />
+      <defs>
+        <linearGradient id={`${id}-fg`} x1="0" y1="846" x2="0" y2="1180" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" stopOpacity={1} />
+          <stop offset="1" stopColor="#fff" stopOpacity={1} />
+        </linearGradient>
+        <mask id={`${id}-far`} maskUnits="userSpaceOnUse" x={-1700} y={800} width={5600} height={900}>
+          <rect x={-1700} y={800} width={5600} height={900} fill={`url(#${id}-fg)`} />
+        </mask>
+        <linearGradient id={`${id}-ng`} x1="0" y1="950" x2="0" y2="1060" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" stopOpacity={0} />
+          <stop offset="1" stopColor="#fff" stopOpacity={1} />
+        </linearGradient>
+        <mask id={`${id}-near`} maskUnits="userSpaceOnUse" x={-1700} y={850} width={5600} height={800}>
+          <rect x={-1700} y={850} width={5600} height={800} fill={`url(#${id}-ng)`} />
+        </mask>
+        <linearGradient id={`${id}-haze`} x1="0" y1="846" x2="0" y2="1020" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={flashback ? "#fbe6b8" : "#f1e8c4"} stopOpacity={0.4} />
+          <stop offset="1" stopColor="#f1e8c4" stopOpacity={0} />
+        </linearGradient>
+        <linearGradient id={`${id}-near-dark`} x1="0" y1="1000" x2="0" y2="1480" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#24301a" stopOpacity={0} />
+          <stop offset="1" stopColor="#24301a" stopOpacity={0.22} />
+        </linearGradient>
+      </defs>
+      {/* far band: the same painting at 45% scale and foreshortened, mirrored tiles so no seam shows */}
+      <g mask={`url(#${id}-far)`}>
+        {[0, 1, 2].map((i) => {
+          const x = -1500 + i * TW;
+          return (
+            <image
+              key={i}
+              href={staticFile(FLOOR_IMG)}
+              x={x}
+              y={852}
+              width={TW}
+              height={340}
+              preserveAspectRatio="none"
+              transform={i % 2 ? `translate(${2 * x + TW} 0) scale(-1 1)` : undefined}
+            />
+          );
+        })}
+      </g>
+      {/* near grass at full scale, feathered in below the far band */}
+      <g mask={`url(#${id}-near)`}>
+        <image href={staticFile(FLOOR_IMG)} x={-1500} y={852} width={5000} height={658} preserveAspectRatio="none" />
+      </g>
+      <rect x={-1700} y={852} width={5600} height={194} fill={`url(#${id}-haze)`} />
+      <rect x={-1700} y={1000} width={5600} height={520} fill={`url(#${id}-near-dark)`} />
+      {/* dappled leaf light on the yard (under the figures) */}
+      <GhibliDappledLight region={{ x: -400, y: 950, w: 2700, h: 420 }} lifeF={lifeF} intensity={0.32} squash={0.42} seed={57} />
+      {/* the far verge: an irregular low grass mass with tufts and small weeds in flower along the yard's far edge,
+          softening where the floor meets the house ground (opaque, so nothing behind it shows through) */}
+      <FarVerge lifeF={lifeF} />
+      {/* hibiscus bushes and marigolds on the far edge, clear of the tortoise action */}
+      {JABA_BUSHES.map((b, i) => (
+        <g key={i}>
+          <ContactShadow x={b.x} y={b.y} rx={b.h * 0.24} ry={b.h * 0.035} opacity={0.3} sunDir={-1} />
+          <g transform={b.flip ? `translate(${2 * b.x} 0) scale(-1 1)` : undefined}>
+            <g transform={`rotate(${n1(Math.sin(lifeF * 0.022 + i * 2) * 0.8)} ${b.x} ${b.y})`}>
+              <GhibliCutout file="images/ghibli_ep03/tree_jaba_sketch.png" anchor={EP03_ANCHORS.tree_jaba_sketch} x={b.x} y={b.y} targetHeight={b.h} />
+            </g>
+          </g>
+          <PondBankGroundCover lifeF={lifeF} patches={[{ x: b.x, y: b.y + 3, w: b.h * 0.5, s: 0.9, ferns: 1, flowers: 2, seed: 140 + i * 9 }]} />
+        </g>
+      ))}
+      <MarigoldClump x={250} y={892} s={1.05} lifeF={lifeF} seed={5} n={6} />
+      <MarigoldClump x={1062} y={889} s={0.85} lifeF={lifeF} seed={7} n={5} />
+      <MarigoldClump x={1176} y={891} s={0.9} lifeF={lifeF} seed={29} n={5} />
+      <MarigoldClump x={1290} y={890} s={0.95} lifeF={lifeF} seed={9} n={5} />
+      <MarigoldClump x={1540} y={892} s={1.0} lifeF={lifeF} seed={13} n={6} />
+      <MarigoldClump x={1900} y={893} s={1.05} lifeF={lifeF} seed={17} n={6} />
+      {/* sparrows pecking where nobody walks: by the basket in the present, on the open grass in the flashback */}
+      <g filter="url(#ghibli-char-ink)">
+        {(flashback
+          ? [
+              { x: 1236, y: 900, seed: 3, flip: false },
+              { x: 1288, y: 906, seed: 8, flip: true },
+              { x: 1352, y: 898, seed: 15, flip: true },
+            ]
+          : [
+              { x: 352, y: 902, seed: 4, flip: false },
+              { x: 392, y: 908, seed: 11, flip: true },
+              { x: 1252, y: 902, seed: 19, flip: false },
+            ]
+        ).map((sp, i) => (
+          <Sparrow key={i} x={sp.x} y={sp.y} s={1.1} flip={sp.flip} lifeF={lifeF + i * 23} seed={sp.seed} />
+        ))}
+      </g>
+      <GhibliTippedBasket x={KACHARI.corner.basket.x} y={KACHARI.corner.basket.y} s={KACHARI.corner.basket.s} />
+      {/* butterflies on the flowers (on the bushes and the marigolds, never around a face) */}
+      <PondButterflies
+        lifeF={lifeF}
+        s={1.15}
+        flowers={[
+          { x: JABA_BUSHES[0].x + 30, y: JABA_BUSHES[0].y - JABA_BUSHES[0].h * 0.7 },
+          { x: 1540, y: 852 },
+          { x: JABA_BUSHES[1].x - 20, y: JABA_BUSHES[1].y - JABA_BUSHES[1].h * 0.62 },
+        ]}
+      />
+    </GhibliLayer>
+  );
+};
+
+/** The corner set's back planes with the homestead greenery between them (replaces GhibliKachariBackdrop here). */
+const HomesteadBackdrop: React.FC<{ f: number; lifeF: number; cam: Cam; veranda?: React.ReactNode; cornerBehind?: React.ReactNode }> = ({
+  f,
+  lifeF,
+  cam,
+  veranda,
+  cornerBehind,
+}) => (
+  <div style={{ position: "absolute", inset: 0 }}>
+    <GhibliPreload files={[...EP05_GHIBLI_PRELOAD, ...NATURE_PRELOAD]} />
+    <GhibliKachariSkyLayer view="corner" f={f} cam={cam} />
+    <GhibliKachariJungleLayer view="corner" f={f} cam={cam} />
+    <GhibliKachariTreesLayer view="corner" f={f} cam={cam} />
+    {/* areca palms and banana clumps behind the houses */}
+    <GhibliLayer depth={0.56} extraBlur={ujancharBgBlur(0.56, 1, cam) * 0.7}>
+      <ArecaPalm x={300} y={858} h={700} lifeF={lifeF} seed={1} lean={-0.04} />
+      <ArecaPalm x={1640} y={858} h={760} lifeF={lifeF} seed={4} lean={0.03} />
+      <ArecaPalm x={1790} y={860} h={640} lifeF={lifeF} seed={7} lean={0.06} />
+      <ArecaPalm x={2350} y={860} h={720} lifeF={lifeF} seed={9} lean={-0.02} />
+    </GhibliLayer>
+    <GhibliLayer depth={0.6} extraBlur={ujancharBgBlur(0.6, 1, cam) * 0.7}>
+      <BananaCutout x={380} y={868} h={560} lifeF={lifeF} seed={2} />
+      <BananaCutout x={1590} y={866} h={520} lifeF={lifeF} seed={5} flip />
+      <BananaCutout x={2150} y={868} h={540} lifeF={lifeF} seed={8} />
+    </GhibliLayer>
+    <GhibliKachariBackLayer view="corner" f={f} cam={cam} veranda={veranda} basket={false} />
+    {/* on the house ground: the creeper on the fence, the tulsi mancha with its doel, a myna pair, leaf shade on the wall */}
+    <GhibliLayer depth={0.65} extraBlur={ujancharBgBlur(0.65, 1, cam) * 0.65}>
+      <GhibliCharFilterDefs f={f} />
+      <AparajitaCreeper x0={1548} x1={1752} y={708} lifeF={lifeF} seed={3} />
+      <AparajitaCreeper x0={-420} x1={350} y={706} lifeF={lifeF} seed={6} />
+      <GhibliDappledLight region={{ x: 440, y: 470, w: 420, h: 330 }} lifeF={lifeF} mode="shadow" intensity={0.28} squash={1} seed={23} />
+      <ContactShadow x={TULSI.x} y={TULSI.y} rx={TULSI_W * 0.55} ry={9} opacity={0.3} sunDir={-1} />
+      <GhibliCutout file="images/ghibli_ep04/tulsi_mancha_ep04_sketch.png" anchor={EP04_ANCHORS.tulsi_mancha_ep04_sketch} x={TULSI.x} y={TULSI.y} targetHeight={TULSI.h} />
+      <MarigoldClump x={TULSI.x - TULSI_W * 0.6} y={TULSI.y + 2} s={0.62} lifeF={lifeF} seed={21} n={4} />
+      <MarigoldClump x={TULSI.x + TULSI_W * 0.62} y={TULSI.y + 3} s={0.6} lifeF={lifeF} seed={25} n={4} />
+      <GhibliGroundCover x={TULSI.x} y={TULSI.y + 2} w={TULSI_W * 1.5} s={0.6} lifeF={lifeF} preset="garden" litter={false} />
+      <Doel x={TULSI_RIM.x} y={TULSI_RIM.y} s={0.62} lifeF={lifeF} seed={2} flip />
+      <Myna x={1290} y={878} s={0.6} lifeF={lifeF} seed={3} range={14} />
+      <Myna x={1336} y={882} s={0.6} lifeF={lifeF + 31} seed={9} flip range={10} />
+    </GhibliLayer>
+    <GhibliLayer depth={0.72}>
+      <GhibliAtmosphericHaze f={f} intensity={0.75} seed={53} />
+    </GhibliLayer>
+    <GhibliKachariMidLayer view="corner" f={f} cam={cam} cornerBehind={cornerBehind} />
+  </div>
+);
+
+/** Short grass blades over the near rims of the two tortoises that only idle (never over T1/T2's action). */
+const IdleTortoiseGrass: React.FC<{ f: number }> = ({ f }) => (
+  <>
+    <GhibliGroundCover x={T3_POS.x - 4} y={T3_POS.y + 5} w={86} s={0.95} lifeF={f} preset="garden" part="front" litter={false} />
+    <GhibliGroundCover x={T4_POS.x - 6} y={T4_POS.y + 5} w={80} s={0.95} lifeF={f + 30} preset="garden" part="front" litter={false} />
+  </>
+);
+
+const ShotSprigs: React.FC<{ f: number; cam: Cam; shots: Shot[] }> = ({ f, cam, shots }) => {
+  const side = FG_SIDES[shotAt(f, shots).name] ?? { l: true, r: true };
+  return <FgSprigs lifeF={f} left={side.l} right={side.r} camX={cam.x} />;
+};
+
+/* ------------------------------------------------------------------ */
 /* The scene                                                           */
 /* ------------------------------------------------------------------ */
 
@@ -634,10 +1223,11 @@ const PresentWorld: React.FC<{ f: number }> = ({ f }) => {
   const t2 = t2Present(f, bittenEdge);
   const binoyX = BINOY_STEP(f).x;
   return (
+    <>
     <GhibliStage cam={cam} background={KACHARI_BG.corner}>
-      <GhibliKachariBackdrop
-        view="corner"
+      <HomesteadBackdrop
         f={f}
+        lifeF={f}
         cam={cam}
         veranda={
           <Ep05Person
@@ -653,7 +1243,7 @@ const PresentWorld: React.FC<{ f: number }> = ({ f }) => {
           />
         }
       />
-      <GhibliKachariFloorLayer view="corner" f={f} />
+      <HomesteadFloor f={f} lifeF={f} flashback={false} />
       <GhibliLayer depth={1}>
         <GhibliCharFilterDefs f={f} />
         <Ep05Tortoise {...t1Present(f)} />
@@ -705,9 +1295,12 @@ const PresentWorld: React.FC<{ f: number }> = ({ f }) => {
         <Ep05Person {...charuProps} />
         <Ep05Tortoise {...t2} />
         <Ep05Tortoise {...idleTortoise(T3_POS, 2, 195, f, 77)} />
+        <IdleTortoiseGrass f={f} />
       </GhibliLayer>
       <GhibliKachariForegroundAndGrade view="corner" f={f} zoom={cam.zoom} showBokeh={cam.zoom < 2.2} />
     </GhibliStage>
+    <ShotSprigs f={f} cam={cam} shots={PRESENT_SHOTS} />
+    </>
   );
 };
 
@@ -721,10 +1314,11 @@ const FlashbackWorld: React.FC<{ f: number }> = ({ f }) => {
   const spot = FB_BINOY_SPOT(f);
   const binoyMouth = (fr: number) => (fr > AG7.from + 4 && fr < AG7.from + 30 ? shoutMouth(fr, AG7.from + 4, 26, 3) : MOUTH_REST);
   return (
+    <>
     <GhibliStage cam={cam} background={KACHARI_BG.corner}>
-      <GhibliKachariBackdrop
-        view="corner"
+      <HomesteadBackdrop
         f={f}
+        lifeF={f}
         cam={cam}
         cornerBehind={
           <Ep05Person
@@ -742,7 +1336,7 @@ const FlashbackWorld: React.FC<{ f: number }> = ({ f }) => {
           />
         }
       />
-      <GhibliKachariFloorLayer view="corner" f={f} />
+      <HomesteadFloor f={f} lifeF={f} flashback />
       <GhibliLayer depth={1}>
         <GhibliCharFilterDefs f={f} />
         <Ep05Tortoise {...t1Fb(f)} />
@@ -750,9 +1344,12 @@ const FlashbackWorld: React.FC<{ f: number }> = ({ f }) => {
         <Ep05Tortoise {...idleTortoise(T4_POS, 3, 160, f, 41)} />
         <Ep05Tortoise {...t2} />
         <Ep05Tortoise {...idleTortoise(T3_POS, 2, 195, f, 77)} />
+        <IdleTortoiseGrass f={f} />
       </GhibliLayer>
       <GhibliKachariForegroundAndGrade view="corner" f={f} zoom={cam.zoom} showBokeh={cam.zoom < 2.2} />
     </GhibliStage>
+    <ShotSprigs f={f} cam={cam} shots={FB_SHOTS} />
+    </>
   );
 };
 

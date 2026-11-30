@@ -62,7 +62,7 @@ const AT = {
 /** Veranda floor. Matches KachariArch: 64px above the yard origin. */
 const VERANDA_Y = -64;
 /** Top of the office-chair seat. The board in KachariArch is 92px above the sill. */
-const CHAIR_SEAT_Y = VERANDA_Y - 92;
+const CHAIR_SEAT_Y = VERANDA_Y - 92 + 24;
 
 /**
  * Plant breath in degrees. sin is ±1 and noise1 is ±1, so the raw sum stays
@@ -521,6 +521,7 @@ export const KachariLife: FC<{ y: number; f: number; seed?: number }> = ({ y, f,
           lifeF={f}
           zoom={1}
         />
+        <ellipse cx={AT.seated} cy={CHAIR_SEAT_Y + 2} rx={56} ry={6} fill="#1a1008" opacity={0.34} />
         <Ep05Person
           cast={EP05R_CAST.seniorClerk}
           seated
@@ -533,6 +534,11 @@ export const KachariLife: FC<{ y: number; f: number; seed?: number }> = ({ y, f,
           light={EP05R_LIGHT.afternoon}
           acting={() => ({ ...EP05R_GESTURES.seniorClerkWrite, bodyTurn: -0.2 })}
         />
+        {/* front edge of the chair's seat board, drawn over his folded legs: he sits on it */}
+        <rect x={668} y={CHAIR_SEAT_Y - 3} width={94} height={12} rx={1.5} fill="#7a5434" />
+        <rect x={668} y={CHAIR_SEAT_Y - 3} width={94} height={2.4} fill="#e6c898" opacity={0.6} />
+        <rect x={668} y={CHAIR_SEAT_Y + 8} width={94} height={2} fill="#3a2414" opacity={0.5} />
+        <rect x={672} y={CHAIR_SEAT_Y + 10} width={86} height={5} fill="#2a1c10" opacity={0.22} />
         <Ep05Person
           cast={EP05R_CAST.surendra}
           x={AT.standing}

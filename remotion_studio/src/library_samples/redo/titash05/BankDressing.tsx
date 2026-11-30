@@ -1,6 +1,6 @@
 /**
  * Near-bank dressing for the Titash landing. Palm, mango, flowers, the grass edge, and Balak.
- * The hut, steps, boat, water and reeds are drawn by other files.
+ * The hut, landing path, boat, water and reeds are drawn by other files.
  */
 import React from "react";
 import { noise2D } from "@remotion/noise";
@@ -10,6 +10,7 @@ import { FieldBanana } from "../../batch2/FieldBanana";
 import { FlowerPatch } from "../../batch2/FieldLife";
 import { FieldMangoTree } from "../../batch2/FieldTree";
 import { CoconutPalm } from "../../Sample01Dressing";
+import { GrassTuft } from "../../SampleNature";
 import { YardEdge } from "../../YardEdge";
 import { TITASH } from "./geometry";
 
@@ -34,15 +35,20 @@ export const TitashDressing: React.FC<{ f: number; zoom: number }> = ({ f, zoom 
       <CoconutPalm x={palm.x} y={palm.y} h={palm.h} lean={palm.lean} seed={palm.seed} f={f} />
       <FieldBanana x={120} y={TITASH.ground - 4} h={230} f={f} seed={6} />
       <FieldMangoTree x={mango.x} y={mango.y} s={mango.s} seed={4} f={f} />
-      <FlowerPatch x={180} y={1004} s={0.85} seed={12} n={9} f={f} />
-      <FlowerPatch x={620} y={1072} s={1} seed={30} n={10} f={f} />
-      <FlowerPatch x={1100} y={1010} s={0.7} seed={44} n={7} f={f} />
-      <FlowerPatch x={1480} y={1060} s={0.8} seed={18} n={8} f={f} />
-      <FlowerPatch x={2060} y={1024} s={0.75} seed={52} n={8} f={f} />
+      <FlowerPatch x={200} y={1040} s={0.9} seed={12} n={8} f={f} />
+      <FlowerPatch x={280} y={990} s={0.5} seed={21} n={6} f={f} />
+      <FlowerPatch x={640} y={1076} s={1} seed={30} n={9} f={f} />
+      <FlowerPatch x={1320} y={1070} s={0.85} seed={44} n={8} f={f} />
+      <FlowerPatch x={2100} y={1032} s={0.8} seed={18} n={8} f={f} />
+      {[
+        [120, 1002], [430, 1016], [700, 1044], [1680, 1052], [2040, 1010],
+      ].map(([x, y], i) => (
+        <GrassTuft key={x} x={x} y={y} s={0.7 + (i % 3) * 0.15} f={f} seed={60 + i * 4} />
+      ))}
       <Hen x={640} y={TITASH.ground + 8} s={0.9} lifeF={f} seed={3} variant={0} autoPeck />
       <Goat x={150} y={TITASH.ground + 8} s={0.72} lifeF={f} seed={8} coat="brown" graze={0.8} peg={false} />
       <Wing x={520 + noise2D("bf", f * 0.02, 1) * 36} y={780} f={f} seed={1} />
-      <Wing x={1240 + noise2D("bf2", f * 0.02, 2) * 28} y={820} f={f} seed={4} />
+      <Wing x={1090 + noise2D("bf2", f * 0.02, 2) * 28} y={760} f={f} seed={4} />
       <YardEdge y={TITASH.ground + 40} x0={-200} x1={2300} f={f} gap={[760, 1000]} />
       <Ep05StandingBalak
         x={boy.x}

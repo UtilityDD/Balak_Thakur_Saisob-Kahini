@@ -354,6 +354,35 @@ export const FriendHouseArch: React.FC<{ x?: number; y?: number; f?: number }> =
         fill="#97693f"
       />
 
+      {/* worn earth path from the door step into the yard, clear of Balak at 1180 */}
+      {(() => {
+        const foot = [0, 1, 2, 3, 4, 5].map((i) => {
+          const t = i / 5;
+          const yy = 10 + t * 95;
+          const centre = 980 + noise2D("friend-path", t * 2.2, 0.3) * 8 + t * 18;
+          return {
+            y: yy,
+            l: centre - lerp(36, 58, t) + noise2D("friend-path-l", t * 3, 1) * 5,
+            r: centre + lerp(34, 54, t) + noise2D("friend-path-r", t * 3, 2) * 5,
+          };
+        });
+        const d = `M ${foot.map((p) => `${p.l.toFixed(1)} ${p.y.toFixed(1)}`).join(" L ")} L ${[...foot].reverse().map((p) => `${p.r.toFixed(1)} ${p.y.toFixed(1)}`).join(" L ")} Z`;
+        return (
+          <g>
+            <path d={d} fill="none" stroke="#8aa454" strokeWidth={14} opacity={0.28} strokeLinejoin="round" />
+            <path d={d} fill="#b89060" />
+            <path
+              d={`M ${foot[0].l + 18} ${foot[0].y} L ${foot[5].l + 22} ${foot[5].y}`}
+              fill="none"
+              stroke="#d4b48a"
+              strokeWidth={18}
+              opacity={0.45}
+              strokeLinecap="round"
+            />
+          </g>
+        );
+      })()}
+
       {/* shade under the eave. Across the door it stops at the head of the opening. */}
       <path
         d={`M ${EAVE.x0.toFixed(1)} ${EAVE.y0.toFixed(1)} Q ${EAVE.xc} ${EAVE.yc.toFixed(1)} ${EAVE.x1.toFixed(1)} ${EAVE.y1.toFixed(1)} L ${FRONT_R + 8} -456 Q 1064 -478 ${RIGHT_J} ${DOOR_TOP} L ${LEFT_J} ${DOOR_TOP} Q 680 -500 ${FRONT_L} -476 Z`}
