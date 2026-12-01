@@ -31,9 +31,41 @@ import {
   NatureTreesComp,
   NatureWaterComp,
 } from "./nature/NatureMissingQA";
+import { NaturePeepalComp } from "./nature/NaturePeepal";
+import {
+  GESTURE_SEATED_TALK_FRAMES,
+  GestureSeatedDetailComp,
+  GestureSeatedTalkComp,
+  GestureSeatedTalkSheetComp,
+} from "./gestures/GestureSeatedTalk";
 
 const Root: React.FC = () => (
   <>
+    <Composition
+      id="Gesture-seated-talk"
+      component={GestureSeatedTalkComp}
+      durationInFrames={GESTURE_SEATED_TALK_FRAMES}
+      fps={24}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Gesture-seated-detail"
+      component={GestureSeatedDetailComp}
+      durationInFrames={96}
+      fps={24}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Gesture-seated-sheet"
+      component={GestureSeatedTalkSheetComp}
+      durationInFrames={96}
+      fps={24}
+      width={1920}
+      height={1080}
+    />
+    <Composition id="Nature-peepal" component={NaturePeepalComp} durationInFrames={96} fps={24} width={1920} height={1080} />
     <Composition id="Nature-trees" component={NatureTreesComp} durationInFrames={96} fps={24} width={1920} height={1080} />
     <Composition id="Nature-plants" component={NaturePlantsComp} durationInFrames={96} fps={24} width={1920} height={1080} />
     <Composition id="Nature-water" component={NatureWaterComp} durationInFrames={96} fps={24} width={1920} height={1080} />

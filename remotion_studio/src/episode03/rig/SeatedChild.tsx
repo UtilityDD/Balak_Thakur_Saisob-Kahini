@@ -42,8 +42,8 @@ import type { PlateLook } from "../../cinematic/rig/ThakurHeadPlate";
  * In the sitCross and idle poses the child also shifts weight every 4 to 6 s, glances at the speaker
  * or the tulsi every 4 to 7 s (eyes leading), swings and fidgets his resting hands (see the idle section).
  *
- * Hands (MOT-19): the series' shared Hand (src/cinematic/rig/Hand.tsx), the adult model scaled to a
- * five-year-old and drawn a touch wider and shorter (plumper palm, softer fingers). Each pose names a
+ * Hands (MOT-19): the series' shared Hand (src/cinematic/rig/Hand.tsx) with `child` proportions
+ * (heart-shaped palm, shorter plump fingers, fuller thenar). Each pose names a
  * HandShape and a wrist turn per hand (near hand side +1, far hand side -1), so the thumb is always on
  * the anatomically correct side; the turn blends along the shortest arc between poses and the resting
  * fingers still curl and uncurl through Hand's `flex`. The forearm ends in a wrist sized to the
@@ -1293,7 +1293,7 @@ const SHAPE_TURN: Record<HandShape, number> = {
   point: -2.0,
   fist: -2.2,
   hold: -1.85,
-  pranam: 2.0,
+  pranam: 2.05,
   abhaya: 0,
   cup: 0.15,
 };
@@ -2776,21 +2776,19 @@ function solveCore(pose: SeatedPose, f: number, breath: number, poseStart: numbe
       };
     }
     case "bless":
-      // Namaste: both palms pressed together at the chest, fingers up, elbows slightly out.
+      // Namaste: palms pressed at the chest, fingers parallel up, elbows soft out (natural IK — no pin).
       return {
         lean: 3,
         headTilt: 2 * wob(f, 4.7),
         eyeUp: 0,
         eyeDown: 0.25,
-        front: { x: 4.5, y: -113 - 0.6 * bN },
-        back: { x: -4.5, y: -113 - 0.6 * bN },
-        frontDir: unit(-0.25, -1),
-        backDir: unit(0.25, -1),
-        spread: 0.3,
-        curl: 0.03, // palms and fingers pressed flat together
-        curlB: 0.03,
-        // Prayer hands: palm to palm, thumbs toward the chest, the little-finger edge and a little of
-        // the back of each hand toward the camera.
+        front: { x: 4, y: -110 - 0.5 * bN },
+        back: { x: -4, y: -110 - 0.5 * bN },
+        frontDir: unit(-0.12, -1),
+        backDir: unit(0.12, -1),
+        spread: 0,
+        curl: 0.02,
+        curlB: 0.02,
         shapeF: "pranam",
         shapeB: "pranam",
         turnF: SHAPE_TURN.pranam,
@@ -2798,21 +2796,19 @@ function solveCore(pose: SeatedPose, f: number, breath: number, poseStart: numbe
         joinW: 1,
       };
     case "bowHands":
-      // Same joined palms at the chest, head dips a little.
+      // Same joined palms, head dips.
       return {
         lean: 6,
         headTilt: 8 + 2 * wob(f, 2.2),
         eyeUp: 0,
         eyeDown: 0.45,
-        front: { x: 4.5, y: -112 - 0.6 * bN },
-        back: { x: -4.5, y: -112 - 0.6 * bN },
-        frontDir: unit(-0.25, -1),
-        backDir: unit(0.25, -1),
-        spread: 0.3,
-        curl: 0.03, // palms and fingers pressed flat together
-        curlB: 0.03,
-        // Prayer hands: palm to palm, thumbs toward the chest, the little-finger edge and a little of
-        // the back of each hand toward the camera.
+        front: { x: 4, y: -109 - 0.5 * bN },
+        back: { x: -4, y: -109 - 0.5 * bN },
+        frontDir: unit(-0.12, -1),
+        backDir: unit(0.12, -1),
+        spread: 0,
+        curl: 0.02,
+        curlB: 0.02,
         shapeF: "pranam",
         shapeB: "pranam",
         turnF: SHAPE_TURN.pranam,
@@ -2820,23 +2816,23 @@ function solveCore(pose: SeatedPose, f: number, breath: number, poseStart: numbe
         joinW: 1,
       };
     case "palmRaise":
-      // Blessing, not a wave: near forearm rises from the knee to chest height, palm up and
-      // facing out, fingers together. Held steady with a very small slow sway.
+      // Teaching palm (MOT-21): elbow stays near its resting place; the forearm swings up (and back
+      // down on return). Elbow / forearm motion stays modest — see forearm-hinge in ikA.
       return {
-        lean: 2,
-        headTilt: 2 * wob(f, 5.2),
+        lean: 2 + 0.2 * slowSway,
+        headTilt: 1.0 * wob(f, 5.2) + 0.4 * slowSway,
         eyeUp: 0,
         eyeDown: 0,
-        front: { x: 22 + 1.2 * slowSway, y: -124 - 0.6 * bN },
+        // Reachable from the resting elbow by rotating the forearm up (not by hiking the upper arm).
+        front: { x: 22 + 0.6 * slowSway, y: -82 - 0.25 * bN + 0.2 * wob(f, 7.1, 0.35) },
         ...backRest(0),
-        frontDir: unit(0.05, -1),
-        spread: 0.25,
-        curl: 0.07 + 0.03 * wob(f, 13.4, 0.4), // an open palm, fingers softly together
-        curlB: 0.3,
-        // Blessing palm to the camera, turned a little toward the girls on his right (thumb toward his
-        // midline, as a raised left palm has it).
+        frontDir: unit(0.04 + 0.01 * slowSway, -1),
+        spread: 0.3,
+        curl: 0.02 + 0.025 * wob(f, 13.4, 0.4),
+        curlB: 0.28,
         shapeF: "abhaya",
-        turnF: -0.3,
+        turnF: 0.0 + 0.02 * wob(f, 9.2, 0.3),
+        elbowDown: 0.9,
       };
     case "lookUp":
       // Looking up in thought, head tipped up. Both hands stay on the knees.
@@ -2915,18 +2911,35 @@ const blendSolve = (a: Solve, b: Solve, e: number): Solve => {
     headTilt: lerp(a.headTilt, b.headTilt, e),
     eyeUp: lerp(a.eyeUp, b.eyeUp, e),
     eyeDown: lerp(a.eyeDown, b.eyeDown, e),
-    front: lerpV(a.front, b.front, e),
+    // Wrist: for teaching-palm ↔ rest, keep the path in front of the chest (no side-wing mid frame).
+    front: (() => {
+      const p = lerpV(a.front, b.front, e);
+      const aRaise = (a.shapeF ?? "") === "abhaya" || (a.turnF !== undefined && Math.abs(a.turnF) < 0.5);
+      const bRaise = (b.shapeF ?? "") === "abhaya" || (b.turnF !== undefined && Math.abs(b.turnF) < 0.5);
+      if (!(aRaise || bRaise)) return p;
+      // Bias x toward the body through the middle of the blend.
+      const chestX = 12;
+      const pull = Math.sin(Math.PI * e);
+      return { x: lerp(p.x, chestX, 0.55 * pull), y: p.y + 4 * pull };
+    })(),
     back: lerpV(a.back, b.back, e),
     frontDir: unit(lerp(a.frontDir.x, b.frontDir.x, e), lerp(a.frontDir.y, b.frontDir.y, e)),
     backDir: unit(lerp(a.backDir.x, b.backDir.x, e), lerp(a.backDir.y, b.backDir.y, e)),
     spread: lerp(a.spread, b.spread, e),
     curl: lerp(a.curl ?? 0.3, b.curl ?? 0.3, e),
     curlB: lerp(a.curlB ?? 0.3, b.curlB ?? 0.3, e),
-    // A hand shape is a replacement drawing: it swaps at the middle of the blend while the wrist turn
-    // rotates continuously along the shorter arc.
+    // Hand shape swaps mid-blend; wrist turn holds the raised palm longer so mid-return isn't a side-on wing.
     shapeF: e < 0.5 ? (a.shapeF ?? "relaxed") : (b.shapeF ?? "relaxed"),
     shapeB: e < 0.5 ? (a.shapeB ?? "relaxed") : (b.shapeB ?? "relaxed"),
-    turnF: lerpA(a.turnF ?? REST_TURN, b.turnF ?? REST_TURN, e),
+    turnF: (() => {
+      const ta = a.turnF ?? REST_TURN;
+      const tb = b.turnF ?? REST_TURN;
+      const aPalm = Math.abs(ta) < 0.6;
+      const bPalm = Math.abs(tb) < 0.6;
+      // Leaving a raised palm: keep turn near palm until late; entering: flip to palm early.
+      const te = aPalm && !bPalm ? Math.pow(e, 1.6) : !aPalm && bPalm ? 1 - Math.pow(1 - e, 1.6) : e;
+      return lerpA(ta, tb, te);
+    })(),
     turnB: lerpA(a.turnB ?? REST_TURN, b.turnB ?? REST_TURN, e),
     joinW: lerp(a.joinW ?? 0, b.joinW ?? 0, e),
     gazeAt: a.gazeAt && b.gazeAt ? lerpV(a.gazeAt, b.gazeAt, e) : (b.gazeAt ?? a.gazeAt),
@@ -3336,23 +3349,22 @@ const FAR_SHIN_PTS: V[] = [KNEE_FAR, bulgeMid(KNEE_FAR, ANKLE_FAR, 1.6, false), 
 /* Hands: the shared Hand (MOT-19) fitted to a five-year-old              */
 /* ------------------------------------------------------------------ */
 
-/** Hand scale (Hand's `L`): about 21 figure units from the wrist to the middle fingertip. */
-const HAND_L = 27;
-/** A child's hand: the adult model drawn a little wider and shorter (plumper palm, softer fingers). */
+/** Hand scale (Hand's `L`): readable vs head; child dims give long fingers / shorter palm. */
+const HAND_L = 28;
+/** Soft width bump so child fingers read plump, not sticks. */
 const HAND_SX = 1.12;
-const HAND_SY = 0.95;
+const HAND_SY = 1.04;
 /** Wrist to palm centre along the hand (figure units). */
 const PALM_OFS = 0.3 * HAND_L * HAND_SY;
 /** Half the palm's width (figure units), for the little-finger edge. */
 const PALM_HALF_W = 0.2 * HAND_L * HAND_SX;
 
 /**
- * Forearm radius at the wrist for a hand at wrist turn `turn`: the projected half-width of Hand's
- * wrist (half-width 0.15 L, thickness 0.22 L) in that view, plus a soft margin. So the forearm meets
- * the palm at the same width in palm, back and side views and no cuff or step shows.
+ * Forearm radius at the wrist for a hand at wrist turn `turn`: match Hand `child` wrist
+ * (ww ≈ 0.148 L, tw ≈ 0.24 L) so the arm does not balloon past the palm.
  */
 const wristRadius = (turn: number): number =>
-  (0.15 * HAND_L * Math.abs(Math.cos(turn)) + 0.11 * HAND_L * Math.abs(Math.sin(turn))) * HAND_SX + 0.35;
+  (0.14 * HAND_L * Math.abs(Math.cos(turn)) + 0.11 * HAND_L * Math.abs(Math.sin(turn))) * HAND_SX + 0.15;
 
 /**
  * The shared Hand at the end of a forearm. `W` is the wrist (the arm's end), `dir` the unit vector
@@ -3394,7 +3406,8 @@ const childHand = (
           </clipPath>
         </defs>
         <g clipPath={`url(#${id})`}>
-          <Hand shape={shape} L={HAND_L} skin={skin} shade={shade} side={side} flex={flex} turn={turn} />
+          {/* palm=skin: both hands match (no lighter palm wash on abhaya vs darker back on rest). */}
+          <Hand shape={shape} L={HAND_L} skin={skin} shade={shade} palm={skin} side={side} flex={flex} turn={turn} child />
         </g>
       </g>
       <defs>
@@ -3420,10 +3433,20 @@ const childHand = (
  * Bare foot lying flat on the ground (sole at y = 0), about 36 px long and 12 px tall. The ankle
  * joint is at `ankle` (u = 0) just above the foot, heel at u = -9, toes running out along `toe`
  * (+1 right, -1 left). Heel, arch on top, a darker sole band, and five toe bumps at the front.
+ * `rich` (plate / library close-ups): clearer separated toes, ankle crease, nail highlights.
  */
-const foot = (ankle: V, toe: number, col: string, shade: string, sole: string, lit: string = SKIN_LIT): React.ReactElement => {
+const foot = (
+  ankle: V,
+  toe: number,
+  col: string,
+  shade: string,
+  sole: string,
+  lit: string = SKIN_LIT,
+  rich = false,
+): React.ReactElement => {
   // u runs along the foot from the ankle (+u is the toe end); v is absolute height, sole on the ground line.
   const P = (u: number, v: number): V => ({ x: ankle.x + u * toe, y: v });
+  const k = rich ? 1.18 : 1;
   const outline = [
     P(-9.2, -2.6), // heel bottom
     P(-9.6, -6.0), // back of heel
@@ -3435,9 +3458,9 @@ const foot = (ankle: V, toe: number, col: string, shade: string, sole: string, l
     P(15, -7.2),
     P(19.4, -5.2),
     P(22.8, -3.6),
-    P(24.6, -1.8), // big toe
-    P(23.8, -0.3),
-    P(20.5, 0), // ball of the foot on the ground
+    P(24.6 * k, -1.8), // big toe
+    P(23.8 * k, -0.3),
+    P(20.5 * k, 0), // ball of the foot on the ground
     P(13, 0),
     P(5, 0),
     P(-2, 0),
@@ -3450,9 +3473,9 @@ const foot = (ankle: V, toe: number, col: string, shade: string, sole: string, l
     P(-2, 0),
     P(5, 0),
     P(13, 0),
-    P(20.5, 0),
-    P(23.4, -0.4),
-    P(21, -2.0),
+    P(20.5 * k, 0),
+    P(23.4 * k, -0.4),
+    P(21 * k, -2.0),
     P(13, -2.1),
     P(5, -2.0),
     P(-3, -2.0),
@@ -3460,11 +3483,11 @@ const foot = (ankle: V, toe: number, col: string, shade: string, sole: string, l
   ];
   // Five toes fanning from the big toe (front, low) back and up along the top of the front edge.
   const toes: Array<[number, number, number]> = [
-    [23.4, -2.1, 1.45],
-    [21.9, -3.9, 1.2],
-    [20.2, -5.2, 1.05],
-    [18.4, -6.2, 0.95],
-    [16.6, -6.9, 0.85],
+    [23.4 * k, -2.1, 1.45 * (rich ? 1.35 : 1)],
+    [21.9 * k, -3.9, 1.2 * (rich ? 1.3 : 1)],
+    [20.2 * k, -5.2, 1.05 * (rich ? 1.28 : 1)],
+    [18.4 * k, -6.2, 0.95 * (rich ? 1.25 : 1)],
+    [16.6 * k, -6.9, 0.85 * (rich ? 1.22 : 1)],
   ];
   return (
     <g>
@@ -3475,23 +3498,27 @@ const foot = (ankle: V, toe: number, col: string, shade: string, sole: string, l
       <path d={smoothOpen([P(-6, -9.6), P(0.6, -10.9), P(8, -9.4), P(15, -6.8)])} fill="none" stroke={lit} strokeWidth={1} strokeLinecap="round" opacity={0.32} />
       <path d={smoothOpen([P(-3, -1.6), P(4, -3), P(11, -2.4)])} fill="none" stroke={shade} strokeWidth={1} strokeLinecap="round" opacity={0.3} />
       {/* Chubby ankle: a soft fold where the shin meets the foot, and the round ankle bone */}
-      <path d={smoothOpen([P(-6.6, -9.8), P(-3.2, -8.2), P(0.8, -8.7), P(3.6, -10.2)])} fill="none" stroke={shade} strokeWidth={0.7} strokeLinecap="round" opacity={0.5} />
-      <circle cx={P(-3.4, -6.4).x.toFixed(2)} cy={(-6.4).toFixed(2)} r={1.5} fill={lit} opacity={0.18} />
+      <path d={smoothOpen([P(-6.6, -9.8), P(-3.2, -8.2), P(0.8, -8.7), P(3.6, -10.2)])} fill="none" stroke={shade} strokeWidth={rich ? 1.05 : 0.7} strokeLinecap="round" opacity={0.55} />
+      {rich && (
+        <path d={smoothOpen([P(-5.2, -7.4), P(-1.5, -6.2), P(2.2, -6.8)])} fill="none" stroke={shade} strokeWidth={0.55} strokeLinecap="round" opacity={0.4} />
+      )}
+      <circle cx={P(-3.4, -6.4).x.toFixed(2)} cy={(-6.4).toFixed(2)} r={rich ? 1.85 : 1.5} fill={lit} opacity={0.22} />
       {toes.map(([u, v, r], j) => {
         const c = P(u, v);
         return (
           <g key={j}>
-            <circle cx={c.x.toFixed(2)} cy={c.y.toFixed(2)} r={r * 0.95} fill={col} />
+            <circle cx={c.x.toFixed(2)} cy={c.y.toFixed(2)} r={r * 0.95} fill={skinEdge(col, shade)} />
+            <circle cx={(c.x - 0.35 * toe).toFixed(2)} cy={(c.y - 0.35).toFixed(2)} r={r * 0.78} fill={col} />
             {/* Separation behind each toe, and a faint lit nail */}
             <path
               d={`M${pt(P(u - r * 0.95, v - r * 0.2))} Q${pt(P(u - r * 0.75, v + r * 0.6))} ${pt(P(u - r * 0.2, v + r * 0.95))}`}
               fill="none"
               stroke={shade}
-              strokeWidth={0.4}
+              strokeWidth={rich ? 0.65 : 0.4}
               strokeLinecap="round"
-              opacity={0.55}
+              opacity={0.6}
             />
-            <circle cx={P(u + r * 0.25, v - r * 0.3).x.toFixed(2)} cy={(v - r * 0.3).toFixed(2)} r={r * 0.35} fill={lit} opacity={0.45} />
+            <circle cx={P(u + r * 0.25, v - r * 0.3).x.toFixed(2)} cy={(v - r * 0.3).toFixed(2)} r={r * (rich ? 0.42 : 0.35)} fill={lit} opacity={0.5} />
           </g>
         );
       })}
@@ -4152,8 +4179,12 @@ function seatedRig(props: SeatedChildProps) {
     const cur = solve(pose, ff, br, poseStart, solveOpts);
     if (prevPose && prevPose !== pose) {
       // Episode 6 poses start from the resting hands themselves: from sitCross / idle they take only a 6-frame blend,
-      // so a quick gesture (the clap to the head) keeps its own timing. Every other blend is 16 frames, as before.
-      const u = clamp((ff - poseStart) / (EP6_POSES.has(pose) && (prevPose === "sitCross" || prevPose === "idle") ? 6 : 16), 0, 1);
+      // so a quick gesture (the clap to the head) keeps its own timing. Raised-arm leaves (palmRaise) need a
+      // longer ease so the elbow does not whip on the way down. Every other blend is 16 frames, as before.
+      const raisedArm = pose === "palmRaise" || prevPose === "palmRaise" || pose === "pointIn" || prevPose === "pointIn";
+      const blendN =
+        EP6_POSES.has(pose) && (prevPose === "sitCross" || prevPose === "idle") ? 6 : raisedArm ? 24 : 16;
+      const u = clamp((ff - poseStart) / blendN, 0, 1);
       if (u < 1) {
         // The pose being left runs on its own clock (prevPoseStart), so at u = 0 the blend starts from
         // exactly the pose shown on the frame before the switch and keeps moving as it fades out.
@@ -4283,26 +4314,66 @@ function seatedRig(props: SeatedChildProps) {
   // pose targets. The upper arm leads; the forearm angle trails it and the fingers trail further.
   const shoulderAt = (rel: V, tgt: V): V => {
     const p = up(rel);
-    // Lifts a little when the hand rises; drops and reaches forward a little when the hand goes far down.
+    // Soft follow: a little lift when the hand rises, a little drop/reach when it goes low.
     const down = smooth((tgt.y - p.y - 80) / 25);
-    const base = { x: p.x + 2 * down * clamp((tgt.x - p.x) / 12, -1, 1), y: p.y - 1.8 * smooth((p.y + 30 - tgt.y) / 30) + 3.5 * down };
+    const base = {
+      x: p.x + 2 * down * clamp((tgt.x - p.x) / 12, -1, 1),
+      y: p.y - 1.2 * smooth((p.y + 30 - tgt.y) / 30) + 3.5 * down,
+    };
     if (!ref2) return base;
-    // BAL-26f (ref2): the shoulder goes with the arm: a reach past about 80% of the arm draws it toward the hand (the
-    // elbow keeps a soft bend), a raised hand lifts it a little more (never a fixed pivot)
     const dx = tgt.x - base.x;
     const dy = tgt.y - base.y;
     const dist = Math.hypot(dx, dy) || 1;
-    const pull = clamp(dist - 0.8 * (UPPER + FORE), 0, 9);
-    const raise = smooth((base.y - tgt.y) / 60);
-    return { x: base.x + (dx / dist) * pull, y: base.y + (dy / dist) * pull - 3.5 * raise };
+    const pull = clamp(dist - 0.8 * (UPPER + FORE), 0, 7);
+    const raise = smooth((base.y - tgt.y) / 70);
+    // Modest rise with the gesture; capped so the shoulder never shrugs past the forearm.
+    return { x: base.x + (dx / dist) * pull, y: base.y + (dy / dist) * pull - 2.0 * raise };
   };
   const shF = shoulderAt(SH_FRONT, sol.front);
   const shB = shoulderAt(SH_BACK, sol.back);
   // Episode 4: while both hands carry an object the forearms trail much less (`rigid`), so the hands stay on it
   // in a quick lift; `elbowDown` prefers the lower elbow for offering and gesturing. Both unset in Episode 3.
   const lagK = sol.rigid ? 0.75 * (1 - 0.85 * clamp(sol.rigid, 0, 1)) : 0.75;
-  const elbowDown = (sol.elbowDown ?? 0) > 0.5 ? 1.2 : 0;
-  const ikA = (S: V, T: V, side: number) => (elbowDown > 0 ? ikPref(S, T, side, elbowDown) : ik(S, T, side));
+  // Near-arm teaching raise: keep the elbow near its resting place and swing the forearm up/down.
+  // Elbow and forearm both move only a little — no upper-arm hike, no side-wing mid-return.
+  const elbowDownW = clamp(sol.elbowDown ?? 0, 0, 1);
+  const restWristNear = plate ? (ref2 ? PLATE_LAP_FRONT_R2 : PLATE_LAP_FRONT_DEF) : KNEE_REST_FRONT;
+  const restElbowNear = ik(up(SH_FRONT), restWristNear, 1).E;
+  const ikA = (S: V, T: V, side: number) => {
+    const normal = ik(S, T, side);
+    const joining = (sol.joinW ?? 0) > 0.25;
+    // palmRaise only: hinge weight follows how high the wrist is (raise + return). Other elbowDown
+    // poses (offer, toss, point) keep the usual IK / ikPref path.
+    const elev = clamp((-T.y - 52) / 26, 0, 1);
+    const hingePose = pose === "palmRaise" || prevPose === "palmRaise";
+    const hingeW = side > 0 && !joining && hingePose ? elev : 0;
+    if (hingeW < 0.04) {
+      if (elbowDownW < 0.001) return normal;
+      const pref = ikPref(S, T, side, 0.9 + elbowDownW);
+      return {
+        E: { x: lerp(normal.E.x, pref.E.x, elbowDownW), y: lerp(normal.E.y, pref.E.y, elbowDownW) },
+        H: T,
+      };
+    }
+    // Elbow: mostly the resting elbow, only a small nudge toward a soft IK solution.
+    const soft = ikPref(S, T, side, 1.4).E;
+    const Eraw = {
+      x: lerp(restElbowNear.x, soft.x, 0.16 * hingeW),
+      y: lerp(restElbowNear.y, soft.y, 0.16 * hingeW),
+    };
+    const dSE = Math.hypot(Eraw.x - S.x, Eraw.y - S.y) || 1;
+    const E = { x: S.x + ((Eraw.x - S.x) / dSE) * UPPER, y: S.y + ((Eraw.y - S.y) / dSE) * UPPER };
+    // Forearm swings from that elbow toward the pose wrist (length FORE).
+    const ax = T.x - E.x;
+    const ay = T.y - E.y;
+    const ad = Math.hypot(ax, ay) || 1;
+    const Hhinge = { x: E.x + (ax / ad) * FORE, y: E.y + (ay / ad) * FORE };
+    // Blend into/out of the hinge so lap rest stays exact.
+    return {
+      E: { x: lerp(normal.E.x, E.x, hingeW), y: lerp(normal.E.y, E.y, hingeW) },
+      H: { x: lerp(T.x, Hhinge.x, hingeW), y: lerp(T.y, Hhinge.y, hingeW) },
+    };
+  };
   // Episode 6: the near elbow swings through depth about the shoulder-wrist line (0 = the usual bend, 1 = the opposite
   // bend; in between the upper arm and forearm foreshorten), so it can go from raised to low without a jump. The wrist
   // stays exactly on its target. Undefined in every earlier pose (the usual IK, unchanged).
@@ -5150,8 +5221,8 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
   const farOverEl =
     plate && sol.farOverCape && joinOp > 0.01 ? (
       <g opacity={joinOp.toFixed(3)}>
-        <g mask={`url(#${uid}-joinmask)`}>{armPaint(shB, armB.E, armB.H, 0.98, PAL.skinFar, PAL.skinDeep, 0.55, wristRadius(turnB), 6, PAL.skinLit)}</g>
-        {childHand(`${uid}-hcB4`, armB.H, backDir, shapeB, turnB, -1, PAL.skinFar, PAL.skinDeep, curlB, wristRadius(turnB), armB.E)}
+        <g mask={`url(#${uid}-joinmask)`}>{armPaint(shB, armB.E, armB.H, 0.98, PAL.skin, PAL.skinShade, 0.55, wristRadius(turnB), 6, PAL.skinLit)}</g>
+        {childHand(`${uid}-hcB4`, armB.H, backDir, shapeB, turnB, -1, PAL.skin, PAL.skinShade, curlB, wristRadius(turnB), armB.E)}
       </g>
     ) : null;
   const heldAll = propEl ? (
@@ -5215,15 +5286,23 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
         </>
       )}
 
-      {/* ref2: the dhoti spills a little onto the ground beside each knee (fades out as he kneels) */}
+      {/* ref2: the dhoti spills onto the ground beside each knee — soft layered folds + earth contact */}
       {ref2 && kneelW < 0.999 && (
         <g opacity={(1 - kneelW).toFixed(3)}>
+          <ellipse cx={-78} cy={3} rx={28} ry={6} fill="#2a1c10" opacity={0.14} />
+          <ellipse cx={78} cy={3} rx={28} ry={6} fill="#2a1c10" opacity={0.14} />
           <path d={smoothClosed([{ x: -56, y: -35 }, { x: -72, y: -24 }, { x: -88, y: -9 }, { x: -95, y: -1.5 }, { x: -82, y: 1.2 }, { x: -64, y: -1.5 }, { x: -50, y: -13 }])} fill={PAL.clothShade} />
           <path d={smoothClosed([{ x: -56, y: -36 }, { x: -72, y: -25.5 }, { x: -87.5, y: -10.5 }, { x: -93, y: -3 }, { x: -81, y: -0.6 }, { x: -64, y: -3 }, { x: -51, y: -14 }])} fill={PAL.clothMid} />
-          <path d={smoothOpen([{ x: -66, y: -24 }, { x: -78, y: -11 }, { x: -86, y: -3 }])} fill="none" stroke={PAL.clothFold} strokeWidth={1.1} strokeLinecap="round" opacity={0.5} />
+          <path d={smoothClosed([{ x: -60, y: -30 }, { x: -74, y: -18 }, { x: -86, y: -6 }, { x: -80, y: -1 }, { x: -66, y: -4 }, { x: -54, y: -12 }])} fill={PAL.cloth} opacity={0.85} />
+          <path d={smoothOpen([{ x: -66, y: -24 }, { x: -78, y: -11 }, { x: -86, y: -3 }])} fill="none" stroke={PAL.clothFold} strokeWidth={1.05} strokeLinecap="round" opacity={0.55} />
+          <path d={smoothOpen([{ x: -62, y: -28 }, { x: -72, y: -14 }, { x: -80, y: -4 }])} fill="none" stroke={PAL.clothLit} strokeWidth={0.9} strokeLinecap="round" opacity={0.55} />
+          <path d={smoothOpen([{ x: -70, y: -16 }, { x: -82, y: -5 }, { x: -88, y: 0 }])} fill="none" stroke={PAL.clothInner} strokeWidth={0.8} strokeLinecap="round" opacity={0.45} />
           <path d={smoothClosed([{ x: 56, y: -35 }, { x: 72, y: -24 }, { x: 88, y: -9 }, { x: 95, y: -1.5 }, { x: 82, y: 1.2 }, { x: 64, y: -1.5 }, { x: 50, y: -13 }])} fill={PAL.clothShade} />
           <path d={smoothClosed([{ x: 56, y: -36 }, { x: 72, y: -25.5 }, { x: 87.5, y: -10.5 }, { x: 93, y: -3 }, { x: 81, y: -0.6 }, { x: 64, y: -3 }, { x: 51, y: -14 }])} fill={PAL.cloth} />
-          <path d={smoothOpen([{ x: 66, y: -24 }, { x: 78, y: -11 }, { x: 86, y: -3 }])} fill="none" stroke={PAL.clothFold} strokeWidth={1.1} strokeLinecap="round" opacity={0.5} />
+          <path d={smoothClosed([{ x: 60, y: -30 }, { x: 74, y: -18 }, { x: 86, y: -6 }, { x: 80, y: -1 }, { x: 66, y: -4 }, { x: 54, y: -12 }])} fill={PAL.clothLit} opacity={0.35} />
+          <path d={smoothOpen([{ x: 66, y: -24 }, { x: 78, y: -11 }, { x: 86, y: -3 }])} fill="none" stroke={PAL.clothFold} strokeWidth={1.05} strokeLinecap="round" opacity={0.55} />
+          <path d={smoothOpen([{ x: 62, y: -28 }, { x: 72, y: -14 }, { x: 80, y: -4 }])} fill="none" stroke={PAL.clothLit} strokeWidth={0.9} strokeLinecap="round" opacity={0.55} />
+          <path d={smoothOpen([{ x: 70, y: -16 }, { x: 82, y: -5 }, { x: 88, y: 0 }])} fill="none" stroke={PAL.clothInner} strokeWidth={0.8} strokeLinecap="round" opacity={0.45} />
         </g>
       )}
 
@@ -5232,11 +5311,11 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
         <>
           {/* Plate design: both bare feet in front of the crossed shins (the hibiscus lands on them, Ep 3); the dhoti
               comes down from the knees to about mid-shin, so the lower shins, ankles and feet show */}
-          {legs.soleUp ? soleUpFoot(foot(legs.ankleF, legs.toeF, PAL.skinFar, PAL.skinDeep, PAL.soleFar, PAL.skinLit)) : foot(legs.ankleF, legs.toeF, PAL.skinFar, PAL.skinDeep, PAL.soleFar, PAL.skinLit)}
+          {legs.soleUp ? soleUpFoot(foot(legs.ankleF, legs.toeF, PAL.skinFar, PAL.skinDeep, PAL.soleFar, PAL.skinLit, true)) : foot(legs.ankleF, legs.toeF, PAL.skinFar, PAL.skinDeep, PAL.soleFar, PAL.skinLit, true)}
           {legPaint(legs.farShin, SHIN_R, PAL.skinFar, skinEdge(PAL.skinFar, PAL.skinDeep))}
           {shinCloth(legs.farShin, PAL.clothMid, PAL.clothShade, PAL.clothFold)}
           <path d={limbD(legs.nearShin, SHIN_R, { dx: 2, dy: 3, grow: 0.8 })} fill={PAL.skinUnder} opacity={0.3} />
-          {legs.soleUp ? soleUpFoot(foot(legs.ankleN, legs.toeN, PAL.skin, PAL.skinShade, PAL.soleNear, PAL.skinLit)) : foot(legs.ankleN, legs.toeN, PAL.skin, PAL.skinShade, PAL.soleNear, PAL.skinLit)}
+          {legs.soleUp ? soleUpFoot(foot(legs.ankleN, legs.toeN, PAL.skin, PAL.skinShade, PAL.soleNear, PAL.skinLit, true)) : foot(legs.ankleN, legs.toeN, PAL.skin, PAL.skinShade, PAL.soleNear, PAL.skinLit, true)}
           {legPaint(legs.nearShin, SHIN_R, PAL.skin, skinEdge(PAL.skin, PAL.skinShade))}
           <path d={topEdgeD(legs.nearShin, SHIN_R, { grow: -2.8 })} fill="none" stroke={PAL.skinLit} strokeWidth={2} strokeLinecap="round" opacity={0.3} />
           {shinCloth(legs.nearShin, PAL.cloth, PAL.clothShade, PAL.clothFold)}
@@ -5282,12 +5361,33 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
                 d="M-29 -58 Q-43 -49 -55 -40 M29 -58 Q43 -49 55 -40 M-53 -37 Q-30 -26 -5 -29 M53 -37 Q32 -26 15 -29 M-47 -28 Q-26 -22.5 -5 -23.5 M47 -28 Q29 -22.5 16 -23.5"
                 fill="none"
                 stroke={PAL.clothFold}
-                strokeWidth={1.25}
+                strokeWidth={plate ? 1.05 : 1.25}
                 strokeLinecap="round"
-                opacity={0.85}
+                opacity={plate ? 0.7 : 0.85}
               />
               <path d="M-50 -39 Q-28 -29 -6 -31.5" fill="none" stroke={PAL.clothLit} strokeWidth={1.1} strokeLinecap="round" opacity={0.85} />
-              {!plate && (
+              {plate && (
+                <>
+                  {/* Extra soft wrap folds for plate/ref2 close reads (library gesture standard) */}
+                  <path
+                    d="M-40 -52 Q-48 -44 -58 -34 M40 -52 Q48 -44 58 -34 M-36 -34 Q-18 -28 -2 -30 M36 -34 Q18 -28 4 -30"
+                    fill="none"
+                    stroke={PAL.clothInner}
+                    strokeWidth={0.85}
+                    strokeLinecap="round"
+                    opacity={0.5}
+                  />
+                  <path
+                    d="M-44 -46 Q-22 -36 0 -38 M44 -46 Q22 -36 2 -38"
+                    fill="none"
+                    stroke={PAL.clothLit}
+                    strokeWidth={0.9}
+                    strokeLinecap="round"
+                    opacity={0.55}
+                  />
+                </>
+              )}
+              {(!plate || ref2) && (
                 <>
                   {/* Front pleats (kochi): a narrow fan falling from the tuck, darker inner folds */}
                   <path
@@ -5299,6 +5399,7 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
                       { x: -3, y: -19.5 + flut(83, 0.4) },
                     ])}
                     fill={PAL.clothMid}
+                    opacity={ref2 && plate ? 0.92 : 1}
                   />
                   <path d="M3.5 -55 Q3 -37 2 -19 M7.5 -55 Q9 -37 10.5 -19" fill="none" stroke={PAL.clothInner} strokeWidth={1.1} strokeLinecap="round" opacity={0.6} />
                   <path d="M0 -55 Q-1 -37 -2 -19.5 M5.5 -55 Q6 -37 6.2 -18.5" fill="none" stroke={PAL.clothLit} strokeWidth={1} strokeLinecap="round" opacity={0.8} />
@@ -5359,8 +5460,8 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
 
       {/* Far arm and hand, behind the torso: soft and rounded, no hard joints.
           Plate: far kurta sleeve behind the chest (short cap when the far hand works in front). */}
-      {armPaint(shB, armB.E, armB.H, 0.98, PAL.skinFar, PAL.skinDeep, 0.55, wristRadius(turnB), 0, PAL.skinLit, ref2)}
-      {childHand(`${uid}-hcB`, armB.H, backDir, shapeB, turnB, -1, PAL.skinFar, PAL.skinDeep, curlB, wristRadius(turnB), armB.E)}
+      {armPaint(shB, armB.E, armB.H, 0.98, PAL.skin, PAL.skinShade, 0.55, wristRadius(turnB), 0, PAL.skinLit, ref2)}
+      {childHand(`${uid}-hcB`, armB.H, backDir, shapeB, turnB, -1, PAL.skin, PAL.skinShade, curlB, wristRadius(turnB), armB.E)}
       {plateCapeB}
 
       {/* Neck: short and soft, behind the torso so only its top shows */}
@@ -5564,9 +5665,9 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
       {/* Plate: far forearm + hand only over the kurta (upper arm + sleeve stay behind the chest). */}
       {plate && !ref2 && (sol.farArmFront ?? 0) > 0.3 && (
         <g opacity={smooth(((sol.farArmFront ?? 0) - 0.3) / 0.4).toFixed(3)}>
-          {armPaint(shB, armB.E, armB.H, 0.98, PAL.skinFar, PAL.skinDeep, 0.55, wristRadius(turnB), 6, PAL.skinLit, ref2)}
+          {armPaint(shB, armB.E, armB.H, 0.98, PAL.skin, PAL.skinShade, 0.55, wristRadius(turnB), 6, PAL.skinLit, ref2)}
           {plateFarSleeveOver}
-          {childHand(`${uid}-hcB5`, armB.H, backDir, shapeB, turnB, -1, PAL.skinFar, PAL.skinDeep, curlB, wristRadius(turnB), armB.E)}
+          {childHand(`${uid}-hcB5`, armB.H, backDir, shapeB, turnB, -1, PAL.skin, PAL.skinShade, curlB, wristRadius(turnB), armB.E)}
         </g>
       )}
       {plateArmOverB}
@@ -5741,8 +5842,8 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
               />
             </mask>
           </defs>
-          <g mask={`url(#${uid}-joinmask)`}>{armPaint(shB, armB.E, armB.H, 0.98, PAL.skinFar, PAL.skinDeep, 0.55, wristRadius(turnB), 6, PAL.skinLit)}</g>
-          {childHand(`${uid}-hcB2`, armB.H, backDir, shapeB, turnB, -1, PAL.skinFar, PAL.skinDeep, curlB, wristRadius(turnB), armB.E)}
+          <g mask={`url(#${uid}-joinmask)`}>{armPaint(shB, armB.E, armB.H, 0.98, PAL.skin, PAL.skinShade, 0.55, wristRadius(turnB), 6, PAL.skinLit)}</g>
+          {childHand(`${uid}-hcB2`, armB.H, backDir, shapeB, turnB, -1, PAL.skin, PAL.skinShade, curlB, wristRadius(turnB), armB.E)}
         </g>
       )}
 
@@ -5762,10 +5863,10 @@ export const SeatedChild: React.FC<SeatedChildProps> = ({
             <g opacity={smooth(((sol.farArmFront ?? 0) - 0.3) / 0.4).toFixed(3)}>
               {/* the far arm reaching across in front: its upper arm under the shawl drape (so the forearm comes out of the
                   cloth at the elbow, never as a stub on the chest), then the forearm and the hand */}
-              {armPaint(shB, armB.E, armB.H, 0.98, PAL.skinFar, PAL.skinDeep, 0.55, wristRadius(turnB), 1, PAL.skinLit, true)}
+              {armPaint(shB, armB.E, armB.H, 0.98, PAL.skin, PAL.skinShade, 0.55, wristRadius(turnB), 1, PAL.skinLit, true)}
               {plateCapeB}
-              {armPaint(shB, armB.E, armB.H, 0.98, PAL.skinFar, PAL.skinDeep, 0.55, wristRadius(turnB), 8, PAL.skinLit, true)}
-              {childHand(`${uid}-hcB6`, armB.H, backDir, shapeB, turnB, -1, PAL.skinFar, PAL.skinDeep, curlB, wristRadius(turnB), armB.E)}
+              {armPaint(shB, armB.E, armB.H, 0.98, PAL.skin, PAL.skinShade, 0.55, wristRadius(turnB), 8, PAL.skinLit, true)}
+              {childHand(`${uid}-hcB6`, armB.H, backDir, shapeB, turnB, -1, PAL.skin, PAL.skinShade, curlB, wristRadius(turnB), armB.E)}
             </g>
           )}
           {farOverEl}

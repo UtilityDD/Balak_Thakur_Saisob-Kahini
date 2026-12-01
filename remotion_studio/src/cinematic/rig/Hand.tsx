@@ -15,7 +15,10 @@ import React, { useId } from "react";
  *   - `palm`  optional palm colour (default: derived from `skin`).
  *   - `baby`  true = infant hand: rounder palm, short chubby tapered fingers, dimpled knuckles, a wrist
  *             crease and a short thick thumb. Same shapes, same thumb rule. For newborns, crawling and
- *             sitting babies, five-year-olds can use it too if they should look young.
+ *             sitting babies.
+ *   - `child` true = five-to-eight-year hand (SeatedChild / Balak): wider heart-shaped palm, shorter
+ *             thicker fingers than adult, fuller thenar, clearer palm creases. Prefer this over
+ *             stretching the adult model with SX/SY alone. Ignored when `baby` is true.
  *   - `view`  optional override of the preset's wrist rotation: "palm" (palm to camera), "back"
  *             (back of the hand to camera), "side" (thumb edge to camera), "edge" (little-finger edge
  *             to camera). `turn` (radians) overrides it with any angle (0 palm, PI back, -PI/2 side,
@@ -62,10 +65,10 @@ const PRESETS: Record<HandShape, HandPreset> = {
   fist: { curls: [1, 1, 1, 1], spread: 0, thumb: { s: 0.36, a: 0.42, f1: 0.7, f2: 0.9 }, turn: -2.2, flexK: 0 },
   // fingers hooked round a grip (handle / pole), thumb on the other side of it, seen from the thumb side
   hold: { curls: [0.92, 0.94, 0.96, 0.98], mcp: 0.45, spread: 0, thumb: { s: 0.3, a: 0.5, f1: 0.5, f2: 0.55 }, turn: -1.85, flexK: 0.15 },
-  // prayer hands: straight fingers together, palm toward the other hand, thumb on the chest side
-  pranam: { curls: [0.03, 0.03, 0.03, 0.04], spread: 0, thumb: { s: 0.28, a: 0.25, f1: 0.05, f2: 0.05 }, turn: 2.0, flexK: 0.15 },
-  // raised blessing palm to camera: fingers together, thumb relaxed at the side
-  abhaya: { curls: [0.02, 0.02, 0.04, 0.07], spread: 0.03, thumb: { s: 0.5, a: 0.35, f1: 0.12, f2: 0.12 }, turn: 0, flexK: 0.25 },
+  // prayer hands: fingers flush together, palm to palm, thumb flat along the index (chest side)
+  pranam: { curls: [0.02, 0.02, 0.025, 0.035], spread: 0, thumb: { s: 0.18, a: 0.18, f1: 0.12, f2: 0.08 }, turn: 2.05, flexK: 0.1 },
+  // raised blessing / teaching palm: nearly straight fingers (length must read), soft cascade, open thumb
+  abhaya: { curls: [0.01, 0.03, 0.05, 0.08], spread: 0.06, thumb: { s: 0.58, a: 0.45, f1: 0.1, f2: 0.06 }, turn: 0, flexK: 0.15 },
   // fingers softly cupped (under a baby, round a plate), palm to camera
   cup: { curls: [0.4, 0.43, 0.47, 0.52], spread: 0.03, thumb: { s: 0.5, a: 0.5, f1: 0.2, f2: 0.15 }, turn: 0.15 },
 };
@@ -93,7 +96,7 @@ interface Dims {
   tR: [number, number, number, number]; // thumb radii: root (thenar), MCP, IP, tip
 }
 
-const dimsFor = (L: number, baby: boolean): Dims => {
+const dimsFor = (L: number, baby: boolean, child = false): Dims => {
   if (baby) {
     const pl = 0.42 * L;
     const pw = 0.47 * L; // rounder, a little wider than long
@@ -113,6 +116,29 @@ const dimsFor = (L: number, baby: boolean): Dims => {
       cmc: [0.24 * pw, 0.16 * pl, 0.06 * L],
       tLen: [0.42 * pl, 0.26 * pl, 0.23 * pl],
       tR: [0.2 * pw, 0.16 * pw, 0.145 * pw, 0.13 * pw],
+    };
+  }
+  if (child) {
+    // Five-year Balak: fingers longer than the palm, and plump (not thin sticks).
+    const pl = 0.34 * L;
+    const pw = 0.44 * L;
+    const FL = 1.35 * pl;
+    return {
+      pl,
+      pw,
+      ww: 0.145 * L,
+      tw: 0.21 * L,
+      tk: 0.12 * L,
+      // knuckles packed a little tighter so pranam reads as one pressed column
+      kx: [0.36, 0.12, -0.12, -0.35].map((k) => k * pw),
+      ky: [0.95, 1, 0.96, 0.87].map((k) => k * pl),
+      len: [0.92, 1, 0.94, 0.78].map((k) => k * FL),
+      phal: [0.46, 0.29, 0.25],
+      r0: 0.148 * pw,
+      taper: 0.86,
+      cmc: [0.25 * pw, 0.15 * pl, 0.045 * L],
+      tLen: [0.5 * pl, 0.34 * pl, 0.28 * pl],
+      tR: [0.2 * pw, 0.16 * pw, 0.14 * pw, 0.12 * pw],
     };
   }
   const pl = 0.44 * L;
@@ -238,12 +264,14 @@ export const Hand: React.FC<{
   side: 1 | -1;
   flex?: number;
   baby?: boolean;
+  /** Five-to-eight-year proportions (wider palm, shorter plump fingers). */
+  child?: boolean;
   view?: HandView;
   turn?: number;
-}> = ({ shape, L, skin, shade, palm: palmIn, side, flex = 0, baby = false, view, turn }) => {
+}> = ({ shape, L, skin, shade, palm: palmIn, side, flex = 0, baby = false, child = false, view, turn }) => {
   const rid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const p = PRESETS[shape];
-  const D = dimsFor(L, baby);
+  const D = dimsFor(L, baby, child && !baby);
   const psi = turn ?? (view ? VIEW_TURN[view] : p.turn);
   const cs = Math.cos(psi);
   const sn = Math.sin(psi);
@@ -276,24 +304,44 @@ export const Hand: React.FC<{
   for (let k = 0; k <= 4; k++) {
     const t = k / 4;
     const y = t * D.ky[3];
-    const x = -(D.ww + (D.pw * 0.5 - D.ww) * Math.sin((t * Math.PI) / 2) * 1.02);
+    const bulge = child && !baby ? 1.08 : 1.02;
+    const x = -(D.ww + (D.pw * 0.5 - D.ww) * Math.sin((t * Math.PI) / 2) * bulge);
     outline.push([x, y]);
   }
-  // knuckle line
-  for (let i = 3; i >= 0; i--) outline.push([D.kx[i] + (i === 3 ? -D.r0 * 0.4 : i === 0 ? D.r0 * 0.4 : 0), D.ky[i] + D.r0 * 0.25]);
-  // radial (index) edge up to the web, then the wrist
-  outline.push([D.pw * 0.5, D.ky[0] * 0.8]);
-  outline.push([D.pw * 0.48, D.pl * 0.55]);
-  outline.push([D.ww * 1.05, 0]);
+  // knuckle line (slight valleys between fingers so the palm edge is not a flat bar)
+  for (let i = 3; i >= 0; i--) {
+    const dip = child && !baby && i > 0 && i < 3 ? -D.r0 * 0.18 : 0;
+    outline.push([D.kx[i] + (i === 3 ? -D.r0 * 0.4 : i === 0 ? D.r0 * 0.4 : 0), D.ky[i] + D.r0 * 0.25 + dip]);
+  }
+  // radial (index) edge: child gets a fuller thenar step before the wrist
+  if (child && !baby) {
+    outline.push([D.pw * 0.52, D.ky[0] * 0.78]);
+    outline.push([D.pw * 0.5, D.pl * 0.58]);
+    outline.push([D.pw * 0.38, D.pl * 0.32]);
+    outline.push([D.ww * 1.08, 0]);
+  } else {
+    outline.push([D.pw * 0.5, D.ky[0] * 0.8]);
+    outline.push([D.pw * 0.48, D.pl * 0.55]);
+    outline.push([D.ww * 1.05, 0]);
+  }
   const palmPts: P2[] = [];
   for (const [x, y] of outline) {
     const t = thick(y) / 2;
     palmPts.push(P([x, y, t]), P([x, y, -t]));
   }
   // thenar pad: a fleshy ellipsoid on the palm side, low near the wrist on the thumb side
-  for (let k = 0; k < 10; k++) {
-    const a = (k / 10) * Math.PI * 2;
-    palmPts.push(P([D.pw * 0.27 + Math.cos(a) * D.pw * 0.17, D.pl * (0.36 + Math.sin(a) * 0.24), thick(D.pl * 0.35) * 0.5 + Math.max(0, Math.sin(a + 0.5)) * D.pw * 0.05]));
+  const thenarN = child && !baby ? 12 : 10;
+  const thenarRx = child && !baby ? 0.18 : 0.17;
+  const thenarRy = child && !baby ? 0.2 : 0.24;
+  for (let k = 0; k < thenarN; k++) {
+    const a = (k / thenarN) * Math.PI * 2;
+    palmPts.push(
+      P([
+        D.pw * 0.28 + Math.cos(a) * D.pw * thenarRx,
+        D.pl * (0.34 + Math.sin(a) * thenarRy),
+        thick(D.pl * 0.35) * 0.55 + Math.max(0, Math.sin(a + 0.5)) * D.pw * (child && !baby ? 0.07 : 0.05),
+      ]),
+    );
   }
   const palmPath = roundPath(hull(palmPts));
   // projected half-width of the wrist (palm block at y = 0) for the seamless wrist bridge
@@ -423,9 +471,15 @@ export const Hand: React.FC<{
         <path d={palmPath} fill={wristGrad} transform={`translate(${f2(lit.x * D.pw * 0.09)}, ${f2(lit.y * D.pw * 0.09)})`} />
         {/* the wrist melts into the forearm: plain skin at the wrist, fading out up the palm */}
         <path d={palmPath} fill={`url(#${rid}-wf)`} />
-        {/* palm view: thenar pad and two soft creases (very faint) */}
+        {/* palm view: thenar pad and soft creases (a touch clearer on child hands) */}
         {palmFacing > 0.5 && (
-          <g fill="none" stroke={crease} strokeWidth={cw} strokeLinecap="round" opacity={0.26 * Math.min(1, (palmFacing - 0.5) * 3)}>
+          <g
+            fill="none"
+            stroke={crease}
+            strokeWidth={cw * (child && !baby ? 1.15 : 1)}
+            strokeLinecap="round"
+            opacity={(child && !baby ? 0.34 : 0.26) * Math.min(1, (palmFacing - 0.5) * 3)}
+          >
             {(() => {
               const a = P([D.pw * 0.1, D.pl * 0.08, 0]);
               const b = P([-D.pw * 0.02, D.pl * 0.45, 0]);
@@ -433,10 +487,14 @@ export const Hand: React.FC<{
               const h1 = P([-D.pw * 0.46, D.pl * 0.66, 0]);
               const h2 = P([D.pw * 0.05, D.pl * 0.64, 0]);
               const h3 = P([D.pw * 0.3, D.pl * 0.78, 0]);
+              const h4 = P([-D.pw * 0.38, D.pl * 0.52, 0]);
+              const h5 = P([-D.pw * 0.08, D.pl * 0.5, 0]);
+              const h6 = P([D.pw * 0.18, D.pl * 0.58, 0]);
               return (
                 <>
                   <path d={`M ${f2(a.x)} ${f2(a.y)} Q ${f2(b.x)} ${f2(b.y)} ${f2(c.x)} ${f2(c.y)}`} />
                   <path d={`M ${f2(h1.x)} ${f2(h1.y)} Q ${f2(h2.x)} ${f2(h2.y)} ${f2(h3.x)} ${f2(h3.y)}`} />
+                  {child && !baby && <path d={`M ${f2(h4.x)} ${f2(h4.y)} Q ${f2(h5.x)} ${f2(h5.y)} ${f2(h6.x)} ${f2(h6.y)}`} />}
                 </>
               );
             })()}
@@ -450,6 +508,22 @@ export const Hand: React.FC<{
               <ellipse key={`k${i}`} cx={q.x} cy={q.y} rx={D.r0 * 0.32} ry={D.r0 * 0.2} fill={crease} opacity={0.24 * Math.min(1, (backFacing - 0.45) * 3)} />
             ) : (
               <ellipse key={`k${i}`} cx={q.x} cy={q.y} rx={D.r0 * 0.55} ry={D.r0 * 0.38} fill="#ffffff" opacity={0.14 * Math.min(1, (backFacing - 0.45) * 3)} />
+            );
+          })}
+        {/* child palm view: soft MCP pads so fingers meet the palm as joints, not a flat bar */}
+        {child && !baby && palmFacing > 0.45 &&
+          D.kx.map((x, i) => {
+            const q = P([x, D.ky[i] - D.r0 * 0.15, D.tk * 0.35]);
+            return (
+              <ellipse
+                key={`mcp${i}`}
+                cx={q.x}
+                cy={q.y}
+                rx={D.r0 * 0.7}
+                ry={D.r0 * 0.42}
+                fill={mixHex(palmFill, shade, 0.18)}
+                opacity={0.35 * Math.min(1, (palmFacing - 0.45) * 2.5)}
+              />
             );
           })}
         {/* baby wrist crease: a short, very faint fold in the middle of the wrist (never a band across it) */}

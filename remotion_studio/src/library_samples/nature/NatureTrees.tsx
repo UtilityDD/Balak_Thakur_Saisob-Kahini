@@ -101,150 +101,9 @@ const TrunkButtress: React.FC<{ h?: number; lean?: number }> = ({ h = 280, lean 
   </g>
 );
 
-/** TREE-10 অশ্বত্থ — heart leaves; লম্বা ডাল থেকে ঝুরি নেমে আসে. */
-const PEEPAL_LEAF = "M 0 0 C 8 -14 22 -16 26 -2 C 22 10 10 12 0 4 C -8 10 -18 6 -20 -2 C -14 -14 -6 -10 0 0 Z";
-const PEEPAL_C: Cluster[] = [
-  { cx: -110, cy: -310, r: 72 }, { cx: -30, cy: -380, r: 88 }, { cx: 70, cy: -360, r: 80 },
-  { cx: 140, cy: -280, r: 60 }, { cx: -70, cy: -245, r: 56 }, { cx: 25, cy: -255, r: 52 },
-  { cx: -160, cy: -250, r: 48 }, { cx: 175, cy: -235, r: 44 },
-];
+/** TREE-10 অশ্বত্থ — dedicated asset in NaturePeepal.tsx (Nature-peepal). */
+export { PeepalTree } from "./NaturePeepal";
 
-/** Long spreading limbs — hang-points for aerial roots along each. */
-const PEEPAL_LIMBS: { d: string; w: number; hangs: { x: number; y: number; len: number }[] }[] = [
-  {
-    d: "M -12 -175 C -70 -195 -140 -210 -210 -205 C -250 -200 -280 -185 -300 -170",
-    w: 18,
-    hangs: [
-      { x: -90, y: -198, len: 155 }, { x: -140, y: -205, len: 175 }, { x: -190, y: -202, len: 165 },
-      { x: -235, y: -192, len: 140 }, { x: -275, y: -178, len: 120 },
-    ],
-  },
-  {
-    d: "M 10 -180 C 70 -200 145 -215 220 -208 C 265 -200 300 -185 320 -168",
-    w: 17,
-    hangs: [
-      { x: 85, y: -202, len: 160 }, { x: 140, y: -210, len: 180 }, { x: 195, y: -206, len: 170 },
-      { x: 245, y: -195, len: 145 }, { x: 295, y: -175, len: 115 },
-    ],
-  },
-  {
-    d: "M -6 -220 C -40 -270 -75 -320 -100 -355",
-    w: 15,
-    hangs: [
-      { x: -45, y: -275, len: 130 }, { x: -75, y: -320, len: 100 },
-    ],
-  },
-  {
-    d: "M 8 -225 C 45 -280 85 -330 115 -360",
-    w: 14,
-    hangs: [
-      { x: 50, y: -285, len: 125 }, { x: 90, y: -335, len: 95 },
-    ],
-  },
-  {
-    d: "M -8 -155 C -55 -160 -100 -155 -145 -140",
-    w: 12,
-    hangs: [
-      { x: -60, y: -158, len: 130 }, { x: -105, y: -150, len: 145 }, { x: -135, y: -142, len: 125 },
-    ],
-  },
-  {
-    d: "M 8 -160 C 55 -168 105 -162 150 -145",
-    w: 12,
-    hangs: [
-      { x: 60, y: -165, len: 135 }, { x: 110, y: -158, len: 150 }, { x: 140, y: -148, len: 120 },
-    ],
-  },
-];
-
-export const PeepalTree: React.FC<XY> = ({ x, y, s = 1, f = 0, seed = 10 }) => {
-  const breeze = noise2D(`pp-${seed}`, f * 0.04, 0.2);
-  return (
-    <g transform={`translate(${x}, ${y}) scale(${s})`}>
-      <ellipse cx={0} cy={4} rx={110} ry={14} fill="#24330f" opacity={0.28} />
-      <TrunkButtress h={270} />
-      {/* লম্বা ডাল */}
-      {PEEPAL_LIMBS.map((b, i) => (
-        <g key={`limb${i}`}>
-          <path d={b.d} fill="none" stroke="#5c3e22" strokeWidth={b.w} strokeLinecap="round" />
-          <path d={b.d} fill="none" stroke="#94704a" strokeWidth={b.w * 0.28} strokeLinecap="round" opacity={0.55} transform="translate(3,-2)" />
-        </g>
-      ))}
-      {/* ঝুরি — long irregular aerial roots hanging from the limbs, nearly to the ground */}
-      {PEEPAL_LIMBS.flatMap((b, bi) =>
-        b.hangs.map((h, hi) => {
-          const k = seed * 17 + bi * 31 + hi * 7;
-          const sway = breeze * (4 + hi * 1.2) + noise2D(`jhuri-${k}`, f * 0.05, hi) * 3;
-          const midX = h.x + sway * 0.55 + (hash(k) - 0.5) * 8;
-          const tipX = h.x + sway + (hash(k + 2) - 0.5) * 10;
-          const len = h.len * (0.85 + hash(k + 3) * 0.3);
-          const tipY = Math.min(-8, h.y + len);
-          const thick = 1.1 + hash(k + 4) * 1.6;
-          const twin = hash(k + 5) > 0.55;
-          return (
-            <g key={`j${bi}-${hi}`} opacity={0.72}>
-              <path
-                d={`M ${h.x} ${h.y} Q ${midX} ${(h.y + tipY) * 0.5} ${tipX} ${tipY}`}
-                fill="none"
-                stroke="#5a4430"
-                strokeWidth={thick}
-                strokeLinecap="round"
-              />
-              <path
-                d={`M ${h.x + 0.8} ${h.y + 2} Q ${midX + 1} ${(h.y + tipY) * 0.5 + 2} ${tipX + 0.6} ${tipY + 1}`}
-                fill="none"
-                stroke="#8a6a48"
-                strokeWidth={thick * 0.35}
-                strokeLinecap="round"
-                opacity={0.5}
-              />
-              {twin && (
-                <path
-                  d={`M ${h.x + 4} ${h.y + 6} Q ${midX + 6 + sway * 0.3} ${(h.y + tipY) * 0.55} ${tipX + 5} ${tipY + 12 + hash(k) * 20}`}
-                  fill="none"
-                  stroke="#4a3828"
-                  strokeWidth={thick * 0.7}
-                  strokeLinecap="round"
-                  opacity={0.65}
-                />
-              )}
-            </g>
-          );
-        }),
-      )}
-      {/* a few free short ঝুরি from the crown underside */}
-      {Array.from({ length: 8 }, (_, i) => {
-        const hx = -100 + i * 28 + (hash(seed + i) - 0.5) * 12;
-        const hy = -240 - hash(seed + i * 3) * 40;
-        const len = 70 + hash(seed + i * 5) * 50;
-        const sway = breeze * (3 + i * 0.4);
-        return (
-          <path
-            key={`c${i}`}
-            d={`M ${hx} ${hy} Q ${hx + sway} ${hy + len * 0.5} ${hx + sway * 1.2} ${hy + len}`}
-            fill="none"
-            stroke="#5a4430"
-            strokeWidth={1.2 + hash(i) * 0.8}
-            strokeLinecap="round"
-            opacity={0.55}
-          />
-        );
-      })}
-      <LeafyCrown
-        clusters={PEEPAL_C}
-        f={f}
-        seed={seed}
-        leaf={PEEPAL_LEAF}
-        deep={["#2a4824", "#335529", "#294320"]}
-        mid={["#3e6834", "#4a783c", "#355c30"]}
-        lit={["#5a8a48", "#6a9a52", "#7aaa5c"]}
-        density={0.95}
-        leafScale={0.85}
-        hang={0.35}
-      />
-    </g>
-  );
-};
 
 /** TREE-11 হিজল — long willow-like leaves, riverbank. */
 const HIJAL_LEAF = "M 0 0 C 3 -4 5 -18 2 -34 C 0 -36 -1 -18 0 0 Z";
@@ -381,22 +240,36 @@ export const PalashTree: React.FC<XY> = ({ x, y, s = 1, f = 0, seed = 13 }) => {
   );
 };
 
-/** TREE-14 কাঁঠাল — dense dark crown + studded fruit. */
+/** TREE-14 কাঁঠাল — mango-craft dense crown + studded hanging fruit. */
 const JACK_LEAF = "M 0 0 C 8 -10 22 -8 28 2 C 18 8 8 6 0 0 Z";
 const JACK_C: Cluster[] = [
-  { cx: -85, cy: -260, r: 68 }, { cx: -10, cy: -320, r: 82 }, { cx: 75, cy: -290, r: 72 },
-  { cx: 110, cy: -220, r: 50 }, { cx: -55, cy: -195, r: 48 }, { cx: 25, cy: -210, r: 45 },
+  { cx: -95, cy: -270, r: 72 }, { cx: -20, cy: -340, r: 88 }, { cx: 70, cy: -310, r: 78 },
+  { cx: 125, cy: -230, r: 55 }, { cx: -65, cy: -200, r: 52 }, { cx: 30, cy: -215, r: 50 },
+  { cx: -130, cy: -230, r: 44 }, { cx: 160, cy: -250, r: 42 }, { cx: 0, cy: -250, r: 48 },
 ];
 
 export const JackfruitTree: React.FC<XY> = ({ x, y, s = 1, f = 0, seed = 14 }) => (
   <g transform={`translate(${x}, ${y}) scale(${s})`}>
-    <ellipse cx={0} cy={4} rx={88} ry={13} fill="#24330f" opacity={0.28} />
-    <TrunkButtress h={250} />
+    <ellipse cx={0} cy={4} rx={95} ry={14} fill="#24330f" opacity={0.3} />
+    <TrunkButtress h={255} />
+    {[-36, -12, 10, 28].map((bx, i) => (
+      <path
+        key={bx}
+        d={`M ${bx} ${-220 + i * 10} C ${bx + 7} -150 ${bx - 5} -80 ${bx + 3} ${-28 - i * 5}`}
+        fill="none"
+        stroke="#2e1c10"
+        strokeWidth={2.2}
+        opacity={0.42}
+        strokeLinecap="round"
+      />
+    ))}
     {[
-      { d: "M -10 -190 C -50 -220 -95 -245 -130 -250", w: 15 },
-      { d: "M 12 -200 C 55 -230 100 -250 135 -245", w: 14 },
-      { d: "M -2 -220 C -25 -270 -50 -310 -70 -330", w: 13 },
-      { d: "M 8 -225 C 35 -280 65 -315 90 -330", w: 12 },
+      { d: "M -10 -190 C -50 -220 -95 -245 -130 -250", w: 16 },
+      { d: "M 12 -200 C 55 -230 100 -250 135 -245", w: 15 },
+      { d: "M -2 -220 C -25 -270 -50 -310 -70 -330", w: 14 },
+      { d: "M 8 -225 C 35 -280 65 -315 90 -330", w: 13 },
+      { d: "M -8 -160 C -40 -170 -70 -168 -100 -155", w: 11 },
+      { d: "M 10 -165 C 45 -175 80 -170 110 -155", w: 11 },
     ].map((b, i) => (
       <g key={i}>
         <path d={b.d} fill="none" stroke="#4a3420" strokeWidth={b.w} strokeLinecap="round" />
@@ -411,30 +284,32 @@ export const JackfruitTree: React.FC<XY> = ({ x, y, s = 1, f = 0, seed = 14 }) =
       deep={["#1e3a1c", "#264824", "#183418"]}
       mid={["#2e5430", "#386038", "#2a4c2c"]}
       lit={["#447044", "#548054", "#649060"]}
-      density={1.1}
-      leafScale={1.05}
+      density={1.4}
+      leafScale={1.08}
     />
     {[
-      [-40, -120],
-      [20, -135],
-      [55, -100],
-      [-15, -95],
-    ].map(([fx, fy], i) => (
-      <g key={i} transform={`translate(${fx}, ${fy})`}>
-        <ellipse cx={0} cy={0} rx={15} ry={22} fill="#5a7a30" />
-        <ellipse cx={-2} cy={-3} rx={10} ry={15} fill="#6a8a3c" opacity={0.65} />
-        {Array.from({ length: 14 }, (_, j) => (
-          <circle
-            key={j}
-            cx={(hash(seed + j + i * 9) - 0.5) * 22}
-            cy={(hash(seed + j * 3 + i) - 0.5) * 32}
-            r={1.8}
-            fill="#3a5820"
-            opacity={0.75}
-          />
-        ))}
-      </g>
-    ))}
+      [-48, -125], [-18, -155], [22, -140], [55, -110],
+      [-5, -95], [40, -165], [-60, -100], [80, -130],
+    ].map(([fx, fy], i) => {
+      const ripe = hash(seed + i) > 0.55;
+      return (
+        <g key={i} transform={`translate(${fx}, ${fy})`}>
+          <line x1={0} y1={-18} x2={0} y2={-4} stroke="#3a5020" strokeWidth={2.2} strokeLinecap="round" />
+          <ellipse cx={0} cy={0} rx={16} ry={24} fill={ripe ? "#6a8a34" : "#4a6a28"} />
+          <ellipse cx={-3} cy={-4} rx={11} ry={16} fill={ripe ? "#7a9a40" : "#5a7a30"} opacity={0.7} />
+          {Array.from({ length: 20 }, (_, j) => (
+            <circle
+              key={j}
+              cx={(hash(seed + j + i * 9) - 0.5) * 26}
+              cy={(hash(seed + j * 3 + i) - 0.5) * 38}
+              r={1.5 + hash(j) * 1.2}
+              fill="#2e4818"
+              opacity={0.7}
+            />
+          ))}
+        </g>
+      );
+    })}
   </g>
 );
 

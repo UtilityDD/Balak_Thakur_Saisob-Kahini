@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: bash lib_nature.sh <scene> <tag> <frames...>
-# scenes: trees | plants | water | creatures | particles | all
+# scenes: peepal | trees | plants | water | creatures | particles | all
 cd "$(dirname "$0")" || exit 1
 scene=$1; tag=$2; shift 2
 lock="$PWD/.lib_render_lock"
@@ -16,12 +16,13 @@ mkdir -p ../check_lib/nature
 npx remotion bundle "src/library_samples/entry.tsx" --out-dir="../bundle_nature" --log=error 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -iE "error|resolve" | head -8
 comps=()
 case "$scene" in
+  peepal) comps=(Nature-peepal) ;;
   trees) comps=(Nature-trees) ;;
   plants) comps=(Nature-plants) ;;
   water) comps=(Nature-water) ;;
   creatures) comps=(Nature-creatures) ;;
   particles) comps=(Nature-particles) ;;
-  all) comps=(Nature-trees Nature-plants Nature-water Nature-creatures Nature-particles) ;;
+  all) comps=(Nature-peepal Nature-trees Nature-plants Nature-water Nature-creatures Nature-particles) ;;
   *) echo "unknown scene $scene"; exit 1 ;;
 esac
 for comp in "${comps[@]}"; do

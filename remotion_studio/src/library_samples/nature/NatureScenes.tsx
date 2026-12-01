@@ -20,6 +20,9 @@ import {
   GhibliStage,
 } from "../../ghibli_pipeline/GhibliStage";
 import { SvgSky, SvgFarCanopy } from "../SvgNature";
+import { DoorPath } from "../Sample01Dressing";
+import { BambooFence } from "../SvgBuildings";
+import { ClayPotRow } from "../SampleLife";
 import {
   AngryBull,
   BetelBaraj,
@@ -106,46 +109,57 @@ const NatureShell: React.FC<{
   </GhibliStage>
 );
 
-/** 1 — Trees of the village (8 missing trees), slow truck. */
+/** 1 — Lived village yard: peepal hero + jackfruit companion, other trees recessed. */
 export const NatureSceneTrees: React.FC<{ localF?: number }> = ({ localF }) => {
   const frame = useCurrentFrame();
   const f = localF ?? frame;
-  const cam = sampleCam(f, { x: -40, y: 8, zoom: 0.92 }, { truck: 110, lift: 8, push: 1.18, lookUp: 16 });
+  const cam = sampleCam(f, { x: 20, y: 12, zoom: 0.98 }, { truck: 85, lift: 10, push: 1.14, lookUp: 18 });
   return (
-    <NatureShell cam={cam} lifeF={f} skyKind="morning" bg="#c5e3b8" bn="গাছ — অশ্বত্থ থেকে সাপেটা" en="Missing trees · peepal, hijal, shimul, palash, jackfruit, date palm, pomelo, sapodilla">
+    <NatureShell cam={cam} lifeF={f} skyKind="morning" bg="#c5e3b8" bn="অশ্বত্থের উঠোন" en="Peepal courtyard · jackfruit companion · village trees beyond">
       <GhibliLayer depth={0.12} extraBlur={2.6} parallaxDrift={0.055}>
         <SvgFarCanopy y={170} f={f} seed={3} ridgeOnly />
       </GhibliLayer>
       <GhibliLayer depth={0.2} extraBlur={1.8} parallaxDrift={0.04}>
         <SvgFarCanopy y={250} f={f} seed={9} buryTrunks />
       </GhibliLayer>
-      <GhibliLayer depth={0.3} extraBlur={1.0} parallaxDrift={0.028}>
-        <SvgFarCanopy y={330} dense f={f} seed={17} buryTrunks />
+      <GhibliLayer depth={0.28} extraBlur={1.2} parallaxDrift={0.03}>
+        <SvgFarCanopy y={320} dense f={f} seed={17} buryTrunks />
+        <DatePalm x={1680} y={FLOOR - 80} s={0.55} f={f} seed={15} />
+        <HijalTree x={80} y={FLOOR - 70} s={0.48} f={f} seed={11} />
       </GhibliLayer>
       <GhibliLayer depth={0.34} parallaxDrift={0.04}>
         <GhibliBirdFlock f={f} lifeF={f} start={0} dur={96} from={{ x: -80, y: 140 }} to={{ x: 2100, y: 110 }} count={6} formation="loose" loop s={0.8} />
-        <PariahKite x={1400} y={160} s={1.4} f={f} />
+        <PariahKite x={1480} y={150} s={1.35} f={f} />
       </GhibliLayer>
-      <GhibliLayer depth={0.55} extraBlur={0.35} parallaxDrift={0.01}>
-        <HijalTree x={160} y={FLOOR - 30} s={0.72} f={f} seed={11} />
-        <ShimulTree x={380} y={FLOOR - 20} s={0.62} f={f} seed={12} />
-        <PalashTree x={1720} y={FLOOR - 16} s={0.78} f={f} seed={13} />
+      <GhibliLayer depth={0.5} extraBlur={0.45} parallaxDrift={0.015}>
+        <ShimulTree x={150} y={FLOOR - 28} s={0.58} f={f} seed={12} />
+        <PalashTree x={1780} y={FLOOR - 22} s={0.62} f={f} seed={13} />
+        <PomeloTree x={1560} y={FLOOR - 18} s={0.72} f={f} seed={21} />
+        <SapodillaTree x={320} y={FLOOR - 16} s={0.65} f={f} seed={22} />
       </GhibliLayer>
       <GhibliLayer depth={0.68}>
-        <GhibliAtmosphericHaze f={f} intensity={0.9} seed={5} />
+        <GhibliAtmosphericHaze f={f} intensity={0.85} seed={5} />
       </GhibliLayer>
       <GhibliLayer depth={1} groundLocked>
         <GrassField y={FLOOR - 8} h={220} f={f} seed={21} path={false} />
-        <SapodillaTree x={220} y={FLOOR} s={0.88} f={f} seed={22} />
-        <PeepalTree x={560} y={FLOOR} s={1.05} f={f} seed={10} />
-        <JackfruitTree x={920} y={FLOOR} s={0.98} f={f} seed={14} />
-        <DatePalm x={1240} y={FLOOR} s={1.0} f={f} seed={15} />
-        <PomeloTree x={1480} y={FLOOR} s={1.05} f={f} seed={21} />
-        <Koel x={620} y={FLOOR - 320} s={1.15} f={f} />
+        <DoorPath y={FLOOR - 40} />
+        <BambooFence x0={1180} x1={1580} y={FLOOR + 6} f={f} />
+        {/* jackfruit companion — mid-right of yard */}
+        <JackfruitTree x={1180} y={FLOOR} s={0.92} f={f} seed={14} />
+        {/* peepal hero — long limbs + dense ঝুরি over the path */}
+        <PeepalTree x={720} y={FLOOR} s={0.72} f={f} seed={10} />
+        <ClayPotRow x={980} y={FLOOR - 4} s={0.95} seed={3} />
+        <ShiuliPlant x={1040} y={FLOOR} s={1.05} f={f} seed={7} />
+        <ShiuliPlant x={460} y={FLOOR + 2} s={0.9} f={f} seed={8} />
+        <FallingShiuli x={700} y={FLOOR - 200} s={1.2} f={f} seed={2} />
+        <ShiuliCarpet x={640} y={FLOOR + 8} s={1.1} f={f} seed={4} />
+        <Koel x={780} y={FLOOR - 360} s={1.2} f={f} />
+        <DurbaGrass x={200} y={FLOOR + 18} s={1.35} f={f} seed={1} count={16} />
+        <DurbaGrass x={1400} y={FLOOR + 22} s={1.4} f={f} seed={5} count={14} />
       </GhibliLayer>
       <GhibliLayer depth={1.28} extraBlur={2.2} parallaxDrift={0.05}>
-        <DurbaGrass x={80} y={920} s={1.6} f={f} seed={1} count={20} />
-        <DurbaGrass x={1700} y={940} s={1.8} f={f} seed={4} count={18} />
+        <DurbaGrass x={40} y={920} s={1.7} f={f} seed={2} count={22} />
+        <DurbaGrass x={1720} y={940} s={1.9} f={f} seed={6} count={20} />
       </GhibliLayer>
     </NatureShell>
   );

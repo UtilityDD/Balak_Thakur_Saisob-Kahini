@@ -1,11 +1,14 @@
 # Pending work — live handoff (read this first when resuming)
 
 Any agent (Claude, Cursor, another machine) picking this project up: start here. Keep this file current.
-Last updated: **2026-11-30 20:45** (started the 39 missing nature SVGs).
+Last updated: **2026-12-01 07:35** (Ep06 rewrite outro voice replaced).
 
-## Resume here (2026-11-30 evening)
+## Resume here (2026-12-01)
 
-- **Nature kit (census MISSING × 39):** SVG props in `nature/SvgNatureMissing.tsx`. Review as **animated scenes**: `Nature-trees`, `Nature-plants`, `Nature-water`, `Nature-creatures`, `Nature-particles` on localhost:3100. Shiuli rebuilt to series craft (`ShiuliPlant` = VillageYardLife shrub + denser `GhibliInkBloom`; falling/carpet use the same ink bloom). Stills `plants_v4_f48.png`, `particles_v4_f48.png`. Not approved; not wired into places yet.
+- **Ep06 rewrite outro voice:** replaced `99_Outro_Sequential.wav` from Downloads (28.07 s → 674 f, -16.3 LUFS). Old 28.87 s take in `Voice_WAVs_Full_Rewrite/_wrong_takes/`. Timing rebuilt: episode **10875 f / 7:33.1** (outro scene 722 f). Scrub `Episode06GhibliRewrite` from ~10167.
+- **Gesture library:** `palmRaise` forearm-hinge IK. Stills `check_lib/gestures/seated-talk_hinge1_*.png`. Not approved; not wired into episodes yet.
+- **Nature-peepal (TREE-10 অশ্বত্থ):** dedicated asset `nature/NaturePeepal.tsx`. Craft pass v1→v6. Studio: `Nature-peepal`. Stills `check_lib/nature/peepal_v6_f{0,48,95}.png`. Not approved.
+- **Nature kit (census MISSING × 39):** Review on localhost:3100. Not approved; not wired into places yet.
 
 
 Code is on branch `feat/ep01-polish-and-rules`. This laptop's checkout is `E:\Codes\Balak_Thakur_Production`. Pull that branch. Do not use `feat/cinematic-animation` for this library work. Bundles (`bundle_*`) and review stills (`check_lib/`) were not pushed; they are local only. Render stills with `bash lib_one.sh <NN> <tag> <frames...>` from the production root. Studio for the library is `npx remotion studio src/library_samples/entry.tsx --port 3100` from `remotion_studio`. The list uses scene names (`Ujanchar-house`, `Krishnanagar-kachari`, `Lababus-pathshala`, `Binoys-house`, `Friends-house`, `Birth-room`, and the rest). The picture title is the Bengali scene name. Do not start a second studio. Do not commit unless the director asks.
