@@ -18,10 +18,11 @@ import { Sample14_FriendHouse } from "./Sample14_FriendHouse";
 import { Sample15_BirthRoom } from "./Sample15_BirthRoom";
 import { Sample16_MediniLane } from "./Sample16_MediniLane";
 import { Sample17_UjancharLane } from "./Sample17_UjancharLane";
-import { Sample18_GayaliHaat } from "./Sample18_GayaliHaat";
+import { GAYALI_HAAT_CINEMATIC_FRAMES, HaatAerialDroneComp } from "./redo/HaatAerialDrone";
 import { Sample12_PlayingField } from "./Sample12_PlayingField";
 
 export { SAMPLE_LEN, SAMPLE_TOTAL } from "./DepthKit";
+export { GAYALI_HAAT_CINEMATIC_FRAMES };
 
 ensureBanglaFont();
 
@@ -56,5 +57,5 @@ export const LibrarySample14: React.FC = () => <Sample14_FriendHouse localF={use
 export const LibrarySample15: React.FC = () => <Sample15_BirthRoom localF={useCurrentFrame()} />;
 export const LibrarySample16: React.FC = () => <Sample16_MediniLane localF={useCurrentFrame()} />;
 export const LibrarySample17: React.FC = () => <Sample17_UjancharLane localF={useCurrentFrame()} />;
-export const LibrarySample18: React.FC = () => <Sample18_GayaliHaat localF={useCurrentFrame()} />;
+export const LibrarySample18: React.FC = () => <HaatAerialDroneComp />;
 export const LibrarySample12: React.FC = () => <Sample12_PlayingField localF={useCurrentFrame()} />;

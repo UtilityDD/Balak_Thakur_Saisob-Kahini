@@ -1,14 +1,18 @@
 # Pending work — live handoff (read this first when resuming)
 
 Any agent (Claude, Cursor, another machine) picking this project up: start here. Keep this file current.
-Last updated: **2026-12-01 14:40** (asset library restored + both branches pushed).
+Last updated: **2026-12-01 16:58** (aerial drone scenes + organic landscape QA pass pushed on both branches).
 
 ## Resume here (2026-12-01)
 
 - **GitHub sync OK for the other machine:**
-  - Production code: `feat/ep01-polish-and-rules` @ `79afefb` (gestures, Nature-peepal, Ep06 outro timing).
-  - Main/bible/audio: `feat/cinematic-animation` @ `1ea9f5f` — `asset_catalog.json` has **120** assets; canonical Music_Loops + Ambient_Beds restored from `_Upgrades_to_review` (long recorded beds, not the old ~1 MB shorts).
-  - On the other machine: `git pull` both branches. Remotion `public/audio/` is gitignored — restore from `_backups/` if needed.
+  - Production code (`feat/ep01-polish-and-rules`): added 3 new cinematic aerial drone scenes + upgraded `Gayali-haat` (all verified with 0 TS errors and multi-round visual QA; local `bundle_*` / `check_*` left untracked):
+    - `Medinimondal-drone` (576f / 24s): rotating Earth -> Bengal zoom -> Padma & steamer -> organic canal/*মেঠো পথ* -> Bazaar -> Kalirkhil -> Baidik Bari (canal/road/village continue north) -> `Sample06_VedicHouse`.
+    - `Monsoon-bikrampur` (432f / 18s, clean): swollen Padma -> organic serpentine *আঠার-বেঁকী খাল* -> flooded island homesteads & 1920s hand-rowed boats -> Ambikanath's landmark *বৈঠকখানা* house.
+    - `Ujanchar-krishnanagar-drone` (480f / 20s, clean): low-orbit tour from Titash River -> Playing Field, Banana Grove, ponds & neighbor homes -> Pathshala & Kachari -> organic *মেঠো পথ* -> `Sample01_UjancharHouse`.
+    - `Gayali-haat` (extended to 360f / 15s, clean): aerial ring of 130+ boats, 8-color weaver yarn racks & bustling Tuesday crowd -> 1-to-1 descent into untouched `Sample18_GayaliHaat`.
+  - Main/bible/audio (`feat/cinematic-animation`): `asset_catalog.json` (120 assets) + canonical Music_Loops/Ambient_Beds + updated library standard & decision docs pushed.
+  - On the other machine: `git pull` both branches, then run `npx remotion studio src/library_samples/entry.tsx --port 3100` from `remotion_studio`. Remotion `public/audio/` is gitignored — restore from `_backups/` if needed.
 - **Ep06 rewrite outro voice:** new `99_Outro_Sequential.wav` (28.07 s / 674 f). Timing **10875 f / 7:33.1**. Scrub from ~10167.
 - **Gesture library / Nature-peepal / nature kit:** still not episode-approved.
 

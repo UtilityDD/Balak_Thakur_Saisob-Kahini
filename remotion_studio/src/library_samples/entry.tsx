@@ -21,6 +21,7 @@ import {
   LibrarySample16,
   LibrarySample17,
   LibrarySample18,
+  GAYALI_HAAT_CINEMATIC_FRAMES,
   SAMPLE_LEN,
 } from "./LibrarySamples";
 import {
@@ -38,9 +39,45 @@ import {
   GestureSeatedTalkComp,
   GestureSeatedTalkSheetComp,
 } from "./gestures/GestureSeatedTalk";
+import {
+  MEDINIMONDAL_DRONE_FRAMES,
+  MedinimondalDroneComp,
+} from "./medinimondal_drone/MedinimondalDroneScene";
+import {
+  MONSOON_BIKRAMPUR_FRAMES,
+  MonsoonBikrampurComp,
+} from "./monsoon_bikrampur/MonsoonBikrampurScene";
+import {
+  UJANCHAR_TOUR_FRAMES,
+  UjancharKrishnanagarDroneComp,
+} from "./ujanchar_tour/UjancharKrishnanagarDrone";
 
 const Root: React.FC = () => (
   <>
+    <Composition
+      id="Ujanchar-krishnanagar-drone"
+      component={UjancharKrishnanagarDroneComp}
+      durationInFrames={UJANCHAR_TOUR_FRAMES}
+      fps={24}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Monsoon-bikrampur"
+      component={MonsoonBikrampurComp}
+      durationInFrames={MONSOON_BIKRAMPUR_FRAMES}
+      fps={24}
+      width={1920}
+      height={1080}
+    />
+    <Composition
+      id="Medinimondal-drone"
+      component={MedinimondalDroneComp}
+      durationInFrames={MEDINIMONDAL_DRONE_FRAMES}
+      fps={24}
+      width={1920}
+      height={1080}
+    />
     <Composition
       id="Gesture-seated-talk"
       component={GestureSeatedTalkComp}
@@ -88,7 +125,7 @@ const Root: React.FC = () => (
     <Composition id="Birth-room" component={LibrarySample15} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
     <Composition id="Medini-lane" component={LibrarySample16} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
     <Composition id="Ujanchar-lane" component={LibrarySample17} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
-    <Composition id="Gayali-haat" component={LibrarySample18} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
+    <Composition id="Gayali-haat" component={LibrarySample18} durationInFrames={GAYALI_HAAT_CINEMATIC_FRAMES} fps={24} width={1920} height={1080} />
     <Composition id="Ujanchar-field" component={LibrarySample12} durationInFrames={SAMPLE_LEN} fps={24} width={1920} height={1080} />
   </>
 );
