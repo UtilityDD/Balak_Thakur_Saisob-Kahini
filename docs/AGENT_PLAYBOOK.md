@@ -7,7 +7,7 @@ agents have failed before.
 
 Read order every time: this file, then `CLAUDE.md`, then `01_Series_Bible/DIRECTOR_DECISIONS.md`, `docs/PIPELINE_DECISIONS.md`,
 `docs/QA_CHECKLIST.md`, then the episode's own blueprint and README (paths in section 2).
-**New camera-worlds / library places (from 2026-11-30):** also read `docs/LIBRARY_ASSET_STANDARD.md` (LIB-ASSET-01) before drawing. Sample 1 is the gold picture. Do not generate Samples 2–5 until the director names the next place.
+**New camera-worlds / library places (from 2026-11-30):** also read `docs/LIBRARY_ASSET_STANDARD.md` (LIB-ASSET-01) before drawing. Sample 1 is finalized. Samples 2–5 are not started. Do not generate them until the director names the next place.
 
 ---------------------------------------------------------------------------------------------------------------------
 

@@ -101,7 +101,7 @@ pause; voices at -16 LUFS / -1.5 dBTP, SFX 0.15 to 0.45, loops 0.25 or below; pr
   as a rectangular hedge. Village houses are mud, bamboo and do-chala thatch, never a steel frame or a modern wing
   roof; the Ujanchar family house is humble (STO-10). Every village scene has flower plants, tiny grass flowers,
   butterflies, birds and plants that animate naturally (plants breathe, they do not dance). Place canon (tin pathshala, kept kachari, family thatch vs later poor tin hut):
- `02_Shared_Assets/SVG_ImageProp_Library_REVIEW.html` (the director's review desk: made-SVG links, image thumbnails, click-to-comment). Serve with `python C:\Dipankar\Balak_Thakur_Production\_asset_census\review_server.py` (http://127.0.0.1:3200). **How to generate other assets:** [docs/LIBRARY_ASSET_STANDARD.md](docs/LIBRARY_ASSET_STANDARD.md) (LIB-ASSET-01). Gold picture is Sample 1 (`LibrarySample01`). One place at a time; do not generate Samples 2–5 until the director asks.
+ `02_Shared_Assets/SVG_ImageProp_Library_REVIEW.html` (the director's review desk: made-SVG links, image thumbnails, click-to-comment). Serve with `python C:\Dipankar\Balak_Thakur_Production\_asset_census\review_server.py` (http://127.0.0.1:3200). **How to generate other assets:** [docs/LIBRARY_ASSET_STANDARD.md](docs/LIBRARY_ASSET_STANDARD.md) (LIB-ASSET-01). On 2026-11-30 the director asked to finish every started, unfinished place; follow sections 13 and 14 of that standard (working method, which places are open or taken).
 
 ## Pauses (the story clock)
 - Pauses live in the `PAUSES` table of the episode's generator (`scripts/build_ep02_timing.js`,
