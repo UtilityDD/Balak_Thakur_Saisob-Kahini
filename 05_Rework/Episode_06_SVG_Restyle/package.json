@@ -1,0 +1,23 @@
+{
+  "name": "balak-thakur-remotion-studio",
+  "version": "1.0.0",
+  "description": "Standalone SVG set restyle of Balak Thakur Episode 6",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/variant.tsx --port=3116",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src/variant.tsx Episode06SVGRestyle Episode_06_SVG_Restyle.mp4 --codec=h264 --concurrency=2 --gl=angle"
+  },
+  "dependencies": {
+    "@remotion/noise": "^4.0.544",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.220"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.220",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episode 6 — Voice Generation Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: #1e293b;
+      --bg-card-hover: #24344d;
+      --border-color: #334155;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-gold: #f59e0b;
+      --accent-green: #10b981;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --bengali-font: 'Baloo Da 2', 'Noto Sans Bengali', sans-serif;
+      --ui-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--ui-font);
+      line-height: 1.5;
+      padding: 24px 20px 80px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .badge-episode {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 span.bn {
+      font-family: var(--bengali-font);
+      font-weight: 600;
+      color: #cbd5e1;
+      font-size: 1.5rem;
+    }
+    .header-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-secondary { background: #334155; color: #e2e8f0; }
+    .btn-secondary:hover { background: #475569; }
+    .progress-section {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #334155;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .voice-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .voice-chip {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .voice-chip-info .char-name { font-weight: 600; font-size: 0.9rem; color: #f1f5f9; }
+    .voice-chip-info .voice-id { font-size: 0.8rem; color: var(--accent-gold); font-weight: 600; }
+    .voice-chip-info .voice-desc { font-size: 0.75rem; color: var(--text-muted); }
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 14px 18px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+    }
+    .filter-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-right: 4px; }
+    .filter-btn {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { background: #1e293b; color: #fff; }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .scene-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #e2e8f0;
+    }
+    .scene-heading span.badge {
+      font-size: 0.8rem;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .cards-list { display: flex; flex-direction: column; gap: 14px; }
+    .voice-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 48px 1fr 140px;
+      gap: 16px;
+      align-items: start;
+      transition: all 0.2s ease;
+    }
+    @media (max-width: 860px) {
+      .voice-card { grid-template-columns: 40px 1fr; }
+      .card-actions { grid-column: 1 / -1; flex-direction: row !important; justify-content: flex-end; }
+    }
+    .voice-card:hover { background: var(--bg-card-hover); border-color: #475569; }
+    .voice-card.completed {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.04);
+    }
+    .voice-card.completed .card-filename { color: var(--accent-green); }
+    .card-check { padding-top: 4px; }
+    .custom-checkbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid #475569;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+      color: transparent;
+    }
+    .custom-checkbox:hover { border-color: var(--accent); }
+    .voice-card.completed .custom-checkbox {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #fff;
+    }
+    .card-content { display: flex; flex-direction: column; gap: 10px; }
+    .card-header-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card-filename {
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #60a5fa;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .badge-speaker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .speaker-Enzo { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .speaker-Sola { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .speaker-Cleo { background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4); }
+    .speaker-Achird { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+    .speaker-Puck { background: rgba(20, 184, 166, 0.2); color: #5eead4; border: 1px solid rgba(20, 184, 166, 0.4); }
+    .speaker-Fenrir { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .speaker-Charon { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+    .speaker-Zephyr { background: rgba(234, 179, 8, 0.2); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.4); }
+    .speaker-Tova { background: rgba(244, 63, 94, 0.2); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .speaker-Orus { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.4); }
+    .box-container {
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 14px;
+      position: relative;
+    }
+    .box-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .box-text { font-size: 0.9rem; color: #e2e8f0; word-break: break-word; }
+    .box-text.bengali {
+      font-family: var(--bengali-font);
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+    .box-copy-btn {
+      background: #334155;
+      color: #cbd5e1;
+      border: none;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .box-copy-btn:hover { background: var(--accent); color: #fff; }
+    .card-actions { display: flex; flex-direction: column; gap: 8px; }
+    .action-btn {
+      width: 100%;
+      background: #334155;
+      border: 1px solid var(--border-color);
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .action-btn:hover { background: #475569; color: #fff; }
+    .action-btn.copy-all {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+    }
+    .action-btn.copy-all:hover { background: var(--accent); color: #fff; }
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="badge-episode">Episode 06 • Voice Generator Dashboard</div>
+        <h1>
+          <span>Google AI Studio Manual Voice Generation Master Guide</span>
+          <span class="bn">পর্ব ৬: জ্যেষ্ঠ ভ্রাতাকে উদ্ধার ও খেলার সাথী</span>
+        </h1>
+        <p style="color: var(--text-secondary); margin-top: 6px; font-size: 0.9rem;">
+          One-click copy workflow for Google AI Studio Speech (<code style="color: var(--accent-gold);">gemini-3.8-flash-tts</code>).
+        </p>
+      </div>
+      <div class="header-actions">
+        <a href="https://aistudio.google.com/generate-speech" target="_blank" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          Open AI Studio Speech
+        </a>
+        <button id="resetProgressBtn" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+          Reset Checked
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-labels">
+        <span>Recorded Progress: <strong id="progressCount">0 / 45</strong> clips completed</span>
+        <span id="progressPercent" style="color: var(--accent-green);">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressBar" class="progress-bar-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filters Bar -->
+  <div class="filters-bar" id="filtersBar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all">All (45)</button>
+    <button class="filter-btn" data-filter="Enzo">Enzo (15)</button>
+    <button class="filter-btn" data-filter="Finn">Finn (1)</button>
+    <button class="filter-btn" data-filter="Achird">Achird (4)</button>
+    <button class="filter-btn" data-filter="Sola">Sola (13)</button>
+    <button class="filter-btn" data-filter="Arlo">Arlo (2)</button>
+    <button class="filter-btn" data-filter="Tova">Tova (1)</button>
+    <button class="filter-btn" data-filter="Puck">Puck (5)</button>
+    <button class="filter-btn" data-filter="Lumi">Lumi (1)</button>
+    <button class="filter-btn" data-filter="Koda">Koda (3)</button>
+    
+    <span class="filter-label" style="margin-left: 12px;">Status:</span>
+    <button class="filter-btn" data-status="pending">Pending</button>
+    <button class="filter-btn" data-status="done">Completed</button>
+  </div>
+
+  <!-- Cards Container -->
+  <div id="cardsList" class="cards-list"></div>
+</div>
+
+<div id="toast">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+  <span id="toastMsg">Copied to clipboard!</span>
+</div>
+
+<script>
+const CLIPS_DATA = [
+  {
+    "id": 1,
+    "scene": "Block 00 — Series Intro Card",
+    "filename": "00_Intro.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Cheerful, bright, welcoming Bengali children's show announcer.",
+    "speech": "ছোটদের বালক ঠাকুরের গল্প। <short pause> পর্ব ছয়: জ্যেষ্ঠ ভ্রাতাকে উদ্ধার ও খেলার সাথী।"
+  },
+  {
+    "id": 2,
+    "scene": "01 — অধ্যায় দশ (প্রথম অংশ): দুই ভাই ও খড়মের শব্দ (Two Brothers & The Father's Khadam)",
+    "filename": "01a_Narrator_TwoBrothers.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Warm, thoughtful Bengali storyteller painting a poignant contrast between the two brothers.",
+    "speech": "বড় ভাই বাবা-মায়ের নয়নের মণি—আদুরে বলে দাপটও বেশি। <short pause> আর তারই পাশে, অনাদরে বনলতার মতো বেড়ে উঠছিল ছোট্ট বীরু।"
+  },
+  {
+    "id": 3,
+    "scene": "01 — অধ্যায় দশ (প্রথম অংশ): দুই ভাই ও খড়মের শব্দ (Two Brothers & The Father's Khadam)",
+    "filename": "01b_Brother_LateFoodScold.wav",
+    "charName": "Elder Brother (দাদা)",
+    "voice": "Finn",
+    "style": "Pampered, irritable nine-year-old elder brother scolding his silent little brother after pathshala.",
+    "speech": "পাঠশালা থেকে ফিরেছি সেই কখন, এখনও খাবার দেয়নি! <short pause> আর তুই সামনে দাঁড়িয়ে আছিস কেন রে? <short pause> সব দোষ তোর!"
+  },
+  {
+    "id": 4,
+    "scene": "01 — অধ্যায় দশ (প্রথম অংশ): দুই ভাই ও খড়মের শব্দ (Two Brothers & The Father's Khadam)",
+    "filename": "01c_Narrator_SwatAndKhadam.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Gentle sympathy on the crying, then brisk dramatic urgency as the father's khadam approaches.",
+    "speech": "নীরব ছোট ভাইকে বড় ভাই বেশ একচোট মারল— <short pause> বীরু কাঁদতে লাগল। <short pause> কান্না শুনে সেদিন হঠাৎ বাবার ধৈর্য ভেঙে গেল! <short pause> বাবার খড়মের শব্দ শুনেই বড় ভাই দিল চম্পট— <short pause> কিন্তু বীরু ঠিক দেখে ফেলল, দাদা কোথায় লুকিয়েছে!"
+  },
+  {
+    "id": 5,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02a_Surendra_WhereIsHe1.wav",
+    "charName": "Surendra (বাবা সুরেনবাবু)",
+    "voice": "Achird",
+    "style": "Stern, out-of-patience father striding in looking everywhere for the elder boy.",
+    "speech": "বল, ও কোথায়?"
+  },
+  {
+    "id": 6,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02b_Narrator_BrotherSignal.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Hushed, tense storyteller describing the silent plea and the child's aching back.",
+    "speech": "বীরু বলবে-বলবে করছে— <short pause> ঠিক তখনই আড়াল থেকে, বড় ভাই ইশারায় অনুরোধ করল, <short pause> বলিস না আমি কোথায়! <short pause> ব্যথায় বীরুর পিঠ তখনও বাঁকা হয়ে আছে।"
+  },
+  {
+    "id": 7,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02c_Surendra_WhereIsHe2.wav",
+    "charName": "Surendra (বাবা সুরেনবাবু)",
+    "voice": "Achird",
+    "style": "Pressing harder, impatient father asking again.",
+    "speech": "বল শিগগির, কোন দিকে গেছে?"
+  },
+  {
+    "id": 8,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02d_Surendra_ScoldAsk.wav",
+    "charName": "Surendra (বাবা সুরেনবাবু)",
+    "voice": "Achird",
+    "style": "Sharp fatherly scold demanding an answer.",
+    "speech": "বলবিনে কোন দিকে গেছে?!"
+  },
+  {
+    "id": 9,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02e_Balak_Geloto.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Very soft, slow, hesitant six-year-old trailing off mid-word.",
+    "speech": "গেল তো—"
+  },
+  {
+    "id": 10,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02f_Balak_ForgiveProtect.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Gentle, teary-eyed yet firm and selfless six-year-old protecting his brother.",
+    "speech": "যাও, আমি বলব না। <short pause> বললে তো তুমি দাদাকে মারবে!"
+  },
+  {
+    "id": 11,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02g_Surendra_Exasperated.wav",
+    "charName": "Surendra (বাবা সুরেনবাবু)",
+    "voice": "Achird",
+    "style": "Baffled, exasperated father scolding the little boy's simplicity before leaving for the kachari.",
+    "speech": "বোকাটা বলবেও না, আবার মারও খাবে! <short pause> বেশ হয়েছে, আক্কেল হয়েছে— <short pause> তোর বোকার মতো মার খাওয়াই উচিত!"
+  },
+  {
+    "id": 12,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02h_Balak_ToBrother.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Tearful, innocent six-year-old speaking softly without malice, rubbing his sore back.",
+    "speech": "দেখলে—বাবা তোমায় মারবে বলে আমি বলিনি। <short pause> উঃ, এভাবে মেরেছ, এখনও পিঠ ব্যথা করছে!"
+  },
+  {
+    "id": 13,
+    "scene": "02 — অধ্যায় দশ (দ্বিতীয় অংশ): পিতার নিগ্রহ থেকে দাদাকে উদ্ধার (Rescuing the Elder Brother)",
+    "filename": "02i_Narrator_RemorseVanished.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Wry, gentle warmth—soft on the fleeting remorse, then a light smile as the elder boy runs off laughing.",
+    "speech": "ছোট ভাইয়ের উদারতায়, বড় ভাইয়ের মনটা এক মুহূর্ত নরম হলো ঠিকই— <short pause> কিন্তু পরক্ষণেই সেই শ্মশান-বৈরাগ্য ছুটে গেল! <short pause> সে হাসতে হাসতে চলে গেল।"
+  },
+  {
+    "id": 14,
+    "scene": "03 — অধ্যায় এগার: উদাসীন বালক ও ফাটা বলের কারসাজি (Detached Wisdom & The Stitched Ball)",
+    "filename": "03a_Narrator_DetachedBoy.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Calm, reflective storyteller describing the child's complete detachment from worldly games.",
+    "speech": "বীরু সদাই অন্যমনস্ক—বাস্তবের কোনো কাজই তার কাছে বড় ছিল না। <short pause> খেলতে খেলতে বল-মার্বেল ফেলেই চলে যেত। <short pause> জিতলেও হইচই নেই, হারলেও দুঃখ নেই!"
+  },
+  {
+    "id": 15,
+    "scene": "03 — অধ্যায় এগার: উদাসীন বালক ও ফাটা বলের কারসাজি (Detached Wisdom & The Stitched Ball)",
+    "filename": "03b_Narrator_BallAndMarbleTrick.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Playful, observant storytelling showing how the playmates exploited his detachment.",
+    "speech": "সাথীরা মনে মনে ভাবত, কী বোকা! <short pause> ফাটা বল তাড়াতাড়ি যে-সেভাবে সেলাই করে, বীরুকে খেলতে দিত। <short pause> সরল মনে দু-চারবার মারতেই—বলটি যেত ফেটে!"
+  },
+  {
+    "id": 16,
+    "scene": "03 — অধ্যায় এগার: উদাসীন বালক ও ফাটা বলের কারসাজি (Detached Wisdom & The Stitched Ball)",
+    "filename": "03c_Playmate2_DemandBall.wav",
+    "charName": "Playmate 2 (সঙ্গী ছেলে)",
+    "voice": "Arlo",
+    "style": "Bossy, demanding village boy ganging up with his friends to claim a new ball.",
+    "speech": "আমাদের বল কোথায়? বল দাও!"
+  },
+  {
+    "id": 17,
+    "scene": "03 — অধ্যায় এগার: উদাসীন বালক ও ফাটা বলের কারসাজি (Detached Wisdom & The Stitched Ball)",
+    "filename": "03d_Narrator_HeUnderstoodAll.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Quietly knowing, revealing the true inner basis—that the child understood everything all along.",
+    "speech": "ফাটা বল আর ভাঙা মার্বেল গছিয়ে, সাথীরা নতুন জিনিসের দাম আদায় করে নিত। <short pause> ওরা ভাবত বীরু বুঝি কিছুই বোঝে না— <short pause> কিন্তু সে বুঝত সবই! একদিন অতিষ্ঠ হয়ে বলেই ফেলল—"
+  },
+  {
+    "id": 18,
+    "scene": "03 — অধ্যায় এগার: উদাসীন বালক ও ফাটা বলের কারসাজি (Detached Wisdom & The Stitched Ball)",
+    "filename": "03e_Balak_SayPlainly.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Calm, candid, unruffled six-year-old exposing their trick in one simple sentence without anger.",
+    "speech": "নতুন যদি নিতেই হয়— <short pause> তাহলে এভাবে শয়তানি না করে, বলে নিলেই তো ভালো হয়!"
+  },
+  {
+    "id": 19,
+    "scene": "04 — অধ্যায় বার (প্রথম অংশ): ঢেকী ঘর ও 'এখানেও পূজো' (The Dheki-Ghar & \"Here Too, Puja!\")",
+    "filename": "04a_Narrator_DhekiGharSetup.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Lively village storytelling with gentle irony on the strict untouchability rules, then mischievous pace.",
+    "speech": "একদিন ঢেকী ঘরে স্নান করে, শুচি হয়ে চিঁড়ে কোটা হচ্ছিল। <short pause> অস্নাত কারও ঢোকা বারণ—সারাক্ষণ কেবল 'সর সর, দূর দূর' ভাব! <short pause> ওদিকে কয়েকটা ছেলে আম পাড়তে উঠেছিল, ঢেকী ঘরের চালে— <short pause> তাদের মধ্যে আমাদের উদাসীন বীরুও ছিল।"
+  },
+  {
+    "id": 20,
+    "scene": "04 — অধ্যায় বার (প্রথম অংশ): ঢেকী ঘর ও 'এখানেও পূজো' (The Dheki-Ghar & \"Here Too, Puja!\")",
+    "filename": "04b_DhekiWoman_Outcry.wav",
+    "charName": "Dheki-Ghar Elder Woman (গিন্নি মা)",
+    "voice": "Tova",
+    "style": "Fussy, ritual-strict Bengali village aunt suddenly shocked and outraged at droplets falling from the roof.",
+    "speech": "এই সর সর, অস্নাত গায়ে ছুঁস নে! <short pause> অ্যাঁ! চাল থেকে ও কী ছিটে পড়ল গা?! <short pause> কে, কে এমন কাজ করল?!"
+  },
+  {
+    "id": 21,
+    "scene": "04 — অধ্যায় বার (প্রথম অংশ): ঢেকী ঘর ও 'এখানেও পূজো' (The Dheki-Ghar & \"Here Too, Puja!\")",
+    "filename": "04c_Playmate2_BlameBiru.wav",
+    "charName": "Playmate 2 (সঙ্গী ছেলে)",
+    "voice": "Arlo",
+    "style": "Frightened, hasty boy quickly pinning all the blame on Biru before running away.",
+    "speech": "আমরা না, আমরা না—ও করেছে!"
+  },
+  {
+    "id": 22,
+    "scene": "04 — অধ্যায় বার (প্রথম অংশ): ঢেকী ঘর ও 'এখানেও পূজো' (The Dheki-Ghar & \"Here Too, Puja!\")",
+    "filename": "04d_Narrator_LeftAloneScolded.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Gentle, empathetic storyteller as all the boys abandon Biru to face the scolding alone.",
+    "speech": "নিজেদের দোষ বীরুর ঘাড়ে চাপিয়ে, বন্ধুরা সব পালিয়ে গেল। <short pause> বীরু চুপ করে দাঁড়িয়ে সবার বকুনি শুনল। <short pause> তারপর পেছন ফিরে দেখে কেউ নেই—দীর্ঘশ্বাস ফেলে বলল—"
+  },
+  {
+    "id": 23,
+    "scene": "04 — অধ্যায় বার (প্রথম অংশ): ঢেকী ঘর ও 'এখানেও পূজো' (The Dheki-Ghar & \"Here Too, Puja!\")",
+    "filename": "04e_Balak_HereTooPuja.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Quiet, wistful sigh of a detached six-year-old seeing ritual fuss everywhere, gentle dry wonder.",
+    "speech": "হায় রে, এখানেও পূজো!"
+  },
+  {
+    "id": 24,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05a_Narrator_TrustedTreasurer.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Warm, marvelling storyteller highlighting the paradox of how everyone trusted Biru most.",
+    "speech": "সবাই যাকে বোকা বলে হাসত—বিশ্বাসও সবাই তাকেই সবচেয়ে বেশি করত! <short pause> খেলার মাঠে টাকা-পয়সা আর জিনিসের, ভাণ্ডারী ছিল সে-ই। <short pause> বিন্দুমাত্র ভুল না করে, সবার সব কিছু ঠিকঠাক বুঝিয়ে দিত।"
+  },
+  {
+    "id": 25,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05b_Narrator_TenRupeeGiven.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Conversational, curious storytelling setting up the ten-rupee note incident.",
+    "speech": "সেদিন এক খেলার সাথী এসে, তাকে একটা দশ টাকার নোট রাখতে দিল।"
+  },
+  {
+    "id": 26,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05c_Balak_WhereFrom.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Simple, innocent six-year-old asking plainly where the money came from.",
+    "speech": "কোথায় পেলি রে টাকা, কে দিয়েছে?"
+  },
+  {
+    "id": 27,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05d_Culprit_StolenFromDada.wav",
+    "charName": "Culprit Friend (খেলার সাথী)",
+    "voice": "Puck",
+    "style": "Furtive, conspiratorial village boy confessing smugly because he thinks Biru is too simple to tell.",
+    "speech": "তোকে বলতে তো আর দোষ নেই—কেউ দেয়নি, <short pause> দাদার পকেট থেকে চুরি করে এনেছি!"
+  },
+  {
+    "id": 28,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05e_Balak_InnerDilemma.wav",
+    "charName": "Balak Thakur — Inner Thought (বীরু মনে মনে)",
+    "voice": "Sola",
+    "style": "Soft whispered inner thought, close to microphone, weighing the dilemma and quietly deciding.",
+    "speech": "ওর দাদাকে তো আমিও দাদা বলেই ডাকি। <short pause> এদিকে বলতে নিষেধ করেছে, অথচ এনেছে চুরি করে! <short pause> কী মহা ফ্যাসাদে পড়লাম!"
+  },
+  {
+    "id": 29,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05f_Balak_AskBoudiPromise.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Quiet, earnest six-year-old speaking carefully to the friend's Boudi at their house.",
+    "speech": "বৌদি, তোমাকে একটা কথা বলব। <short pause> তার আগে তুমি বলো—সব কথা শুনে আমাদের কিছু বলবে না?"
+  },
+  {
+    "id": 30,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05g_Boudi_WhatWillYouSay.wav",
+    "charName": "Friend's Boudi (বৌদি)",
+    "voice": "Lumi",
+    "style": "Surprised and very curious young Bengali sister-in-law, warm and gentle.",
+    "speech": "কী বলব না? <short pause> তুই কী বলবি বল!"
+  },
+  {
+    "id": 31,
+    "scene": "05 — অধ্যায় বার (দ্বিতীয় অংশ): খেলার মাঠের ভাণ্ডারী ও চুরির দশ টাকা (The Field Treasurer & Ten Rupees)",
+    "filename": "05h_Narrator_ReturnedToBoudi.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Quiet, satisfied storyteller completing the handoff cleanly.",
+    "speech": "তখন বীরু সব কথা খুলে বলে, <short pause> দশ টাকার নোটটা বৌদিকে ফেরত দিয়ে এল।"
+  },
+  {
+    "id": 32,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06a_Culprit_GiveMoney.wav",
+    "charName": "Culprit Friend (খেলার সাথী)",
+    "voice": "Puck",
+    "style": "Confident boy returning from the village with a group of friends to treat them.",
+    "speech": "এই, দে তো টাকাটা!"
+  },
+  {
+    "id": 33,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06b_Balak_StillHere.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Seated six-year-old clapping a hand to his head, leaning forward in feigned astonishment.",
+    "speech": "কী বলছিস, ওটা কি এখনও আছে নাকি?"
+  },
+  {
+    "id": 34,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06c_Culprit_NoTimeForJokes.wav",
+    "charName": "Culprit Friend (খেলার সাথী)",
+    "voice": "Puck",
+    "style": "Impatient, nervous boy anxious in front of the friends he promised to treat.",
+    "speech": "দে তাড়াতাড়ি দে, এখন ইয়ারকি করার সময় নেই!"
+  },
+  {
+    "id": 35,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06d_Balak_NotInMyHand.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Calm, plain-spoken six-year-old, completely unruffled.",
+    "speech": "বলছি তো, ওটা এখন আমার হাতে নেই।"
+  },
+  {
+    "id": 36,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06e_Culprit_ThreatDada.wav",
+    "charName": "Culprit Friend (খেলার সাথী)",
+    "voice": "Puck",
+    "style": "Trapped and furious boy unable to confess in front of his gang, threatening angrily.",
+    "speech": "দিবিনে তুই, দিবিনে তো ঠিক? <short pause> আমি কিন্তু দাদার কাছে গিয়ে সব বলে দেব!"
+  },
+  {
+    "id": 37,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06f_Balak_GoTell.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Simple, mildly helpless six-year-old speaking calmly.",
+    "speech": "বেশ বলগে, আমি কী করব? <short pause> আমার কাছে না থাকলে আমি কোত্থেকে দেব?"
+  },
+  {
+    "id": 38,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06g_Culprit_AccuseBiru.wav",
+    "charName": "Culprit Friend (খেলার সাথী)",
+    "voice": "Puck",
+    "style": "Angry, shameless boy framing Biru before his elder brother.",
+    "speech": "দেখ দাদা, ও তোমার পকেট থেকে দশটা টাকা নিয়ে গেছে!"
+  },
+  {
+    "id": 39,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06h_Narrator_PocketCheckSummon.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Crisp, dramatic storytelling as the elder brother checks his pocket and summons Biru.",
+    "speech": "দাদা পকেট দেখে বুঝলেন—সত্যিই দশ টাকা কম! <short pause> তৎক্ষণাৎ তিনি বীরুকে ডেকে পাঠালেন।"
+  },
+  {
+    "id": 40,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06i_FriendsDada_DidYouTakeIt.wav",
+    "charName": "Friend's Dada (পাড়ার দাদা)",
+    "voice": "Koda",
+    "style": "Stern young man questioning the six-year-old boy directly.",
+    "speech": "তুই আমার টাকা নিয়েছিস?"
+  },
+  {
+    "id": 41,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06j_Balak_YesITookIt.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Calm, truthful six-year-old answering plainly—knowing he did take Dada's money from the younger brother's hand.",
+    "speech": "হ্যাঁ, নিয়েছি।"
+  },
+  {
+    "id": 42,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06k_FriendsDada_Furious.wav",
+    "charName": "Friend's Dada (পাড়ার দাদা)",
+    "voice": "Koda",
+    "style": "Exploding in rage, choking off his last words in anger.",
+    "speech": "হ্যাঁ, নিয়েছি?! বানর কোথাকার! <short pause> কোথায় রেখেছিস সে টাকা শিগগির বল—নইলে তোকে...!"
+  },
+  {
+    "id": 43,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06l_Balak_GaveToBoudi.wav",
+    "charName": "Balak Thakur (বীরু)",
+    "voice": "Sola",
+    "style": "Soft, serene, unhurried six-year-old dropping the quiet truth while the boys smirk.",
+    "speech": "আমি রাখব কেন? <short pause> সে টাকা তো আমি বৌদিকে দিয়ে দিয়েছি।"
+  },
+  {
+    "id": 44,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "06m_FriendsDada_CallBoudi.wav",
+    "charName": "Friend's Dada (পাড়ার দাদা)",
+    "voice": "Koda",
+    "style": "Stunned halt, disbelief in his voice, calling inside for his sister-in-law/wife.",
+    "speech": "বৌদিকে দিয়েছিস?! <short pause> আচ্ছা, ডাক তো তোর বৌদিকে!"
+  },
+  {
+    "id": 45,
+    "scene": "06 — অধ্যায় বার (সমাপ্তি): খেলার সাথীকে উপযুক্ত শিক্ষা ও মার্বেল-লজেন্স (The Fitting Lesson & Marble-Lozenges)",
+    "filename": "99_Outro_Sequential.wav",
+    "charName": "Narrator (কথক)",
+    "voice": "Enzo",
+    "style": "Warm, delighted resolution as Boudi reveals the truth and Biru shares marble-lozenges; then lively teaser for Episode 7.",
+    "speech": "বৌদি এসে সব বলতেই, আসল রহস্য ফাঁস হয়ে গেল! <short pause> অপরাধী পেল উপযুক্ত শাস্তি—আর বীরু পেল দু'আনা পয়সা। <short pause> সাথীরা সব দেখে-শুনে একেবারে 'থ'! <short pause> শেষে বীরু সবাইকে ডেকে, মিষ্টি মার্বেল-লজেন্স খাইয়ে দিল! <short pause> ছোটদের বালক ঠাকুরের গল্প— <short pause> আসছে পরের পর্ব: লববাবুর পাঠশালা! <short pause> শুরু হচ্ছে সিজন দুই—দেখুন পরের পর্বে!"
+  }
+];
+const STORAGE_KEY = "balak_thakur_ep06_voices_progress";
+let checkedIds = new Set([]);
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) checkedIds = new Set(JSON.parse(saved));
+  } catch (e) { console.warn("Storage load failed", e); }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...checkedIds]));
+  } catch (e) { console.warn("Storage save failed", e); }
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  const count = checkedIds.size;
+  const total = CLIPS_DATA.length;
+  const pct = Math.round((count / total) * 100);
+  document.getElementById("progressCount").textContent = `${count} / ${total}`;
+  document.getElementById("progressPercent").textContent = `${pct}%`;
+  document.getElementById("progressBar").style.width = `${pct}%`;
+}
+
+function renderCards(filter = "all", statusFilter = "all") {
+  const container = document.getElementById("cardsList");
+  container.innerHTML = "";
+  let currentScene = "";
+
+  CLIPS_DATA.forEach(clip => {
+    const isCompleted = checkedIds.has(clip.id);
+    if (statusFilter === "pending" && isCompleted) return;
+    if (statusFilter === "done" && !isCompleted) return;
+    if (filter !== "all" && clip.voice !== filter) return;
+
+    if (clip.scene !== currentScene) {
+      currentScene = clip.scene;
+      const heading = document.createElement("div");
+      heading.className = "scene-heading";
+      heading.innerHTML = `<span>${currentScene}</span>`;
+      container.appendChild(heading);
+    }
+
+    const card = document.createElement("div");
+    card.className = `voice-card ${isCompleted ? 'completed' : ''}`;
+    card.id = `card-${clip.id}`;
+    card.innerHTML = `
+      <div class="card-check">
+        <div class="custom-checkbox" onclick="toggleClip(${clip.id})">
+          ${isCompleted ? '✓' : ''}
+        </div>
+      </div>
+      <div class="card-content">
+        <div class="card-header-row">
+          <span class="card-filename">${clip.filename}</span>
+          <span class="badge-speaker speaker-${clip.voice}">
+            <span>${clip.charName}</span> • <strong>${clip.voice}</strong>
+          </span>
+          <button class="box-copy-btn" onclick="copyText('${clip.voice}', 'Voice ${clip.voice}')">Copy Voice</button>
+          <button class="box-copy-btn" onclick="copyText('${clip.filename}', 'Filename')">Copy Filename</button>
+          <button class="box-copy-btn" onclick="copyClipVoice(${clip.id})">Copy Voice</button>
+          <button class="box-copy-btn" onclick="copyClipFilename(${clip.id})">Copy Filename</button>
+        </div>
+        <div class="box-container">
+          <div class="box-label">
+            <span>Style Instructions Box</span>
+            <button class="box-copy-btn" onclick="copyText(${JSON.stringify(clip.style)}, 'Style instructions')">Copy Style</button>
+            <button class="box-copy-btn" onclick="copyClipStyle(${clip.id})">Copy Style</button>
+          </div>
+          <div class="box-text">${clip.style}</div>
+        </div>
+        <div class="box-container">
+          <div class="box-label">
+            <span>Speech Box (Bengali)</span>
+            <button class="box-copy-btn" onclick="copyText(${JSON.stringify(clip.speech)}, 'Bengali text')">Copy Bengali</button>
+            <button class="box-copy-btn" onclick="copyClipSpeech(${clip.id})">Copy Bengali</button>
+          </div>
+          <div class="box-text bengali">${clip.speech}</div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn copy-all" onclick="copyClipAll(${clip.id})">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy All
+        </button>
+        <button class="action-btn" onclick="toggleClip(${clip.id})">
+          ${isCompleted ? 'Mark Pending' : 'Mark Done ✓'}
+        </button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleClip(id) {
+  if (checkedIds.has(id)) {
+    checkedIds.delete(id);
+  } else {
+    checkedIds.add(id);
+    showToast(`Clip ${id} marked as completed!`);
+  }
+  saveProgress();
+  const card = document.getElementById(`card-${id}`);
+  if (card) {
+    const isCompleted = checkedIds.has(id);
+    card.classList.toggle("completed", isCompleted);
+    card.querySelector(".custom-checkbox").innerHTML = isCompleted ? '✓' : '';
+    const markBtn = card.querySelector(".card-actions .action-btn:last-child");
+    if (markBtn) markBtn.textContent = isCompleted ? 'Mark Pending' : 'Mark Done ✓';
+  }
+}
+
+function copyText(text, label = "Text") {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast(`Copied ${label}!`);
+  }).catch(err => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    showToast(`Copied ${label}!`);
+  });
+}
+
+function copyClipVoice(id) {
+  const c = CLIPS_DATA.find(x => x.id === id);
+  if (c) copyText(c.voice, 'Voice ' + c.voice);
+}
+function copyClipFilename(id) {
+  const c = CLIPS_DATA.find(x => x.id === id);
+  if (c) copyText(c.filename, 'Filename ' + c.filename);
+}
+function copyClipStyle(id) {
+  const c = CLIPS_DATA.find(x => x.id === id);
+  if (c) copyText(c.style, 'Style instructions');
+}
+function copyClipSpeech(id) {
+  const c = CLIPS_DATA.find(x => x.id === id);
+  if (c) copyText(c.speech, 'Bengali speech');
+}
+
+function copyClipAll(id) {
+  const clip = CLIPS_DATA.find(c => c.id === id);
+  if (!clip) return;
+  const fullText = `VOICE: ${clip.voice}\n\nSTYLE:\n${clip.style}\n\nSPEECH:\n${clip.speech}`;
+  copyText(fullText, `Clip ${id} info`);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  const msgEl = document.getElementById("toastMsg");
+  msgEl.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove("show"); }, 2200);
+}
+
+let currentFilter = "all";
+let currentStatus = "all";
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.filter !== undefined) {
+      document.querySelectorAll(".filter-btn[data-filter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+    } else if (btn.dataset.status !== undefined) {
+      if (btn.classList.contains("active")) {
+        btn.classList.remove("active");
+        currentStatus = "all";
+      } else {
+        document.querySelectorAll(".filter-btn[data-status]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentStatus = btn.dataset.status;
+      }
+    }
+    renderCards(currentFilter, currentStatus);
+  });
+});
+
+document.getElementById("resetProgressBtn").addEventListener("click", () => {
+  if (confirm("Reset your completed checks back to initial state?")) {
+    checkedIds = new Set([]);
+    saveProgress();
+    renderCards(currentFilter, currentStatus);
+    showToast("Progress reset");
+  }
+});
+
+loadProgress();
+updateProgressBar();
+renderCards();
+</script>
+</body>
+</html>

@@ -313,3 +313,29 @@ must be shared under the same licence.
 Optional (no credit required): family meal talk by Walter_Odington, barefoot running by Wigglesworth, coconut shells
 by loganzsound, digging in earth by SpliceSound, kingsnake hiss by TheKingOfGeeks360, Nasik afternoon by
 seventhsamurai, quill writing by marcoman89, fluttering fan by leonelmail (all CC0, via Freesound).
+
+---
+
+## Episode 6 (Ghibli rewrite sound pass, 2026-11-29)
+
+No new third-party recordings. Nine foley sounds are synthesized by `scripts/synthesize_ep06g_sfx.js` into
+`remotion_studio/public/audio/sfx/ep06_rewrite/` (slap_back_cloth, ball_seam_pop, dheki_pedal_thud, dheki_pedal_creak,
+water_splash_tiny, leaf_fall_tick, lozenge_tick, stamp_thump, boy_land_thud): original work, no credit owed. The pass reuses
+already-credited recordings (Episode 6 section above, `ep05_rewrite`, `ghibli_life`) and the AUD-09 Indian-instrument library.
+
+Scene 01 crying (2026-11-29): `cry_onset`, `cry_sob_a`, `cry_sob_b`, `cry_wail_build`, `cry_hiccup`, `cry_shaky_breath` in the same
+folder are SYNTHESIZED (formant synthesis in `scripts/synthesize_ep06g_sfx.js`), not recordings: original work, no credit owed.
+No suitable CC0/CC-BY recording of a 6-9 year old boy crying was found (candidates for a later swap, unverified by ear:
+Freesound `R15-57-Child Crying.wav` by craigsmith, CC0; `3. Child Crying - Soft Sobs and Shaky Breathing` by LUISCAVAR, CC BY 4.0).
+
+
+---
+
+## Episode 7 (Ghibli rewrite sound pass, 2026-11-30)
+
+No third-party recordings. Twenty foley and ambience sounds are synthesized by `scripts/synthesize_ep07g_sfx.js` into
+`remotion_studio/public/audio/sfx/ep07_rewrite/` (boys_chorus_chant_loop, class_murmur_loop, cane_swish, cane_crack,
+rod_tap_desk, rice_simmer_loop, ladle_pot_rim, chulha_crackle_loop, bare_feet_earth, cloth_rustle, door_flap, register_flip,
+child_giggle_burst, gasp_surprised, umbrella_tap_floor, tin_roof_tick_loop, birds_morning_loop, crow_distant_caw,
+dog_bark_distant, hen_cluck): original work, no credit owed. They are placeholders; the chorus chant, class murmur, birds and
+crow, and the cane sounds should be replaced first by real CC-licensed recordings (credit them here when swapped).

@@ -489,12 +489,15 @@ function renderCards(filter = "all", statusFilter = "all") {
           <span class="badge-speaker speaker-${clip.voice}">
             <span>${clip.charName}</span> • <strong>${clip.voice}</strong>
           </span>
+          <button class="box-copy-btn" onclick="copyText('${clip.voice}', 'Voice ${clip.voice}')">Copy Voice</button>
+          <button class="box-copy-btn" onclick="copyText('${clip.filename}', 'Filename')">Copy Filename</button>
           <button class="box-copy-btn" onclick="copyClipVoice(${clip.id})">Copy Voice</button>
           <button class="box-copy-btn" onclick="copyClipFilename(${clip.id})">Copy Filename</button>
         </div>
         <div class="box-container">
           <div class="box-label">
             <span>Style Instructions Box</span>
+            <button class="box-copy-btn" onclick="copyText(${JSON.stringify(clip.style)}, 'Style instructions')">Copy Style</button>
             <button class="box-copy-btn" onclick="copyClipStyle(${clip.id})">Copy Style</button>
           </div>
           <div class="box-text">${clip.style}</div>
@@ -502,6 +505,7 @@ function renderCards(filter = "all", statusFilter = "all") {
         <div class="box-container">
           <div class="box-label">
             <span>Speech Box (Bengali)</span>
+            <button class="box-copy-btn" onclick="copyText(${JSON.stringify(clip.speech)}, 'Bengali text')">Copy Bengali</button>
             <button class="box-copy-btn" onclick="copyClipSpeech(${clip.id})">Copy Bengali</button>
           </div>
           <div class="box-text bengali">${clip.speech}</div>
@@ -638,6 +642,7 @@ def parse_markdown_script(md_content):
     scene_header_re = re.compile(r'^##\s+(?:Scene\s+)?(.+)')
     clip_header_re = re.compile(r'^###\s+(\d+\.?\s*)?`?([A-Za-z0-9_]+\.wav)`?')
     char_re = re.compile(r'-\s+\*\*Character:\*\*\s*(.+)')
+    voice_re = re.compile(r'-\s+\*\*AI Studio Voice:\*\*\s*`?([A-Za-z0-9_]+)`?')
     voice_re = re.compile(r'-\s+\*\*AI Studio Voice:\*\*\s*[\*`]*([A-Za-z0-9_]+)[\*`]*')
     
     in_style = False
@@ -761,10 +766,14 @@ def generate_dashboard(input_md_path, output_html_path=None, episode_num=None):
         
     storage_key = f"balak_thakur_ep{episode_num:02d}_voices_progress" if episode_num else "balak_thakur_voice_progress"
     
-    # Check pre-saved clips
+    # Check pre-saved clips automatically on disk (prefer Voice_WAVs_Full_Rewrite if present)
     prechecked = []
-    if episode_num == 5:
-        prechecked = [1, 2] # 00_Intro and 01a_Narrator_Kachari
+    ep_root = input_path.parent.parent
+    rewrite_dir = ep_root / "02_Audio" / "Voice_WAVs_Full_Rewrite"
+    wav_dirs = [rewrite_dir] if rewrite_dir.exists() else [ep_root / "02_Audio" / "Voice_WAVs"]
+    for c in clips:
+        if any((wd / c["filename"]).exists() and (wd / c["filename"]).stat().st_size > 10000 for wd in wav_dirs):
+            prechecked.append(c["id"])
         
     html = HTML_TEMPLATE
     html = html.replace("__EPISODE_TITLE__", f"Episode {episode_num or ''}")

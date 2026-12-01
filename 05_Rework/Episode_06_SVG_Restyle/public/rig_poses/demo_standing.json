@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "demo_standing",
+  "character": "balakStanding",
+  "root": { "x": 600, "y": 975, "scale": 1.1, "rotation": 0, "flip": false, "yaw": 1 },
+  "parts": {
+    "head": { "offset": { "x": -30, "y": 4 } },
+    "torso": { "rotation": 2 },
+    "armL": { "rotation": 8, "offset": { "x": 6, "y": -10 } },
+    "armR": { "offset": { "x": 4, "y": -4 } }
+  },
+  "face": { "smile": 0 },
+  "gestures": {}
+}

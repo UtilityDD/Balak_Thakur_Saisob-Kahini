@@ -778,7 +778,7 @@ const CLIPS_DATA = [
   }
 ];
 const STORAGE_KEY = "balak_thakur_ep05_voices_progress";
-let checkedIds = new Set([1, 2]);
+let checkedIds = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]);
 
 function loadProgress() {
   try {
@@ -837,12 +837,15 @@ function renderCards(filter = "all", statusFilter = "all") {
           <span class="badge-speaker speaker-${clip.voice}">
             <span>${clip.charName}</span> • <strong>${clip.voice}</strong>
           </span>
+          <button class="box-copy-btn" onclick="copyText('${clip.voice}', 'Voice ${clip.voice}')">Copy Voice</button>
+          <button class="box-copy-btn" onclick="copyText('${clip.filename}', 'Filename')">Copy Filename</button>
           <button class="box-copy-btn" onclick="copyClipVoice(${clip.id})">Copy Voice</button>
           <button class="box-copy-btn" onclick="copyClipFilename(${clip.id})">Copy Filename</button>
         </div>
         <div class="box-container">
           <div class="box-label">
             <span>Style Instructions Box</span>
+            <button class="box-copy-btn" onclick="copyText(${JSON.stringify(clip.style)}, 'Style instructions')">Copy Style</button>
             <button class="box-copy-btn" onclick="copyClipStyle(${clip.id})">Copy Style</button>
           </div>
           <div class="box-text">${clip.style}</div>
@@ -850,6 +853,7 @@ function renderCards(filter = "all", statusFilter = "all") {
         <div class="box-container">
           <div class="box-label">
             <span>Speech Box (Bengali)</span>
+            <button class="box-copy-btn" onclick="copyText(${JSON.stringify(clip.speech)}, 'Bengali text')">Copy Bengali</button>
             <button class="box-copy-btn" onclick="copyClipSpeech(${clip.id})">Copy Bengali</button>
           </div>
           <div class="box-text bengali">${clip.speech}</div>
@@ -960,7 +964,7 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
 
 document.getElementById("resetProgressBtn").addEventListener("click", () => {
   if (confirm("Reset your completed checks back to initial state?")) {
-    checkedIds = new Set([1, 2]);
+    checkedIds = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]);
     saveProgress();
     renderCards(currentFilter, currentStatus);
     showToast("Progress reset");
